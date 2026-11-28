@@ -547,9 +547,9 @@ def sync_rss(articles):
 def sync_sitemap(articles, sitemap_path=None):
     """Keep sitemap article URLs in sync with the noindex-aware scan.
 
-    Static pages retain their existing order and metadata. Article entries are
-    rebuilt deterministically in stable article-number order so local runs and
-    GitHub Actions produce the same file.
+    Static pages retain their existing order and metadata, with the podcast
+    entry using its canonical URL. Article entries are rebuilt in stable
+    article-number order so local runs and GitHub Actions produce the same file.
     """
     path = sitemap_path or os.path.join(BLOG, "sitemap.xml")
     if not os.path.exists(path):
@@ -564,10 +564,19 @@ def sync_sitemap(articles, sitemap_path=None):
         return
 
     static_blocks = []
-    for block in re.findall(r'  <url>.*?  </url>', sitemap, re.S):
-        loc_match = re.search(r'<loc>(.*?)</loc>', block, re.S)
-        if loc_match and "/posts/" not in loc_match.group(1):
-            static_blocks.append(block.rstrip())
+    podcast_loc = "<loc>https://tcmway.net/podcast/</loc>"
+    podcast_alias = "<loc>https://tcmway.net/podcast/index.html</loc>"
+    podcast_listed = podcast_loc in sitemap
+    for block in re.findall(r'^[ \t]*<url>.*?</url>', sitemap, re.M | re.S):
+        loc_match = re.search(r'<loc>.*?</loc>', block, re.S)
+        if not loc_match or "/posts/" in loc_match.group():
+            continue
+        if loc_match.group() == podcast_alias:
+            if podcast_listed:
+                continue
+            block = block.replace(podcast_alias, podcast_loc, 1)
+            podcast_listed = True
+        static_blocks.append(block)
 
     post_blocks = []
     for art in sorted(articles.values(), key=lambda a: a["num"]):
