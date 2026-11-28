@@ -184,17 +184,6 @@
     </nav>
   </footer>
 
-  <script>
-    (() => {
-      document.getElementById('download-pdf').addEventListener('click', () => {
-        if (typeof gtag === 'function') {
-          gtag('event', 'file_download', {
-            file_name: '7-day-kitchen-pharmacy.pdf',
-            link_url: '/downloads/7-day-kitchen-pharmacy.pdf'
-          });
-        }
-      });
-    })();
-  </script>
+  <script src="/js/lead-magnet-download.js"></script>
 </body>
 </html>

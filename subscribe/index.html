@@ -216,15 +216,8 @@
           '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
         }[char]));
       }
-      document.getElementById('download-pdf').addEventListener('click', () => {
-        if (typeof gtag === 'function') {
-          gtag('event', 'file_download', {
-            file_name: 'tcm-way-starter-reading-list.pdf',
-            link_url: '/downloads/tcm-way-starter-reading-list.pdf'
-          });
-        }
-      });
     })();
   </script>
+  <script src="/js/lead-magnet-download.js"></script>
 </body>
 </html>
