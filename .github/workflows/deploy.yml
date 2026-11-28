@@ -3,6 +3,9 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [master]
+    # Pinterest assets are served from GitHub raw and excluded from the Pages artifact.
+    paths-ignore:
+      - 'images/pins/**'
   workflow_dispatch:
 
 permissions:
