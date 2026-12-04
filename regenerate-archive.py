@@ -48,6 +48,7 @@ CATEGORIES = {
             "72-the-kidney-essence-bank",
             "73-at-the-wrist-tcm-pulse-reading",
             "74-minor-snow",
+            "78-major-snow",
             "75-the-six-channels-are-not-a-disease-timeline",
             "fn01-drink-more-hot-water",
             "fn02-chu-shu-end-of-heat",
