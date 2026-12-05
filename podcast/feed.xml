@@ -12,7 +12,7 @@
   <description><![CDATA[Classical Chinese medicine, translated for the modern ear. No jargon. No mysticism. Just the real stuff — from the Huangdi Neijing to your morning coffee. Hosted by Ollie, a lifelong student of Chinese medicine who reads the classics so you don't have to. New episodes weekly.]]></description>
   <language>en-us</language>
   <copyright>© 2026 TCM Way</copyright>
-  <lastBuildDate>Sat, 28 Nov 2026 11:01:10 +0800</lastBuildDate>
+  <lastBuildDate>Sat, 05 Dec 2026 21:32:39 +0800</lastBuildDate>
   <generator>East &amp; Inner Studio</generator>
 
   <itunes:author>Ollie</itunes:author>
@@ -30,6 +30,20 @@
     <itunes:name>Ollie</itunes:name>
     <itunes:email>ollie@tcmway.net</itunes:email>
   </itunes:owner>
+
+  <!-- ===== EP26 ===== -->
+  <item>
+    <title><![CDATA[Ep26: Three Days, Four Stories]]></title>
+    <link>https://tcmway.net/posts/77-yangming-heat-digestion-foundations.html</link>
+    <guid isPermaLink="true">https://tcmway.net/podcast/ep26.mp3</guid>
+    <pubDate>Sat, 05 Dec 2026 21:32:39 +0800</pubDate>
+    <description><![CDATA[A late-night forum post says it has been three days. Ollie follows four different stories behind the same count, reading the Yangming chapter of the Discussion of Cold Damage alongside details a calendar cannot supply. What changes when we ask what happened before, what changed afterward, and what the number leaves out? Read the article: https://tcmway.net/posts/77-yangming-heat-digestion-foundations.html]]></description>
+    <enclosure url="https://tcmway.net/podcast/ep26.mp3" length="17393324" type="audio/mpeg"/>
+    <itunes:duration>1087</itunes:duration>
+    <itunes:episode>26</itunes:episode>
+    <itunes:episodeType>full</itunes:episodeType>
+    <itunes:author>Ollie</itunes:author>
+  </item>
 
   <!-- ===== EP25 ===== -->
   <item>
