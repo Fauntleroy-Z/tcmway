@@ -6,6 +6,7 @@ on:
     # Pinterest assets are served from GitHub raw and excluded from the Pages artifact.
     paths-ignore:
       - 'images/pins/**'
+      - 'images/solar-terms/**'
   workflow_dispatch:
 
 concurrency:
