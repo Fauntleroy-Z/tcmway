@@ -234,6 +234,7 @@
   // ========== INIT ==========
   function init() {
     setupInteractionTracking();
+    if (document.querySelector(".article-read-aloud") || !("speechSynthesis" in window)) return;
 
     // Handle voice loading (async on some browsers)
     const voices = speechSynthesis.getVoices();
@@ -258,6 +259,6 @@
 
   // Cleanup on page unload
   window.addEventListener('beforeunload', () => {
-    speechSynthesis.cancel();
+    if ('speechSynthesis' in window) speechSynthesis.cancel();
   });
 })();

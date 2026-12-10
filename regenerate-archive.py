@@ -392,6 +392,13 @@ def update_homepage(cat_map, articles):
         hero_excerpt = r'(<div class="hero-title">[^<]*</div>)(\s*)'
         html = re.sub(hero_excerpt, rf'\g<1>\n    <div class="hero-excerpt">{art["excerpt"]}</div>\2', html, count=1)
 
+    if 'id="latest-articles"' in html:
+        from html import escape, unescape
+        latest = sorted(articles.values(), key=lambda item: (item["date_obj"], item["num"]), reverse=True)[:5]
+        links = [f'<li><a href="/posts/{item["file"]}">{escape(unescape(item["title"]))}</a></li>' for item in latest]
+        html = re.sub(r'(<ul id="latest-articles">).*?(</ul>)',
+                      lambda match: match[1] + "\n" + "\n".join(links) + "\n" + match[2], html, count=1, flags=re.S)
+
     # --- Recent posts: rebuild the next 5 after the hero ---
     # The hero owns the latest article. Recent must start at #2 so the same
     # article never appears twice on the homepage.

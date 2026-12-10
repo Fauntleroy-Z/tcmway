@@ -1,23 +1,16 @@
-<!DOCTYPE html>
-<!-- last-deploy: 2026-07-28 N01 -->
+<!doctype html>
 <html lang="en">
-<!-- cache-bust 2026-07-03-v1 -->
 <head>
-<meta name="theme-color" content="#fdf6ee">
-<link rel="apple-touch-icon" href="/images/brand/logo-tcmway-header.png">
-<link rel="preconnect" href="https://www.googletagmanager.com">
-<link rel="preconnect" href="https://www.google-analytics.com" crossorigin>
-<!-- Google tag (gtag.js) -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="description" content="Chinese medicine, culture, and everyday life — translated for the curious.">
+  <title>TCM Way · Chinese medicine, culture, and everyday life</title>
+  <link rel="canonical" href="https://tcmway.net/">
+  <link rel="preconnect" href="https://www.googletagmanager.com">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-G9S528TPWH"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());(function(){var ua=navigator.userAgent||'',ref=document.referrer||'',src='';if(/Instagram/i.test(ua)||/instagram\.com/i.test(ref))src='instagram';else if(/(FBAN|FBAV|FB_IAB)/i.test(ua)||/facebook\.com/i.test(ref))src='facebook';var p={};if(src&&!/[?&]utm_source=/.test(location.search)){p={campaign_source:src,campaign_medium:'referral',campaign_name:'social_referrer'};}gtag('config','G-G9S528TPWH',p);})();</script>
-
-<meta charset="UTF-8">
-<meta name="p:domain_verify" content="bb7223a30fb9fe953d5a2f7068a3e9c3">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/png" sizes="32x32" href="/images/brand/favicon.png">
-<title>TCM Way — Ancient Wisdom, Told Warmly</title>
-<link rel="canonical" href="https://tcmway.net/">
-<meta name="description" content="Bringing authentic Chinese medicine philosophy — especially Shanghan Lun and classical traditions — to the English-speaking world.">
 <meta property="og:title" content="TCM Way — Ancient Wisdom, Told Warmly">
 <meta property="og:description" content="Bringing authentic Chinese medicine philosophy to the English-speaking world. Ancient wisdom, told warmly.">
 <meta property="og:image" content="https://tcmway.net/images/brand/og-card.png">
@@ -27,225 +20,79 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/rss+xml" title="TCM Way RSS Feed" href="https://tcmway.net/rss.xml">
 <link rel="alternate" type="application/rss+xml" title="East &amp; Inner Podcast" href="https://tcmway.net/podcast/feed.xml">
-<style>
-  :root{--bg:#fdf6ee;--text:#3b2a1a;--accent:#b83a2a;--accent-warm:#e8a87c;--light:#fef0e2;--border:#e8d5c0;--subtle:#8a6d54}
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--text);line-height:2;max-width:720px;margin:0 auto;padding:0 1.5rem 3rem}
-  header{text-align:center;padding:3rem 0 2rem;border-bottom:2px solid var(--border);margin-bottom:2.5rem}
-  .brand-symbol{display:block;margin:0 auto 1.2rem;width:160px;height:auto}
-  header h1{font-family:Georgia,'Times New Roman',serif;font-size:2rem;font-weight:500;letter-spacing:.12em;color:var(--accent);position:relative;display:inline-block}
-  header h1::after{content:"";position:absolute;bottom:-8px;left:5%;width:90%;height:3px;background:linear-gradient(90deg,transparent,var(--accent-warm),var(--accent),var(--accent-warm),transparent);border-radius:2px}
-  header p{color:var(--subtle);font-style:italic;margin-top:1.2rem;font-size:1.05rem;letter-spacing:.02em}
-  nav{margin-top:1.5rem}
-  nav a{color:var(--subtle);text-decoration:none;margin:0 .8rem;font-size:.9rem;letter-spacing:.06em;font-family:Georgia,serif;transition:color .3s}
-  nav a:hover{color:var(--accent)}
-  .category-cards{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:2.5rem 0 1.5rem}
-  .category-cards a{text-decoration:none;background:#fff;border:1px solid var(--border);border-radius:8px;padding:1rem 1.2rem;display:block;transition:box-shadow .3s}
-  .category-cards a:hover{box-shadow:0 2px 8px rgba(0,0,0,.08)}
-  .card-title{font-size:1.05rem;color:var(--accent);margin-bottom:.3rem}
-  .card-desc{font-size:.82rem;color:var(--subtle)}.card-count{font-size:.78rem;color:var(--accent-warm);margin-top:.3rem}
-  .hero-card{display:block;margin:2rem 0 3rem;background:var(--light);border:1px solid var(--border);border-radius:12px;overflow:hidden;text-decoration:none;transition:box-shadow .3s;box-shadow:0 1px 4px rgba(0,0,0,.04)}
-  .hero-card:hover{box-shadow:0 3px 12px rgba(0,0,0,.1)}
-  .hero-inner{padding:2rem 2.2rem}
-  .hero-label{font-size:.78rem;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5rem}
-  .hero-title{font-size:1.5rem;font-weight:700;color:var(--text);line-height:1.4;margin-bottom:.6rem}
-  .hero-excerpt{font-size:.95rem;color:var(--subtle);line-height:1.8;margin-bottom:.8rem}
-  .hero-meta{font-size:.82rem;color:var(--accent-warm)}
-  .post{margin-bottom:2.5rem;padding-bottom:2rem;border-bottom:1px solid var(--border)}
-  .post h2{font-weight:700;font-size:1.3rem;margin-bottom:.3rem;line-height:1.5;letter-spacing:.01em}
-  .post h2 a{color:var(--text);text-decoration:none;transition:color .2s}
-  .post h2 a:hover{color:var(--accent)}
-  .post .date{color:var(--subtle);font-size:.82rem;letter-spacing:.06em;margin-bottom:.6rem;font-family:-apple-system,sans-serif;text-transform:uppercase}
-  .post .excerpt{color:var(--subtle);font-size:.95rem;line-height:1.8}
-  .mini-owl{width:22px;height:22px;border-radius:50%;vertical-align:middle;margin-right:6px;object-fit:cover}
-  .subscribe-box{background:var(--light);border:1px solid var(--border);border-radius:6px;padding:1.8rem 2rem;margin:2rem 0 3rem;text-align:center;position:relative;overflow:hidden}
-  .subscribe-box::before{content:"";position:absolute;top:-20px;right:-20px;width:80px;height:80px;background:var(--accent);opacity:.06;border-radius:50%}
-  .subscribe-box p{color:var(--subtle);margin-bottom:.6rem;font-size:.95rem}
-  .subscribe-box a{display:inline-block;background:var(--accent);color:#fff;padding:.65rem 2.2rem;text-decoration:none;border-radius:6px;font-family:-apple-system,'Helvetica Neue',sans-serif;font-size:.92rem;letter-spacing:.04em;transition:background .3s}
-  .subscribe-box a:hover{background:#a03020}
-  .view-all{text-align:center;margin:1rem 0 2.5rem}
-  .view-all a{color:var(--accent);font-size:.95rem;text-decoration:none;border-bottom:1px dashed var(--accent-warm);padding-bottom:2px;transition:color .2s}
-  .view-all a:hover{color:var(--accent-warm)}
-  footer{text-align:center;padding:3rem 0 1rem;color:var(--subtle);font-size:.82rem;border-top:2px solid var(--border);margin-top:3rem;letter-spacing:.04em;line-height:2}
-  footer a{color:var(--accent);text-decoration:none;transition:color .2s}
-  footer a:hover{color:var(--accent-warm)}
-  @media(max-width:600px){body{padding:0 1rem 2rem}header{padding:2rem 0 1.5rem}header h1{font-size:2rem}.category-cards{grid-template-columns:1fr}.hero-inner{padding:1.5rem}.hero-title{font-size:1.2rem}}
-
-  @media(max-width:600px){.brand-symbol{width:120px}}
-  @media(max-width:400px){.brand-symbol{width:100px}}
-
-  .note-badge {
-    display: inline-block;
-    font-size: 0.66rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    padding: 0.28rem 0.75rem;
-    border: 1.5px solid var(--accent-warm);
-    border-radius: 999px;
-    color: var(--accent);
-    background: var(--light);
-    vertical-align: middle;
-    margin-bottom: 0.4rem;
-  }
-
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-  }
-
-</style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"TCM Way","url":"https://tcmway.net/","description":"Ancient wisdom, modern life — classical Chinese medicine translated for the modern mind."},{"@type":"Organization","name":"TCM Way","url":"https://tcmway.net/","logo":"https://tcmway.net/images/brand/logo-tcmway-header.png"}]}
 </script>
 <link rel="stylesheet" href="/css/mobile-accessibility.css?v=20261128-skip-link">
+<link rel="stylesheet" href="/assets/journal/theme.css">
+  <link rel="stylesheet" href="/assets/journal/home.css">
 </head>
 <body>
-<a class="skip-link" href="#main-content">Skip to main content</a>
-
-<header>
-  <img src="/images/brand/logo-tcmway-header.png" width="300" height="300" class="brand-symbol" alt="TCM Way — yin-yang pendant">
-  <h1>TCM Way</h1>
-    <p>Ancient Wisdom, Told Warmly<br><span style="font-size:.85rem;color:var(--subtle);font-weight:normal">Explaining the Chinese medicine your doctor never learned — in plain English, with zero mysticism.</span></p>
-  <nav>
-    <a href="/">Home</a>
-    <a href="/start-here.html">Start Here</a>
-    <a href="/archive.html">Archive</a>
-    <a href="/podcast/">Podcast</a>
-    <a href="/ollies-corner.html">Ollie's Corner</a>
-    <a href="/about.html">About</a>
-  </nav>
-</header>
-<main id="main-content" tabindex="-1">
-
-
-<!-- ═══ CATEGORY CARDS ═══ -->
-<section class="category-cards" aria-labelledby="category-heading">
-  <h2 id="category-heading" class="sr-only">Explore TCM Way by theme</h2>
-  <a href="/category/foundations.html">
-    <div class="card-title">Foundations</div>
-    <div class="card-desc">Qi · Yin-Yang · Five Elements · Diagnosis</div>
-    <div class="card-count">61 articles</div>
-  </a>
-  <a href="/category/taiyang.html">
-    <div class="card-title">Cold &amp; Defense</div>
-    <div class="card-desc">Wind-Cold · Fever · Body's Surface</div>
-    <div class="card-count">5 articles · Taiyang</div>
-  </a>
-  <a href="/category/yangming.html">
-    <div class="card-title">Heat &amp; Digestion</div>
-    <div class="card-desc">Internal Heat · Dampness · Fever</div>
-    <div class="card-count">5 articles · Yangming</div>
-  </a>
-  <a href="/category/shaoyang.html">
-    <div class="card-title">⚖️ Balance &amp; Emotions</div>
-    <div class="card-desc">Stuck Qi · Liver · Emotions</div>
-    <div class="card-count">7 articles · Shaoyang</div>
-  </a>
+<a class="tcm-skip" href="#main-content">Skip to content</a>
+<header class="tcm-masthead"><div class="tcm-shell">
+<div class="tcm-topline"><a class="tcm-wordmark" href="/" aria-label="TCM Way home"><img src="/assets/journal/site-pendant.png" width="38" height="38" alt="">TCM Way</a>
+<nav class="tcm-navigation" aria-label="Primary"><a href="/" aria-current="page">Journal</a><a href="/digestion-appetite.html">Digestion</a><a href="/podcast/">Podcast</a></nav></div><p class="tcm-promise">Chinese medicine, culture, and everyday life — translated for the curious.</p></div></header>
+<main class="journal-home" id="main-content" tabindex="-1">
+<section class="hero home-wrap" aria-labelledby="feature">
+<div class="covercopy"><p class="meta">Featured article · December 10, 2026</p>
+<h1 id="feature"><a href="/posts/79-jin-and-ye.html"><span>Jin and Ye:</span> <span>Why Two Words for Body Fluids?</span></a></h1>
+<p class="deck">Turn to “body fluids” in an English glossary of Chinese medicine and you may find both <i>jin</i> and <i>ye</i> under the same heading.</p>
+<div class="pair"><a class="action read" href="/posts/79-jin-and-ye.html" aria-describedby="feature"><i aria-hidden="true" class="book"></i>Read the story <small>· 10 min</small></a></div></div>
+<figure><div class="poster"><div class="plate"><img src="/images/comic-79-bw.webp" alt="Ollie compares jin and ye in his glossary and the Spiritual Pivot." width="800" height="800"></div></div>
+<figcaption class="figcap"><span>Artwork from the article</span><span>TCM Way · No. 79</span></figcaption></figure>
+<aside class="sound" aria-labelledby="episode"><div><p class="sound-meta"><span class="sound-mark" aria-hidden="true">▮▥▮</span>East &amp; Inner · Episode 26</p>
+<h2 id="episode">Three Days, Four Stories</h2></div>
+<a class="action listen" href="/podcast/three-days-four-stories.html" aria-describedby="episode"><i class="tri" aria-hidden="true"></i>Listen to the episode <small>· 18:07</small></a>
+<p class="sound-source">Companion article <a href="/posts/77-yangming-heat-digestion-foundations.html">Three Days Without a Bowel Movement Does Not Prove “Yangming Heat” ↗</a> <a class="path-shortcut" href="/digestion-appetite.html">Explore Digestion &amp; Appetite →</a></p>
+</aside>
 </section>
-
-<div style="text-align:center;margin-bottom:2.5rem">
-  <a href="/start-here.html" style="color:var(--accent);font-size:.92rem">New here? → Start Here</a>
-  <span style="color:var(--border);margin:0 .65rem">|</span>
-  <a href="/sleep-energy.html" style="color:var(--accent);font-size:.92rem">Tired or sleeping badly? → Sleep &amp; Energy path</a>
-  <span style="color:var(--border);margin:0 .65rem">|</span>
-  <a href="/cold-circulation.html" style="color:var(--accent);font-size:.92rem">Always cold? → Cold &amp; Circulation path</a>
-  <span style="color:var(--border);margin:0 .65rem">|</span>
-  <a href="/digestion-appetite.html" style="color:var(--accent);font-size:.92rem">Bloated or no appetite? → Digestion path</a>
-  <span style="color:var(--border);margin:0 .65rem">|</span>
-  <a href="/mind-emotion.html" style="color:var(--accent);font-size:.92rem">Anxious, grieving, or stuck? → Mind &amp; Emotion path</a>
-  <span style="color:var(--border);margin:0 .65rem">|</span>
-  <a href="/read-your-body.html" style="color:var(--accent);font-size:.92rem">Want to read your body? → Body Signs path</a>
-</div>
-
-<!-- ═══ HERO ═══ -->
-<a href="posts/79-jin-and-ye.html" class="hero-card">
-  <div class="hero-inner">
-    <div class="hero-label">Latest Article</div>
-    <div class="hero-title">Jin and Ye: Why Two Words for Body Fluids?</div>
-    <div class="hero-excerpt">Turn to “body fluids” in an English glossary of Chinese medicine and you may find both jin and ye under the same heading. The shared translation gets </div>
-    <div class="hero-meta">December 10, 2026 &middot; By Ollie &middot; 10 min read · Read →</div>
+<section class="home-wrap latest" aria-labelledby="new"><div class="section-head"><h2 id="new">Culture &amp; everyday life</h2><a class="textlink" href="https://tcmway.net/archive.html">Full archive ↗</a></div>
+<div class="spread"><a class="lead-story" href="https://tcmway.net/posts/78-major-snow.html"><div class="thumb"><img src="/images/comic-78-bw.webp" alt="Ollie finds Heavy Snow beside a precise time on a Hong Kong calendar." loading="lazy" width="800" height="800"></div><div><p class="section-meta">The seasonal calendar</p><h3>What Does “Major Snow” Mean in the Chinese Calendar?</h3><p class="story-date">December 4, 2026 · 10 min read</p></div></a>
+<a class="side-story" href="https://tcmway.net/posts/38-the-one-ingredient-in-your-kitchen-that-tcm-doctors-love.html"><div><p class="section-meta">From the kitchen</p><h3>The One Ingredient In Your Kitchen That TCM Doctors Love</h3><p class="story-date">July 21, 2026 · 9 min read</p></div></a></div>
+</section>
+<section class="paths" aria-labelledby="themes"><div class="home-wrap path-grid"><div><h2 id="themes">Reading paths</h2><a class="textlink" href="https://tcmway.net/start-here.html">New here? Start here ↗</a></div>
+<ul class="list">
+<li><a href="https://tcmway.net/sleep-energy.html">Sleep &amp; Energy <span aria-hidden="true">↗</span></a></li>
+<li><a href="https://tcmway.net/cold-circulation.html">Cold &amp; Circulation <span aria-hidden="true">↗</span></a></li>
+<li><a href="/digestion-appetite.html">Digestion &amp; Appetite <span aria-hidden="true">↗</span></a></li>
+<li><a href="https://tcmway.net/mind-emotion.html">Mind &amp; Emotion <span aria-hidden="true">↗</span></a></li>
+<li><a href="https://tcmway.net/read-your-body.html">Body Signs <span aria-hidden="true">↗</span></a></li>
+</ul></div></section>
+<section class="home-wrap library" aria-label="Journal archive and newsletter">
+  <div class="library-column">
+    <h2 id="recently-revised">Recently revised</h2>
+    <a class="revised-title" href="https://tcmway.net/posts/08-why-cold-hands-warn-you.html">Cold Hands: What TCM Notices — and What It Cannot Tell You</a>
+    <p>This early article has been substantially rewritten to separate a traditional pattern inquiry from medical diagnosis and to state clearly when cold hands need medical assessment.</p>
+    <h3>Latest articles</h3>
+    <ul id="latest-articles">
+<li><a href="/posts/79-jin-and-ye.html">Jin and Ye: Why Two Words for Body Fluids?</a></li>
+<li><a href="/posts/78-major-snow.html">What Does “Major Snow” Mean in the Chinese Calendar?</a></li>
+<li><a href="/posts/77-yangming-heat-digestion-foundations.html">Three Days Without a Bowel Movement Does Not Prove “Yangming Heat”</a></li>
+<li><a href="/posts/76-taiyang-and-wei-qi.html">Taiyang and Wei Qi: What Chinese Medicine Means by the Body&#x27;s Surface</a></li>
+<li><a href="/posts/75-the-six-channels-are-not-a-disease-timeline.html">The Six Channels Are Not a Disease Timeline</a></li>
+</ul>
   </div>
-</a>
-
-<section aria-labelledby="recently-revised" style="margin:0 0 2.5rem;padding:1.25rem 1.4rem;background:#fffaf5;border:1px solid var(--border);border-left:5px solid var(--accent);border-radius:8px">
-  <p style="margin:0 0 .35rem;color:var(--accent);font-family:-apple-system,sans-serif;font-size:.76rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase">Recently revised</p>
-  <h2 id="recently-revised" style="margin:0 0 .45rem;font-size:1.15rem;line-height:1.45"><a href="posts/08-why-cold-hands-warn-you.html" style="color:var(--text);text-decoration:none">Cold Hands: What TCM Notices — and What It Cannot Tell You</a></h2>
-  <p style="margin:0;color:var(--subtle);font-size:.92rem;line-height:1.7">This early article has been substantially rewritten to separate a traditional pattern inquiry from medical diagnosis and to state clearly when cold hands need medical assessment.</p>
-</section>
-
-<!-- ═══ RECENT POSTS ═══ -->
-<h2 style="font-size:1.15rem;color:var(--accent);text-align:center;letter-spacing:.06em;margin-bottom:2rem;text-transform:uppercase">Recent Articles</h2>
-
-
-<div class="post">
-  <h2><a href="posts/78-major-snow.html"><img src="images/ollie-mini-80.png" width="80" height="80" class="mini-owl" alt="">What Does “Major Snow” Mean in the Chinese Calendar?</a></h2>
-  <div class="date">December 4, 2026 &middot; By Ollie &middot; 10 min read</div>
-  <div class="excerpt"><p>The Hong Kong Observatory’s December 2026 almanac gives Heavy Snow an appointment: December 7 at 10:53 in the morning. You can look it up in advance, </p></div>
-</div>
-<div class="post">
-  <h2><a href="posts/77-yangming-heat-digestion-foundations.html"><img src="images/ollie-mini-80.png" width="80" height="80" class="mini-owl" alt="">Three Days Without a Bowel Movement Does Not Prove “Yangming Heat”</a></h2>
-  <div class="date">November 26, 2026 &middot; By Ollie &middot; 10 min read</div>
-  <div class="excerpt"><p>Four people, a single 1 a.m. thread, and an eighteen-hundred-year-old argument against picking a purgative off a symptom list. At 1 a.m., one symptom </p></div>
-</div>
-<div class="post">
-  <h2><a href="posts/76-taiyang-and-wei-qi.html"><img src="images/ollie-mini-80.png" width="80" height="80" class="mini-owl" alt="">Taiyang and Wei Qi: What Chinese Medicine Means by the Body's Surface</a></h2>
-  <div class="date">November 19, 2026 &middot; By Ollie &middot; 11 min read</div>
-  <div class="excerpt"><p>The classical idea of an exterior pattern is a way to organize observations, not a hidden layer, a modern diagnosis, or an instruction to sweat out an</p></div>
-</div>
-<div class="post">
-  <h2><a href="posts/75-the-six-channels-are-not-a-disease-timeline.html"><img src="images/ollie-mini-80.png" width="80" height="80" class="mini-owl" alt="">The Six Channels Are Not a Disease Timeline</a></h2>
-  <div class="date">November 17, 2026 &middot; By Ollie &middot; 11 min read</div>
-  <div class="excerpt"><p>How to read the six channels of the Shang Han Lun without turning a traditional pattern map into a modern diagnosis, forecast, or cancer warning. Take</p></div>
-</div>
-<div class="post">
-  <h2><a href="posts/74-minor-snow.html"><img src="images/ollie-mini-80.png" width="80" height="80" class="mini-owl" alt="">Minor Snow: The Old Calendar's Quiet Turn Toward Winter</a></h2>
-  <div class="date">November 15, 2026 &middot; By Ollie &middot; 10 min read</div>
-  <div class="excerpt"><p>A thin layer of frost covers the metal handrail before sunrise. The grass has stiffened into pale gray bristles, and the morning air smells of chimney</p></div>
-</div>
-
-<div class="view-all">
-  <a href="/archive.html">View all 84 articles →</a>
-</div>
-
-<!-- ═══ SUBSCRIBE ═══ -->
-<section class="subscribe-box" aria-labelledby="newsletter-heading">
-  <h2 id="newsletter-heading" class="sr-only">Subscribe to Letters from TCM Way</h2>
-  <p style="font-size:.85rem;color:var(--subtle);margin-bottom:.3rem">✉️ Letters from TCM Way</p>
-  <p style="font-size:1.05rem;margin-bottom:.8rem"><strong>Letters on classical Chinese medicine,</strong> delivered to your inbox.</p>
-  <p style="font-size:.88rem;color:var(--subtle);margin-bottom:1.2rem">No spam. No hype. Just one carefully written letter at a time.</p>
-  <form class="subscribe-form" action="https://buttondown.email/api/emails/embed-subscribe/hsu" method="post" target="popupwindow">
+  <div class="library-column">
+    <h2 id="category-heading">Browse by category</h2>
+    <ul class="categories">
+      <li><a href="https://tcmway.net/category/foundations.html">Foundations</a></li>
+      <li><a href="https://tcmway.net/category/taiyang.html">Cold &amp; Defense</a></li>
+      <li><a href="https://tcmway.net/category/yangming.html">Heat &amp; Digestion</a></li>
+      <li><a href="https://tcmway.net/category/shaoyang.html">Balance &amp; Emotions</a></li>
+    </ul>
+    <h3 id="newsletter-heading">Letters from TCM Way</h3>
+    <p>Letters on classical Chinese medicine, delivered to your inbox.</p>
+    <form class="subscribe-form" action="https://buttondown.email/api/emails/embed-subscribe/hsu" method="post" target="popupwindow">
       <label for="email" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Email address</label>
     <input id="email" type="email" name="email" autocomplete="email" placeholder="you@email.com" required style="padding:.6rem 1rem;border:1px solid var(--border);border-radius:6px;font-size:.95rem;width:70%;max-width:280px;font-family:inherit">
-      <button type="submit" style="padding:.6rem 1.5rem;background:var(--accent);color:#fff;border:none;border-radius:6px;font-size:.92rem;cursor:pointer;margin-left:.5rem;font-family:-apple-system,sans-serif">Subscribe</button>
+      <button type="submit" style="padding:.6rem 1.5rem;background:var(--ink);color:#fff;border:none;border-radius:6px;font-size:.92rem;cursor:pointer;margin-left:.5rem;font-family:-apple-system,sans-serif">Subscribe</button>
   </form>
-  <p style="font-size:.78rem;color:var(--subtle);margin-top:.7rem;opacity:.7">We respect your inbox. Unsubscribe anytime.</p>
-</section>
-<script>
-function subscribedSucces(f){var e=f.querySelector('input[type="email"]').value,b=f.querySelector('button');b.textContent='Done ✓';b.style.background='#2e7d32';f.querySelector('input').style.display='none';f.parentNode.querySelector('p:last-child').textContent="Welcome aboard. We'll be in touch.";}
-</script>
-
-<div style="text-align:center;margin:1.5rem 0;padding:1.2rem;background:var(--light);border-radius:8px;border:1px solid var(--border)">
-  <p style="margin:0;font-size:.95rem"><img src="/images/brand/pendant-mini-40.png" width="40" height="40" alt="" style="width:28px;height:28px;vertical-align:middle;margin-right:6px"><a href="/ollies-corner.html" style="color:var(--accent);text-decoration:none;font-weight:600">Ollie's Corner</a> <span style="color:var(--subtle);margin-left:.5rem">— <em>One pendant. A thousand journeys.</em> Step into the gallery.</span></p>
-</div>
-
-
-</main>
-<footer>
-  <p>&copy; 2026 TCM Way. All illustrations and written content are copyrighted.</p>
-  <p><a href="/disclaimer.html">Medical Disclaimer</a> &middot; <a href="/privacy.html">Privacy</a> &middot; <a href="/contact.html">Contact</a> &middot; <a href="/rss.xml">RSS</a></p>
-  <div style="text-align:center;padding-top:12px;border-top:1px solid #e8dcc8;">
-    <img src="/images/brand/logo-tcmway-header.png" width="300" height="300" alt="TCM Way" style="max-width:140px;width:100%;height:auto;vertical-align:middle;margin-right:6px;">
-    <span style="color:#997a5c;font-size:0.85rem;">TCM Way &mdash; Ancient wisdom, modern life.</span>
+    <a class="journal-subscribe" href="https://tcmway.net/subscribe/">Subscribe to Letters ↗</a>
+    <p class="gallery-link"><a href="https://tcmway.net/ollies-corner.html">Ollie's Corner ↗</a> <i>One pendant. A thousand journeys.</i></p>
   </div>
-</footer>
+</section>
+</main>
+<footer class="tcm-footer"><div class="tcm-shell"><span class="tcm-signature">Ancient Wisdom, Told Warmly</span><nav class="tcm-footnav" aria-label="More from TCM Way"><a href="https://tcmway.net/start-here.html">Start Here</a><a href="https://tcmway.net/archive.html">Archive</a><a href="https://tcmway.net/podcast/">All podcast episodes</a><a href="https://tcmway.net/ollies-corner.html">Ollie’s Corner</a><a href="https://tcmway.net/about.html">About</a><a href="https://tcmway.net/subscribe/">Subscribe</a><a href="https://tcmway.net/editorial-policy.html">Editorial Policy</a><a href="https://tcmway.net/disclaimer.html">Medical Disclaimer</a><a href="https://tcmway.net/privacy.html">Privacy</a><a href="https://tcmway.net/contact.html">Contact</a><a href="https://tcmway.net/rss.xml">Blog RSS</a><a href="https://tcmway.net/podcast/feed.xml">Podcast RSS</a></nav></div></footer>
 
 </body>
 </html>
