@@ -1,0 +1,8 @@
+/* Keep two-dimensional comparisons intact without widening the entire story. */
+article a { overflow-wrap: anywhere; }
+.table-frame { margin-block: 1.5em; min-width: 0; max-width: 100%; }
+.table-scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
+.table-scroll table { margin-block: 0 !important; }
+.table-scroll:focus-visible { outline: 3px solid #8f3b20; outline-offset: 3px; }
+article .table-prompt { color: #753823; font: 600 14px/1.6 system-ui,sans-serif; margin: 0 0 6px; }
+@media(min-width: 760px) { .table-prompt { display: none; } }
