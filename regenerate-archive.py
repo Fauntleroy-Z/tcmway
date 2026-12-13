@@ -169,7 +169,9 @@ def scan_articles():
         desc = mdesc.group(1).strip() if mdesc else ""
         # 2026-08-19：正文词数（reading time 用，220 wpm）
         mbody = re.search(r'<article>(.*?)</article>', html, re.S)
-        plain = re.sub(r'<[^>]+>', ' ', mbody.group(1) if mbody else html)
+        body_content = mbody.group(1) if mbody else html
+        body_content = re.sub(r'<div class="reader-(?:context|tools)">.*?</div>', ' ', body_content, flags=re.S)
+        plain = re.sub(r'<[^>]+>', ' ', body_content)
         wc = len(plain.split())
         # 2026-08-21：首页 excerpt 取文章正文开头文本（剔除 meta/last-updated，
         # 兼容历史文章正文无 <p> 包裹的情况；截 150 字符）
@@ -178,7 +180,7 @@ def scan_articles():
             body_txt = re.sub(
                 r'<div class="meta">.*?</div>|<div class="last-updated".*?</div>',
                 " ",
-                mbody.group(1),
+                body_content,
                 flags=re.S,
             )
             body_txt = re.sub(r'<h1>.*?</h1>|<h2>.*?</h2>', " ", body_txt, flags=re.S)
@@ -243,7 +245,36 @@ def assign_categories(articles):
     return cat_map, uncategorized
 
 # ─── Generate Archive ───
+# Search spellings not always present in English headlines or summaries.
+ARCHIVE_TERMS = {
+    "09": "Shanghan Lun six stages",
+    "16": "yinyang",
+    "17": "wu xing five phases",
+    "19": "san bao",
+    "20": "Shanghan Lun",
+    "36": "da shu solar term",
+    "44": "li qiu solar term",
+    "45": "san fu tian",
+    "49": "chu shu solar term",
+    "50": "Huangdi Neijing Huang Di Nei Jing",
+    "52": "ba duan jin eight brocades",
+    "53": "bai lu solar term",
+    "55": "he gu LI 4",
+    "57": "gui zhi",
+    "67": "shuang jiang solar term",
+    "70": "xue",
+    "74": "xiao xue solar term",
+    "75": "Shang Han Lun six stages",
+    "76": "tai yang wei qi",
+    "77": "yang ming constipation",
+    "78": "da xue solar term",
+    "79": "jin ye Ling Shu",
+}
+
+
 def generate_archive(articles, cat_map, uncategorized=None):
+    from html import escape, unescape
+
     uncategorized = uncategorized or {}
     header = '''<!DOCTYPE html>
 <html lang="en">
@@ -266,91 +297,70 @@ def generate_archive(articles, cat_map, uncategorized=None):
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://tcmway.net/archive.html">
 <link rel="alternate" type="application/rss+xml" title="TCM Way RSS Feed" href="https://tcmway.net/rss.xml">
-<style>
-  :root{--bg:#fdf6ee;--text:#3b2a1a;--accent:#b83a2a;--accent-warm:#e8a87c;--light:#fef0e2;--border:#e8d5c0;--subtle:#8a6d54}
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--text);line-height:2;max-width:720px;margin:0 auto;padding:0 1.5rem 3rem}
-  header{text-align:center;padding:3rem 0 2rem;border-bottom:2px solid var(--border);margin-bottom:2.5rem}
-  header h1{font-size:2rem;font-weight:500;letter-spacing:.08em;color:var(--accent);display:inline-block}
-  header h1::after{content:"";display:block;width:90%;height:3px;margin:6px auto 0;background:linear-gradient(90deg,transparent,var(--accent-warm),var(--accent),var(--accent-warm),transparent);border-radius:2px}
-  nav{margin-top:1.5rem}
-  nav a{color:var(--subtle);text-decoration:none;margin:0 .8rem;font-size:.9rem;letter-spacing:.06em}
-  nav a:hover{color:var(--accent)}
-  h2{color:var(--accent);font-size:1.25rem;margin:2.2rem 0 .8rem;border-left:4px solid var(--accent-warm);padding-left:.8rem}
-  .article-list{list-style:none;padding:0}
-  .article-list li{margin:.5rem 0;padding:.6rem 1rem;background:#fff;border-radius:6px;border:1px solid var(--border);display:flex;align-items:flex-start;gap:.8rem;transition:box-shadow .2s}
-  .article-list li:hover{box-shadow:0 2px 6px rgba(0,0,0,.06)}
-  .art-num{background:var(--accent);color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;flex-shrink:0;margin-top:3px}
-  .art-info{flex:1}
-  .art-info a{color:var(--text);text-decoration:none;font-weight:700;font-size:.95rem}
-  .art-info a:hover{color:var(--accent)}
-  .art-date{font-size:.75rem;color:var(--subtle);text-transform:uppercase;letter-spacing:.05em}
-  footer{text-align:center;padding:3rem 0 1rem;color:var(--subtle);font-size:.82rem;border-top:2px solid var(--border);margin-top:3rem;letter-spacing:.04em;line-height:2}
-  footer a{color:var(--accent);text-decoration:none}
-  .brand-symbol{display:block;margin:0 auto 1.2rem;width:110px;height:auto}
-  @media(max-width:600px){body{padding:0 1rem 2rem}header{padding:2rem 0 1.5rem}header h1{font-size:1.8rem}}
-</style>
+<link rel="stylesheet" href="/assets/journal/theme.css">
+<link rel="stylesheet" href="/assets/journal/archive.css?v=20261213">
+<script defer src="/js/reader-events.js?v=20261213"></script>
+<script defer src="/js/archive-search.js?v=20261213"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"TCM Way","url":"https://tcmway.net/","description":"Ancient wisdom, modern life — classical Chinese medicine translated for the modern mind."},{"@type":"Organization","name":"TCM Way","url":"https://tcmway.net/","logo":"https://tcmway.net/images/brand/logo-tcmway-header.png"}]}
 </script>
 <link rel="stylesheet" href="/css/mobile-accessibility.css?v=20261128-skip-link">
+<link rel="stylesheet" href="/assets/journal/brand-restoration.css?v=20261213">
 </head>
 <body>
-<a class="skip-link" href="#main-content">Skip to main content</a>
+<a class="tcm-skip" href="#main-content">Skip to content</a>
+<header class="tcm-masthead"><div class="tcm-shell">
+<div class="tcm-topline"><a class="tcm-wordmark" href="/" aria-label="TCM Way home"><img src="/images/brand/logo-tcmway-header.png" width="300" height="300" alt="TCM Way — hand-drawn yin-yang pendant and brush lettering"></a>
+<nav class="tcm-navigation" aria-label="Primary"><a href="/archive.html" aria-current="page">Archive</a><a href="/start-here.html">Start Here</a><a href="/podcast/">Podcast</a><a href="/about.html"><img width="26" height="26" src="/images/ollie-mini-80.png" alt=""> About</a></nav></div></div></header>
 
-<header>
-  <img src="/images/brand/logo-tcmway-header.png" width="300" height="300" class="brand-symbol" alt="TCM Way">
-  <h1>TCM Way</h1>
-  <nav>
-    <a href="/">Home</a>
-    <a href="/start-here.html">Start Here</a>
-    <a href="/archive.html">Archive</a>
-    <a href="/podcast/">Podcast</a>
-    <a href="/ollies-corner.html">Ollie's Corner</a>
-    <a href="/about.html">About</a>
-  </nav>
-</header>
-
-<main id="main-content" tabindex="-1">
-
-<p style="text-align:center;color:var(--subtle);margin-bottom:1.5rem">''' + str(len(articles)) + ''' articles · Browse by category or scroll through all</p>
+<main id="main-content" class="archive-library" tabindex="-1">
+<h1>Article archive</h1>
+<div id="archive-filters" class="archive-filters" role="search" aria-label="Articles" hidden>
+  <label>Search articles
+    <input id="archive-search" type="search" placeholder="Try sleep, wei qi or #76" autocomplete="off" spellcheck="false" aria-controls="archive-results">
+  </label>
+  <label>Topic
+    <select id="archive-topic" aria-controls="archive-results">
+      <option value="">All topics</option>
 '''
-
+    groups = [(key, info["name"], sorted(cat_map[key]))
+              for key, info in CATEGORIES.items() if cat_map.get(key)]
+    if uncategorized:
+        groups.append(("other", "More Articles", sorted(uncategorized)))
+    for key, name, _ in groups:
+        header += f'      <option value="{key}">{escape(name)}</option>\n'
+    header += f'''    </select>
+  </label>
+  <button type="button">Clear</button>
+</div>
+<p id="archive-count" class="archive-status" role="status" aria-live="polite" aria-atomic="true">{len(articles)} articles</p>
+<p id="archive-empty" class="archive-empty" hidden>No matches. Try a broader keyword such as “sleep” or choose All topics.</p>
+<div id="archive-results">
+'''
     body = ""
-    for cat, info in CATEGORIES.items():
-        nums = sorted(cat_map.get(cat, []))
-        if not nums:
-            continue
-        body += f'<h2>{info["name"]}</h2>\n'
-        if info.get("subtitle"):
-            body += f'<p style="color:var(--subtle);font-size:.88rem;margin-bottom:1rem">{info["subtitle"]}</p>\n'
-        body += '<ul class="article-list">\n'
+    for key, name, nums in groups:
+        body += f'<section class="archive-group" data-topic="{key}" aria-labelledby="topic-{key}">\n'
+        body += f'<h2 id="topic-{key}">{escape(name)}</h2>\n<ul class="article-list">\n'
         for num in nums:
             art = articles[num]
-            note_badge = ' <span class="note-badge">Field Note</span>' if art.get("is_note") else ''
-            body += f'  <li><span class="art-num">{art.get("display", num)}</span><span class="art-info"><a href="/posts/{art["file"]}">{art["title"]}</a>{note_badge}<br><span class="art-date">{art["date"]} &middot; {reading_time(art["wc"])} min read</span></span></li>\n'
-        body += '</ul>\n'
-
-    # Fallback: render any uncategorized articles so new posts never silently vanish
-    if uncategorized:
-        body += '<h2>More Articles</h2>\n'
-        body += '<ul class="article-list">\n'
-        for num in sorted(uncategorized):
-            art = articles[num]
-            note_badge = ' <span class="note-badge">Field Note</span>' if art.get("is_note") else ''
-            body += f'  <li><span class="art-num">{art.get("display", num)}</span><span class="art-info"><a href="/posts/{art["file"]}">{art["title"]}</a>{note_badge}<br><span class="art-date">{art["date"]} &middot; {reading_time(art["wc"])} min read</span></span></li>\n'
-        body += '</ul>\n'
+            number = art.get("display", str(num))
+            prefix = art["file"].split("-")[0]
+            keywords = escape(unescape(art.get("desc", "")) + " " + ARCHIVE_TERMS.get(prefix, ""))
+            badge = '<span class="note-badge">Field Note · </span>' if art.get("is_note") else ""
+            label = str(number) if art.get("is_note") else f"#{number}"
+            body += (
+                f'  <li data-number="{number}" data-keywords="{keywords.strip()}">'
+                f'<span class="art-num">{label}</span><span class="art-info">'
+                f'<a href="/posts/{escape(art["file"])}">{escape(unescape(art["title"]))}</a>'
+                f'<span class="art-date">{badge}{escape(art["date"])} &middot; '
+                f'{reading_time(art["wc"])} min read</span></span></li>\n'
+            )
+        body += '</ul>\n</section>\n'
+    body += '</div>\n'
 
     footer = '''
 </main>
-<footer>
-  <p>&copy; 2026 TCM Way. All illustrations and written content are copyrighted.</p>
-  <p><a href="/disclaimer.html">Medical Disclaimer</a> &middot; <a href="/privacy.html">Privacy</a> &middot; <a href="/contact.html">Contact</a> &middot; <a href="/rss.xml">RSS</a></p>
-  <div style="text-align:center;padding-top:12px;border-top:1px solid #e8dcc8;">
-    <img src="/images/brand/logo-tcmway-header.png" width="300" height="300" alt="TCM Way" style="max-width:140px;width:100%;height:auto;vertical-align:middle;margin-right:6px;">
-    <span style="color:#997a5c;font-size:0.85rem;">TCM Way &mdash; Ancient wisdom, modern life.</span>
-  </div>
-</footer>
+<footer class="tcm-footer"><div class="tcm-shell"><span class="tcm-signature">© 2026 TCM Way</span><nav class="tcm-footnav" aria-label="More from TCM Way"><a href="/start-here.html">Start Here</a><a href="/archive.html">Archive</a><a href="/podcast/">All podcast episodes</a><a href="/ollies-corner.html">Ollie’s Corner</a><a href="/about.html">About</a><a href="/subscribe/">Subscribe</a><a href="/editorial-policy.html">Editorial Policy</a><a href="/disclaimer.html">Medical Disclaimer</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a><a href="/rss.xml">Blog RSS</a><a href="/podcast/feed.xml">Podcast RSS</a></nav></div></footer>
 </body>
 </html>'''
 

@@ -24,81 +24,25 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TCM Way">
 <meta name="twitter:card" content="summary">
-<style>
-  :root {
-    --bg: #fdf6ee;
-    --text: #3b2a1a;
-    --accent: #b83a2a;
-    --accent-warm: #e8a87c;
-    --light: #fef0e2;
-    --border: #e8d5c0;
-    --subtle: #8a6d54;
-    --gold: #c9a84c;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-.brand-symbol{display:block;margin:0 auto 1.2rem;width:110px;height:auto}
-  body { font-family: Georgia, 'Times New Roman', serif; background: var(--bg); color: var(--text); line-height: 1.9; max-width: 720px; margin: 0 auto; padding: 2rem 1.5rem; }
-  header { text-align: center; padding: 2rem 0 2rem; border-bottom: 1px solid var(--border); margin-bottom: 2.5rem; }
-  header h1 { font-size: 2rem; font-weight: normal; letter-spacing: 0.04em; color: var(--accent); }
-  nav { margin-top: 1rem; }
-  nav a { color: var(--subtle); text-decoration: none; margin: 0 0.8rem; font-size: 0.95rem; }
-  nav a:hover { color: var(--accent); }
-  h2 { font-weight: normal; color: var(--accent); margin: 2rem 0 1rem; font-size: 1.4rem; }
-  p { margin-bottom: 1.2rem; }
-  footer { text-align: center; padding: 2rem 0; color: var(--subtle); font-size: 0.85rem; border-top: 1px solid var(--border); margin-top: 3rem; }
-  footer a { color: var(--accent); text-decoration: none; }
 
-  /* ===== Direction B: 赤縁·温暖手工感 ===== */
-  header h1 { position: relative; display: inline-block; }
-  header h1::after {
-    content: '';
-    position: absolute;
-    bottom: -4px; left: 0;
-    width: 100%; height: 3px;
-    background: linear-gradient(90deg, #b83a2a 0%, #e8a87c 60%, transparent 100%);
-    border-radius: 2px;
-  }
-  h2 { border-left: 4px solid var(--accent-warm); padding-left: 0.8rem !important; }
-  h3 { border-left: 3px solid var(--accent-warm); padding-left: 0.6rem; }
-  blockquote { 
-    background: var(--light); 
-    border-left: none; 
-    padding: 1rem 1.5rem 1rem 2rem; 
-    margin: 1.5rem 0; 
-    border-radius: 4px; 
-    position: relative; 
-  }
-  blockquote::before { content: "✦"; color: var(--accent); font-size: 1.2rem; position: absolute; left: 0.6rem; top: 0.9rem; }
-  .warning { border-left-color: var(--accent) !important; }
-  .email-box { border-color: var(--accent) !important; }
-  .bonus-box { background: linear-gradient(135deg, #fef0e2 0%, #f8dcc8 100%) !important; }
-
-  @media(max-width:600px){.brand-symbol{width:120px}}
-  @media(max-width:400px){.brand-symbol{width:100px}}
-</style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"TCM Way","url":"https://tcmway.net/","description":"Ancient wisdom, modern life — classical Chinese medicine translated for the modern mind."},{"@type":"Organization","name":"TCM Way","url":"https://tcmway.net/","logo":"https://tcmway.net/images/brand/logo-tcmway-header.png"}]}
 </script>
 <link rel="stylesheet" href="/css/mobile-accessibility.css?v=20261118-a11y">
+<link rel="stylesheet" href="/assets/journal/theme.css">
+<link rel="stylesheet" href="/assets/journal/brand-restoration.css">
+<script defer src="/js/reader-events.js?v=20261213"></script>
 </head>
 <body>
 
-<header>
-      <img width="300" height="300" src="/images/brand/logo-tcmway-header.png" class="brand-symbol" alt="TCM Way — yin-yang pendant">
-  <h1>TCM Way</h1>
-    <nav>
-    <a href="/">Home</a>
-    <a href="/start-here.html">Start Here</a>
-    <a href="/archive.html">Archive</a>
-    <a href="/podcast/">Podcast</a>
-    <a href="/ollies-corner.html">Ollie's Corner</a>
-    <a href="/about.html">About</a>
-  </nav>
-</header>
-<main id="main-content">
+<a class="tcm-skip" href="#main-content">Skip to content</a>
+<header class="tcm-masthead"><div class="tcm-shell">
+<div class="tcm-topline"><a class="tcm-wordmark" href="/" aria-label="TCM Way home"><img src="/images/brand/logo-tcmway-header.png" width="300" height="300" alt="TCM Way — hand-drawn yin-yang pendant and brush lettering"></a>
+<nav class="tcm-navigation" aria-label="Primary"><a href="/archive.html">Archive</a><a href="/start-here.html">Start Here</a><a href="/podcast/">Podcast</a><a href="/about.html" aria-current="page"><img width="26" height="26" src="/images/ollie-mini-80.png" alt=""> About</a></nav></div></div></header>
+<main class="author-page" tabindex="-1" id="main-content">
 
 
-<h2>Who Is Ollie?</h2>
+<img class="author-portrait" src="/images/ollie-hero-240.webp" width="240" height="240" alt="Ollie, the owl who wears the TCM Way pendant"><h1>Who Is Ollie?</h1>
 
 <p>Ollie is my pen name. The owl is part of the same idea: a curious, unpretentious guide who is more interested in helping you understand a tradition than in becoming a personality.</p>
 
@@ -137,14 +81,7 @@
 
 
 </main>
-<footer>
-  <p>&copy; 2026 TCM Way. All illustrations and written content are copyrighted.</p>
-  <p><a href="/disclaimer.html">Medical Disclaimer</a> &middot; <a href="/editorial-policy.html">Editorial Policy</a> &middot; <a href="/privacy.html">Privacy</a> &middot; <a href="/contact.html">Contact</a> &middot; <a href="/rss.xml">RSS</a></p>
-  <div style="text-align:center;padding-top:12px;border-top:1px solid #e8dcc8;">
-    <img width="300" height="300" src="/images/brand/logo-tcmway-header.png" alt="TCM Way" style="max-width:140px;width:100%;height:auto;vertical-align:middle;margin-right:6px;">
-    <span style="color:#997a5c;font-size:0.85rem;">TCM Way &mdash; Ancient wisdom, modern life.</span>
-  </div>
-</footer>
+<footer class="tcm-footer"><div class="tcm-shell"><span class="tcm-signature">© 2026 TCM Way</span><nav class="tcm-footnav" aria-label="More from TCM Way"><a href="/start-here.html">Start Here</a><a href="/archive.html">Archive</a><a href="/podcast/">All podcast episodes</a><a href="/ollies-corner.html">Ollie’s Corner</a><a href="/about.html">About</a><a href="/subscribe/">Subscribe</a><a href="/editorial-policy.html">Editorial Policy</a><a href="/disclaimer.html">Medical Disclaimer</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a><a href="/rss.xml">Blog RSS</a><a href="/podcast/feed.xml">Podcast RSS</a></nav></div></footer>
 
 </body>
 </html>

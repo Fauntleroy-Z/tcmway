@@ -21,87 +21,37 @@
 <meta property="og:site_name" content="TCM Way">
 <meta name="twitter:card" content="summary_large_image">
 
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: Georgia, serif; background: #fdfaf3; color: #2c2416; line-height: 1.7; max-width: 720px; margin: 0 auto; padding: 40px 20px; }
 
-  /* Navigation */
-  nav { text-align: center; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid #e8dcc8; }
-  nav a { color: #8b7355; text-decoration: none; margin: 0 0.8rem; font-size: 0.95rem; }
-  nav a:hover { color: #b83a2a; }
 
-  h1 { font-size: 2.2em; margin-bottom: 4px; color: #5c3a1e; }
-  .tagline { color: #8b7355; font-size: 1.1em; margin-bottom: 30px; font-style: italic; }
-  .cover { width: 200px; height: 200px; border-radius: 12px; float: right; margin: 0 0 20px 24px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
-  .listen { display: flex; gap: 12px; margin: 20px 0 40px; flex-wrap: wrap; }
-  .listen a { display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-family: -apple-system, sans-serif; font-size: 14px; font-weight: 600; }
-  .btn-spotify { background: #1DB954; color: #fff; }
-  .btn-apple { background: #000; color: #fff; }
-  .btn-youtube { background: #FF0000; color: #fff; }
-  .btn-rss { background: #f5f0e8; color: #5c3a1e; border: 1px solid #d4c8b0; }
-
-  .episode { border-top: 1px solid #e8dcc8; padding: 24px 0; display: flex; gap: 16px; align-items: flex-start; }
-  .ep-num { font-size: 2em; color: #c4a97d; font-weight: bold; min-width: 50px; line-height: 1; }
-  .ep-info { flex: 1; }
-  .ep-info h2 { font-size: 1.2em; margin-bottom: 6px; color: #5c3a1e; }
-  .ep-info .date { font-size: 0.85em; color: #a09080; margin-bottom: 8px; }
-  .ep-info p { font-size: 0.95em; color: #4a3728; }
-  .ep-info audio { width: 100%; margin-top: 10px; }
-  .ep-info .read-article { display: inline-block; margin-top: 8px; font-size: 0.9em; color: #b83a2a; text-decoration: none; border-bottom: 1px dotted #b83a2a; }
-  .ep-info .read-article:hover { border-bottom-style: solid; }
-
-  footer { margin-top: 50px; padding-top: 20px; border-top: 1px solid #e8dcc8; font-size: 0.85em; color: #a09080; text-align: center; }
-  footer a { color: #5c3a1e; }
-
-  @media (max-width: 600px) {
-    body { padding: 20px 16px; }
-    nav a { margin: 0 0.4rem; font-size: 0.88rem; }
-    h1 { font-size: 1.7em; }
-    .tagline { font-size: 1em; }
-    .cover { width: 120px; height: 120px; float: none; margin: 0 auto 16px; display: block; }
-    .episode { flex-direction: column; gap: 4px; }
-    .ep-num { font-size: 1.5em; min-width: auto; }
-    .ep-info h2 { font-size: 1.1em; }
-    .listen { gap: 8px; }
-    .listen a { padding: 8px 14px; font-size: 13px; }
-  }
-</style>
-<style>/* 2026-09-12 语义化标题层级：保持原视觉（Shadow） */
-h2.sec{font-weight:normal;font-size:1.05rem;margin:1.5rem 0 .5rem;border-left:0;padding-left:0;color:inherit}
-h3.sub{font-weight:normal;font-size:1rem;margin:1.25rem 0 .4rem;color:inherit}
-</style>
 <link rel="stylesheet" href="/css/mobile-accessibility.css?v=20261128-skip-link">
+<link rel="stylesheet" href="/assets/journal/theme.css">
+<link rel="stylesheet" href="/assets/journal/brand-restoration.css">
+<script defer src="/js/reader-events.js?v=20261213"></script>
 </head>
 <body>
-<a class="skip-link" href="#podcast-content">Skip to main content</a>
-<main id="main-content">
+<a class="tcm-skip" href="#main-content">Skip to content</a>
+<header class="tcm-masthead"><div class="tcm-shell">
+<div class="tcm-topline"><a class="tcm-wordmark" href="/" aria-label="TCM Way home"><img src="/images/brand/logo-tcmway-header.png" width="300" height="300" alt="TCM Way — hand-drawn yin-yang pendant and brush lettering"></a>
+<nav class="tcm-navigation" aria-label="Primary"><a href="/archive.html">Archive</a><a href="/start-here.html">Start Here</a><a href="/podcast/" aria-current="page">Podcast</a><a href="/about.html"><img width="26" height="26" src="/images/ollie-mini-80.png" alt=""> About</a></nav></div></div></header><main tabindex="-1" id="main-content" class="podcast-catalog">
+<div class="catalog-hero">
 
+<img class="cover" src="/images/brand/logo-east-inner-podcast.webp" width="310" height="310" alt="East &amp; Inner Podcast — yin-yang pendant">
 
-<nav>
-  <a href="/">Home</a>
-  <a href="/start-here.html">Start Here</a>
-  <a href="/archive.html">Archive</a>
-  <a href="/podcast/" style="color:#b83a2a;">🎧 Podcast</a>
-  <a href="/ollies-corner.html">🖼️ Ollie's Corner</a>
-  <a href="/about.html">About</a>
-</nav>
-
-<img class="cover" src="/images/brand/logo-east-inner-podcast.png" alt="East &amp; Inner Podcast — yin-yang pendant">
-
-<h1 id="podcast-content" tabindex="-1">East &amp; Inner</h1>
+<div class="catalog-copy"><h1 id="podcast-content" tabindex="-1">East &amp; Inner</h1>
 <p class="tagline">
   <img src="/images/ollie-mini-80.png" alt="Ollie" style="width:28px;height:28px;border-radius:50%;vertical-align:middle;margin-right:6px;">
-  Classical Chinese medicine, translated for the modern ear. Hosted by Ollie.
+  Classical Chinese medicine, translated for the modern ear. Hosted by <a href="/about.html">Ollie</a>.
 </p>
 
 <div class="listen">
-  <a class="btn-rss" href="feed.xml">📡 RSS</a>
-  <a class="btn-apple" href="https://podcasts.apple.com/us/podcast/east-inner-with-ollie/id6792286913" target="_blank" rel="noopener" style="background:#000;color:#fff;padding:8px 18px;border-radius:6px;text-decoration:none;font-size:0.9rem;display:inline-block;margin:4px;">🎙 Apple Podcasts</a>
-  <a class="btn-spotify" href="https://open.spotify.com/show/033MpqBAiWk5JSEcLh8lmH" target="_blank" rel="noopener" style="background:#1DB954;color:#fff;padding:8px 18px;border-radius:6px;text-decoration:none;font-size:0.9rem;display:inline-block;margin:4px;">🟢 Spotify</a>
-  <a class="btn-youtube" href="https://www.youtube.com/@tcmway" target="_blank" rel="noopener" style="background:#FF0000;color:#fff;padding:8px 18px;border-radius:6px;text-decoration:none;font-size:0.9rem;display:inline-block;margin:4px;">📺 YouTube</a>
+  <a class="btn-rss" href="feed.xml">RSS</a>
+  <a class="btn-apple" href="https://podcasts.apple.com/us/podcast/east-inner-with-ollie/id6792286913" target="_blank" rel="noopener">Apple Podcasts</a>
+  <a class="btn-spotify" href="https://open.spotify.com/show/033MpqBAiWk5JSEcLh8lmH" target="_blank" rel="noopener">Spotify</a>
+  <a class="btn-youtube" href="https://www.youtube.com/@tcmway" target="_blank" rel="noopener">YouTube</a>
 </div>
 
-<h2 style="color:#8b7355;margin-bottom:16px;font-size:0.9em;text-transform:uppercase;letter-spacing:1px;" class="sec">Episodes</h2>
+</div></div>
+<h2 class="sec">Episodes</h2>
 
 <div class="episode" id="ep26">
   <div class="ep-num">26</div>
@@ -109,7 +59,7 @@ h3.sub{font-weight:normal;font-size:1rem;margin:1.25rem 0 .4rem;color:inherit}
     <h2><a href="/podcast/three-days-four-stories.html">Three Days, Four Stories</a></h2>
     <div class="date">December 5, 2026 · 18:07</div>
     <p>A late-night forum post says it has been three days. Ollie follows four different stories behind the same count, reading the Yangming chapter of the Discussion of Cold Damage alongside details a calendar cannot supply. What changes when we ask what happened before, what changed afterward, and what the number leaves out?</p>
-    <audio controls preload="none">
+    <audio controls preload="none" aria-label="Play East and Inner, episode 26">
       <source src="ep26.mp3" type="audio/mpeg">
     </audio>
     <a class="read-article" href="/posts/77-yangming-heat-digestion-foundations.html">📖 Read the article →</a>
@@ -122,7 +72,7 @@ h3.sub{font-weight:normal;font-size:1rem;margin:1.25rem 0 .4rem;color:inherit}
     <h2>The Body’s Surface</h2>
     <div class="date">November 28, 2026 · 19 min</div>
     <p>One traveler at a station door wants a scarf back. Another barely feels the draft. What would an early reader of Chinese medicine notice about their collars, their skin, and the timing of the chill? Ollie reads two Taiyang passages from the Discussion of Cold Damage and follows one small difference between them: whether sweat had already appeared. Along the way, he explains what Wei Qi meant to those readers and where that vocabulary reaches its limits.</p>
-    <audio controls preload="none">
+    <audio controls preload="none" aria-label="Play East and Inner, episode 25">
       <source src="ep25.mp3" type="audio/mpeg">
     </audio>
     <a class="read-article" href="/posts/76-taiyang-and-wei-qi.html">📖 Read the article →</a>
@@ -135,7 +85,7 @@ h3.sub{font-weight:normal;font-size:1rem;margin:1.25rem 0 .4rem;color:inherit}
     <h2>The Wrist: What a Pulse Can and Cannot Tell You</h2>
     <div class="date">November 21, 2026 · 16:26</div>
     <p>An old palace story turns a pulse into theater. This episode asks what three fingers can actually notice: rate, rhythm, pressure, position, and texture. It follows the classical debate over the wrist, explains why the organ map is a traditional language rather than a second circulation, examines modern reliability research, and closes with safety boundaries and a seven-day observation exercise.</p>
-    <audio controls preload="none">
+    <audio controls preload="none" aria-label="Play East and Inner, episode 24">
       <source src="ep24.mp3" type="audio/mpeg">
     </audio>
     <a class="read-article" href="/posts/73-at-the-wrist-tcm-pulse-reading.html">📖 Read the article →</a>
@@ -148,7 +98,7 @@ h3.sub{font-weight:normal;font-size:1rem;margin:1.25rem 0 .4rem;color:inherit}
     <h2>Blood and the Mind</h2>
     <div class="date">November 14, 2026 · 18:20</div>
     <p>A normal blood count can sit beside fatigue, dry eyes, restless sleep, a late period, and a two-thirty waking. This episode separates laboratory blood from the traditional map of Xue, follows the Heart-Shen and Liver-ethereal soul link, traces the classical Blood formation relay, and compares Blood Deficiency, Stasis, and Heat — with clear safety boundaries and a seven-day observation exercise.</p>
-    <audio controls preload="none">
+    <audio controls preload="none" aria-label="Play East and Inner, episode 23">
       <source src="ep23.mp3" type="audio/mpeg">
     </audio>
     <a class="read-article" href="/posts/70-blood-is-not-just-red-liquid.html">📖 Read the article →</a>
@@ -161,7 +111,7 @@ h3.sub{font-weight:normal;font-size:1rem;margin:1.25rem 0 .4rem;color:inherit}
     <h2>Appetite Is Your Body's Health Barometer</h2>
     <div class="date">November 7, 2026 · 15:28</div>
     <p>Black coffee at seven can quiet an empty stomach for an hour. By the afternoon, the overdue bill arrives. This episode uses an owl on an oak limb to explore appetite as a signal, the stomach and spleen as granary officials, four traditional patterns, and a seven-day audit — with a clear boundary for symptoms that need medical care.</p>
-    <audio controls preload="none">
+    <audio controls preload="none" aria-label="Play East and Inner, episode 22">
       <source src="ep22.mp3" type="audio/mpeg">
     </audio>
     <a class="read-article" href="/posts/68-appetite-is-your-body-health-barometer.html">📖 Read the article →</a>
@@ -174,7 +124,7 @@ h3.sub{font-weight:normal;font-size:1rem;margin:1.25rem 0 .4rem;color:inherit}
     <h2>Cold Feet Aren't Just Bad Circulation</h2>
     <div class="date">October 31, 2026 · 11:42</div>
     <p>Your sweater is warm, but your toes feel like ice. This episode uses a woodstove at the end of a hallway to explore Yang, Blood, and Qi, then walks through five traditional patterns behind cold limbs, the look-alikes, and the signs that need medical attention.</p>
-    <audio controls preload="none">
+    <audio controls preload="none" aria-label="Play East and Inner, episode 21">
       <source src="ep21.mp3" type="audio/mpeg">
     </audio>
     <a class="read-article" href="/posts/69-cold-feet-more-than-poor-circulation.html">📖 Read the article →</a>
@@ -187,7 +137,7 @@ h3.sub{font-weight:normal;font-size:1rem;margin:1.25rem 0 .4rem;color:inherit}
     <h2>The Six Doors of the Night</h2>
     <div class="date">October 24, 2026 · 21:55</div>
     <p>Three people cannot sleep tonight, but their nights break in completely different ways. One mind will not switch off; one body jolts awake at two; one person sleeps eight hours and wakes feeling flattened. This is a field guide to the six doors of the night — the hour, the sensation, and the morning after.</p>
-    <audio controls preload="none">
+    <audio controls preload="none" aria-label="Play East and Inner, episode 20">
       <source src="ep20.mp3" type="audio/mpeg">
     </audio>
     <a class="read-article" href="/posts/65-your-insomnia-has-a-type-a-tcm-field-guide.html">📖 Read the article →</a>
@@ -200,7 +150,7 @@ h3.sub{font-weight:normal;font-size:1rem;margin:1.25rem 0 .4rem;color:inherit}
     <h2>Shen, Hun, Po — TCM's Map of the Mind</h2>
     <div class="date">October 17, 2026 · 16:10</div>
     <p>At three fifteen in the morning, the room is dark and the body is awake — but which part? Everyday speech already gives us a council: a heart that is not in it, a mind that drifts, a gut that decides before the head catches up. This episode follows the classical map of the spirit that decides, the wandering soul that dreams, and the physical soul that keeps the body in bed.</p>
-    <audio controls preload="none">
+    <audio controls preload="none" aria-label="Play East and Inner, episode 19">
       <source src="ep19.mp3?v=5" type="audio/mpeg">
     </audio>
     <a class="read-article" href="/posts/64-shen-hun-po-tcm-map-of-the-mind.html">📖 Read the article →</a>
@@ -213,7 +163,7 @@ h3.sub{font-weight:normal;font-size:1rem;margin:1.25rem 0 .4rem;color:inherit}
     <h2>Overthinking Is a Spleen Problem</h2>
     <div class="date">October 11, 2026 · 10:35</div>
     <p>One sentence from two in the afternoon, replayed for the ninth time at two in the morning. In the Chinese medical tradition, the loop that will not close settles in the middle of the body — and the tradition gave it a granary, a formula, and a kitchen. From the midnight table through the classical texts to the gut's own nervous system.</p>
-    <audio controls preload="none">
+    <audio controls preload="none" aria-label="Play East and Inner, episode 18">
       <source src="ep18.mp3" type="audio/mpeg">
     </audio>
     <a class="read-article" href="/posts/63-overthinking-is-a-spleen-problem.html">📖 Read the article →</a>
@@ -226,7 +176,7 @@ h3.sub{font-weight:normal;font-size:1rem;margin:1.25rem 0 .4rem;color:inherit}
     <h2>Why Grief Lives in Your Lungs</h2>
     <div class="date">October 4, 2026 · 11:20</div>
     <p>The chest tightens, the voice thins, the breath becomes work. Chinese medicine has a map for that — grief belongs to the Lungs. From a kitchen table to the classical texts, through a novelist's dying poet, and into what modern medicine quietly agrees about: grief is not only mental.</p>
-    <audio controls preload="none">
+    <audio controls preload="none" aria-label="Play East and Inner, episode 17">
       <source src="ep17.mp3" type="audio/mpeg">
     </audio>
     <a class="read-article" href="/posts/58-why-grief-lives-in-your-lungs.html">📖 Read the article →</a>
@@ -239,7 +189,7 @@ h3.sub{font-weight:normal;font-size:1rem;margin:1.25rem 0 .4rem;color:inherit}
     <h2>Gua Sha Isn't Just a Beauty Hack</h2>
     <div class="date">September 26, 2026 · 21:45</div>
     <p>The jade stone on a beauty shelf and the soup spoon in your grandmother's drawer come from the same practice — one that raises red streaks on the skin on purpose. What the scrape does to the skin, what the tradition reads in the marks, what the trials actually found, who should treat it with extra caution, and why the same streak can mean care to one family and harm to another.</p>
-    <audio controls preload="none">
+    <audio controls preload="none" aria-label="Play East and Inner, episode 16">
       <source src="ep16.mp3?v=3" type="audio/mpeg">
     </audio>
     <a class="read-article" href="/posts/59-gua-sha-isnt-just-a-beauty-hack.html">📖 Read the article →</a>
@@ -252,7 +202,7 @@ h3.sub{font-weight:normal;font-size:1rem;margin:1.25rem 0 .4rem;color:inherit}
     <h2>Cupping Isn't Bruising. Those Purple Circles Are Something Else.</h2>
     <div class="date">September 19, 2026 · 00:34</div>
     <p>The purple circles from the 2016 Olympics were not bruises from a blow. What cupping actually is, how a session feels, what the tradition says about the marks, where else in the world suction therapy appears, and what the evidence and the risks really look like. Adapted from the TCM Way field note.</p>
-    <audio controls preload="none">
+    <audio controls preload="none" aria-label="Play East and Inner, episode 15">
       <source src="ep15.mp3" type="audio/mpeg">
     </audio>
     <a class="read-article" href="/posts/fn05-cupping-isnt-bruising.html">📖 Read the article →</a>
@@ -265,7 +215,7 @@ h3.sub{font-weight:normal;font-size:1rem;margin:1.25rem 0 .4rem;color:inherit}
     <h2>The Physics of Acupuncture (No, It's Not Magic)</h2>
     <div class="date">September 12, 2026 · 10:34</div>
     <p>What actually happens when a needle goes in? Not the philosophy — the physics. Collagen winding around the needle shaft, the body's own pain chemistry, adenosine in mice, brain scans that shift, and what the old texts called de qi. Real findings and real limits, side by side. Adapted from TCM Way blog #51.</p>
-    <audio controls preload="none">
+    <audio controls preload="none" aria-label="Play East and Inner, episode 14">
       <source src="ep14.mp3?v=2" type="audio/mpeg">
     </audio>
     <a class="read-article" href="/posts/51-the-physics-of-acupuncture.html">📖 Read the blog article →</a>
@@ -278,7 +228,7 @@ h3.sub{font-weight:normal;font-size:1rem;margin:1.25rem 0 .4rem;color:inherit}
     <h2>The Yellow Emperor's Inner Classic Isn't One Book. It's a Library.</h2>
     <div class="date">September 5, 2026 · 19:09</div>
     <p>It's not one book by one author. It's a library — one hundred sixty-two chapters, two wings, and a conversation that's been running for two thousand years. Meet the Su Wen, the theory half, and the Ling Shu, the craft half, and learn the three honest ways to read the text that still runs Chinese medicine. Adapted from TCM Way blog #50.</p>
-    <audio controls preload="none">
+    <audio controls preload="none" aria-label="Play East and Inner, episode 13">
       <source src="ep13.mp3" type="audio/mpeg">
     </audio>
     <a class="read-article" href="/posts/50-the-yellow-emperors-inner-classic.html">📖 Read the blog article →</a>
@@ -291,7 +241,7 @@ h3.sub{font-weight:normal;font-size:1rem;margin:1.25rem 0 .4rem;color:inherit}
     <h2>Meridians Aren't Energy Lines. They're a 2,200-Year-Old Map.</h2>
     <div class="date">August 29, 2026 · 12:34</div>
     <p>The chart of lines on the body isn't a picture of energy pipes. It's a two-thousand-two-hundred-year-old map of how the body connects. What jing luo really means, the Mawangdui tomb texts, the subway-map way to read acupoints, and what modern science is finding along the same paths. Adapted from TCM Way blog #48.</p>
-    <audio controls preload="none">
+    <audio controls preload="none" aria-label="Play East and Inner, episode 12">
       <source src="ep12.mp3?v=2" type="audio/mpeg">
     </audio>
     <a class="read-article" href="/posts/48-what-are-meridians.html">📖 Read the blog article →</a>
@@ -304,7 +254,7 @@ h3.sub{font-weight:normal;font-size:1rem;margin:1.25rem 0 .4rem;color:inherit}
     <h2>Li Qiu — Why the First Day of Autumn Makes the Chinese Reach for Pears</h2>
     <div class="date">August 23, 2026 · 10:05</div>
     <p>On a hot August day, the Chinese calendar says autumn has begun — and families are eating hearty meat on purpose. Why Li Qiu matters, how Autumn Dryness targets the Lungs, and why pears, lily bulb, and white fungus are the season's perfect answer. Includes the classic pear soup recipe. Adapted from TCM Way blog #44.</p>
-    <audio controls preload="none">
+    <audio controls preload="none" aria-label="Play East and Inner, episode 11">
       <source src="ep11.mp3" type="audio/mpeg">
     </audio>
     <a class="read-article" href="/posts/44-li-qiu-beginning-of-autumn-pears.html">📖 Read the blog article →</a>
@@ -317,7 +267,7 @@ h3.sub{font-weight:normal;font-size:1rem;margin:1.25rem 0 .4rem;color:inherit}
     <h2>Why Your Acupuncturist Hasn't Told You About Moxibustion</h2>
     <div class="date">August 14, 2026 · 20:13</div>
     <p>Acupuncture is only half of an ancient medicine. The other half is moxibustion — warming the body with a smoldering herb called mugwort. Why your acupuncturist probably never mentions it, what a session actually feels like, and what the classics and modern research say about it. Adapted from TCM Way blog #46.</p>
-    <audio controls preload="none">
+    <audio controls preload="none" aria-label="Play East and Inner, episode 10">
       <source src="ep10.mp3" type="audio/mpeg">
     </audio>
     <a class="read-article" href="/posts/46-why-your-acupuncturist-hasnt-told-you-about-moxibustion.html">📖 Read on tcmway.net →</a>
@@ -331,7 +281,7 @@ h3.sub{font-weight:normal;font-size:1rem;margin:1.25rem 0 .4rem;color:inherit}
     <h2>The Season of Letting Go — What the Neijing Knew About Autumn</h2>
     <div class="date">August 9, 2026 · 18:56</div>
     <p>The oak in the park doesn't fight autumn — it lets go. The Neijing's radical prescription for this season: don't start up — let go. Discover Rong Ping, why autumn belongs to Metal and the Lungs, why grief has its season, and why letting go is the most practical thing you can do before winter. Adapted from TCM Way blog #42.</p>
-    <audio controls preload="none">
+    <audio controls preload="none" aria-label="Play East and Inner, episode 09">
       <source src="ep09.mp3?v=3" type="audio/mpeg">
     </audio>
     <a class="read-article" href="/posts/42-the-season-of-letting-go-autumn-neijing.html">📖 Read on tcmway.net →</a>
@@ -345,7 +295,7 @@ h3.sub{font-weight:normal;font-size:1rem;margin:1.25rem 0 .4rem;color:inherit}
     <h2>Your Anxiety Is Not in Your Head</h2>
     <div class="date">August 1, 2026 · 19:56</div>
     <p>Why does your anxiety keep coming back no matter how many meditation apps you try? The answer — according to Chinese medicine — is not in your brain. It's in your Liver. Discover Liver Qi Stagnation: the traffic jam inside your body that explains the sighs, the 2 AM wake-ups, and the PMS you thought was just your lot in life. Adapted from TCM Way blog #32.</p>
-    <audio controls preload="none">
+    <audio controls preload="none" aria-label="Play East and Inner, episode 08">
       <source src="ep08.mp3" type="audio/mpeg">
     </audio>
     <a class="read-article" href="/posts/32-your-anxiety-is-not-in-your-head-understanding-the-liver-qi-connection.html">📖 Read on tcmway.net →</a>
@@ -358,7 +308,7 @@ h3.sub{font-weight:normal;font-size:1rem;margin:1.25rem 0 .4rem;color:inherit}
     <h2>The Season Your Body Is Actually In (It's Not The One On Your Calendar)</h2>
     <div class="date">July 25, 2026 · 20:53</div>
     <p>It was the third week of July and my wife told me I'd been a jerk all week. Turns out, it wasn't the heat — it was my Heart. Discover the five seasons your body secretly lives by, why summer makes you snap, and how chrysanthemum tea can cool your internal fire. Adapted from TCM Way blog #35.</p>
-    <audio controls preload="none">
+    <audio controls preload="none" aria-label="Play East and Inner, episode 07">
       <source src="ep07.mp3" type="audio/mpeg">
     </audio>
     <a class="read-article" href="/posts/35-the-season-your-body-is-actually-in.html">📖 Read on tcmway.net →</a>
@@ -371,7 +321,7 @@ h3.sub{font-weight:normal;font-size:1rem;margin:1.25rem 0 .4rem;color:inherit}
     <h2>Fear Lives in Your Kidneys — The Emotion-Organ Map No One Taught You</h2>
     <div class="date">July 18, 2026 · 22:45</div>
     <p>Every emotion has an address in the body. Anger lives in the liver. Joy in the heart. And fear — deep, chronic, background fear — lives in the kidneys. Ollie shares the ancient Five Element organ-emotion map, a personal story about Kidney energy depletion, and why going to bed before 11 PM might be the most profound thing you can do for your fear.</p>
-    <audio controls preload="none">
+    <audio controls preload="none" aria-label="Play East and Inner, episode 06">
       <source src="ep06.mp3" type="audio/mpeg">
     </audio>
     <a class="read-article" href="/posts/17-five-elements-not-personality-test.html">📖 Read on tcmway.net →</a>
@@ -384,7 +334,7 @@ h3.sub{font-weight:normal;font-size:1rem;margin:1.25rem 0 .4rem;color:inherit}
     <h2>Food Temperature: Why Your Body Doesn't Want That Salad</h2>
     <div class="date">July 5, 2026 · 22:35</div>
     <p>Every wellness influencer tells you to eat more salads. But some bodies don't want cold food — they want warmth. Ollie explains the forgotten wisdom of food temperature, the digestive fire, and why Chinese medicine has been warning about cold foods for two thousand years.</p>
-    <audio controls preload="none">
+    <audio controls preload="none" aria-label="Play East and Inner, episode 05">
       <source src="ep05.mp3" type="audio/mpeg">
     </audio>
     <a class="read-article" href="/posts/34-eat-with-the-sun-the-tcm-clock-for-food.html">📖 Read on tcmway.net →</a>
@@ -397,7 +347,7 @@ h3.sub{font-weight:normal;font-size:1rem;margin:1.25rem 0 .4rem;color:inherit}
     <h2>What Is Qi, Actually?</h2>
     <div class="date">July 3, 2026 · 20:11</div>
     <p>You've heard the word a thousand times. But what IS Qi, actually? Not the wellness-industry version — the real thing. Ollie explains the five functions of Qi, the four ways it goes wrong, and why your body has been trying to tell you something your whole life.</p>
-    <audio controls preload="none">
+    <audio controls preload="none" aria-label="Play East and Inner, episode 04">
       <source src="ep04.mp3" type="audio/mpeg">
     </audio>
     <a class="read-article" href="/posts/03-qi-is-not-magic.html">📖 Read on tcmway.net →</a>
@@ -410,7 +360,7 @@ h3.sub{font-weight:normal;font-size:1rem;margin:1.25rem 0 .4rem;color:inherit}
     <h2>Traffic Jam: Why Your Emotions Get Stuck</h2>
     <div class="date">July 2, 2026 · 19:58</div>
     <p>You're not anxious. You're stuck. Chinese medicine sees emotions not as psychological states but as physical flows — and when they can't move, everything backs up. Ollie explains Liver Qi stagnation, the five emotions map, and why your anger, grief, and overthinking might all trace back to one traffic jam.</p>
-    <audio controls preload="none">
+    <audio controls preload="none" aria-label="Play East and Inner, episode 03">
       <source src="ep03.mp3" type="audio/mpeg">
     </audio>
     <a class="read-article" href="/posts/04-traffic-jam-inside-your-body.html">📖 Read on tcmway.net →</a>
@@ -423,7 +373,7 @@ h3.sub{font-weight:normal;font-size:1rem;margin:1.25rem 0 .4rem;color:inherit}
     <h2>Stop Fighting, Start Warming</h2>
     <div class="date">July 2, 2026 · 19:33</div>
     <p>When a cold hits, your first instinct is to fight it. But Chinese medicine says that's exactly wrong. Discover the three warming herbs and why your body doesn't need a warrior — it just needs a blanket.</p>
-    <audio controls preload="none">
+    <audio controls preload="none" aria-label="Play East and Inner, episode 02">
       <source src="ep02.mp3" type="audio/mpeg">
     </audio>
     <a class="read-article" href="/posts/21-stop-fighting-start-warming.html">📖 Read on tcmway.net →</a>
@@ -436,7 +386,7 @@ h3.sub{font-weight:normal;font-size:1rem;margin:1.25rem 0 .4rem;color:inherit}
     <h2>Yin &amp; Yang ≠ Good vs Evil</h2>
     <div class="date">June 30, 2026 · 21:40</div>
     <p>The biggest mistranslation in wellness culture: Yin and Yang are NOT good and evil. The seesaw, the three rules, and why you should stop driving nails through your internal balance.</p>
-    <audio controls preload="none">
+    <audio controls preload="none" aria-label="Play East and Inner, episode 01">
       <source src="ep01.mp3" type="audio/mpeg">
     </audio>
     <a class="read-article" href="/posts/16-yin-yang-not-good-vs-evil.html">📖 Read on tcmway.net →</a>
@@ -445,14 +395,7 @@ h3.sub{font-weight:normal;font-size:1rem;margin:1.25rem 0 .4rem;color:inherit}
 
 
 </main>
-<footer>
-  <p>&copy; 2026 TCM Way. All illustrations and written content are copyrighted.</p>
-  <p><a href="/disclaimer.html">Medical Disclaimer</a> &middot; <a href="/privacy.html">Privacy</a> &middot; <a href="/contact.html">Contact</a> &middot; <a href="/rss.xml">RSS</a></p>
-  <div style="text-align:center;padding-top:12px;border-top:1px solid #e8dcc8;">
-    <img src="/images/brand/logo-tcmway-header.png" alt="TCM Way" style="max-width:140px;width:100%;height:auto;vertical-align:middle;margin-right:6px;">
-    <span style="color:#997a5c;font-size:0.85rem;">TCM Way &mdash; Ancient wisdom, modern life.</span>
-  </div>
-</footer>
+<footer class="tcm-footer"><div class="tcm-shell"><span class="tcm-signature">© 2026 TCM Way</span><nav class="tcm-footnav" aria-label="More from TCM Way"><a href="/start-here.html">Start Here</a><a href="/archive.html">Archive</a><a href="/podcast/">All podcast episodes</a><a href="/ollies-corner.html">Ollie’s Corner</a><a href="/about.html">About</a><a href="/subscribe/">Subscribe</a><a href="/editorial-policy.html">Editorial Policy</a><a href="/disclaimer.html">Medical Disclaimer</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a><a href="/rss.xml">Blog RSS</a><a href="/podcast/feed.xml">Podcast RSS</a></nav></div></footer>
 
 <!-- JSON-LD Structured Data -->
 <script type="application/ld+json">
@@ -684,7 +627,7 @@ h3.sub{font-weight:normal;font-size:1rem;margin:1.25rem 0 .4rem;color:inherit}
   {
     "@context": "https://schema.org",
     "@type": "PodcastEpisode",
-    "name": "Ep06: Fear Lives in Your Kidneys",
+    "name": "Ep06: Fear Lives in Your Kidneys — The Emotion-Organ Map",
     "description": "Every emotion has an address in the body. Fear lives in the kidneys.",
     "url": "https://tcmway.net/podcast/ep06.mp3",
     "datePublished": "2026-07-18",

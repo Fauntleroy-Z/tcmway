@@ -106,31 +106,27 @@
 {"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"TCM Way","url":"https://tcmway.net/","description":"Ancient wisdom, modern life — classical Chinese medicine translated for the modern mind."},{"@type":"Organization","name":"TCM Way","url":"https://tcmway.net/","logo":"https://tcmway.net/images/brand/logo-tcmway-header.png"}]}
 </script>
 <link rel="stylesheet" href="/css/mobile-accessibility.css?v=20261128-skip-link">
+<link rel="stylesheet" href="/assets/journal/theme.css?v=20261213">
+<link rel="stylesheet" href="/assets/journal/reading.css?v=20261213">
+<link rel="stylesheet" href="/assets/journal/brand-restoration.css?v=20261213">
+<script defer src="/js/reader-events.js?v=20261213"></script>
 </head>
-<body>
-<a class="skip-link" href="#main-content">Skip to main content</a>
-
-<header>
-    <img width="300" height="300" src="/images/brand/logo-tcmway-header.png" class="brand-symbol" alt="TCM Way — yin-yang pendant">
-  <h1>TCM Way</h1>
-    <nav>
-    <a href="/">Home</a>
-    <a href="/start-here.html">Start Here</a>
-    <a href="/archive.html">Archive</a>
-    <a href="/podcast/">🎧 Podcast</a>
-    <a href="/about.html">About</a>
-  </nav>
-</header>
+<body class="journal-reader">
+<a class="tcm-skip" href="#main-content">Skip to content</a>
+<header class="tcm-masthead"><div class="tcm-shell">
+<div class="tcm-topline"><a class="tcm-wordmark" href="/" aria-label="TCM Way home"><img src="/images/brand/logo-tcmway-header.png" width="300" height="300" alt="TCM Way — hand-drawn yin-yang pendant and brush lettering"></a>
+<nav class="tcm-navigation" aria-label="Primary"><a href="/archive.html">Archive</a><a href="/start-here.html" aria-current="page">Start Here</a><a href="/podcast/">Podcast</a><a href="/about.html"><img width="26" height="26" src="/images/ollie-mini-80.png" alt=""> About</a></nav></div></div></header>
 <main id="main-content" tabindex="-1">
 
 
-<h2>A Reading Path Through Classical Chinese Medicine</h2>
+<h1>A Reading Path Through Classical Chinese Medicine</h1>
 
-<p>You don't need to read 24 articles. You need to read the right ones in the right order. This path takes you from <em>"What is Qi?"</em> to <em>"I understand how this system works"</em> in five articles. After that, follow the branches that interest you.</p>
+<p>These five short stops introduce the ideas and books behind TCM Way. Begin with Ollie, jump to a subject you know, or <a href="/archive.html">search the whole archive</a>.</p>
+<nav aria-label="Choose a reading path" class="reader-paths"><a href="#begin">Start with the basics</a><a href="#subjects">Browse by topic</a><a href="/podcast/">Listen instead</a></nav>
 
 <!-- ═══ TIER 1: Entry ═══ -->
-<div class="path-section">
-  <h2 style="font-size:1.05rem; margin-top:0.5rem; border-left-color:var(--subtle);">① Entry — Meet the Voice</h2>
+<div class="path-section" id="begin">
+  <h2 style="font-size:1.05rem; margin-top:0.5rem; border-left-color:var(--subtle);">Meet Ollie</h2>
 
   <div class="step">
     <div class="num">1</div>
@@ -142,7 +138,7 @@
 
 <!-- ═══ TIER 2: Core Framework ═══ -->
 <div class="path-section">
-  <h2 style="font-size:1.05rem; margin-top:0.5rem; border-left-color:var(--subtle);">② Core — Learn the Framework</h2>
+  <h2 style="font-size:1.05rem; margin-top:0.5rem; border-left-color:var(--subtle);">Three ideas to start with</h2>
 
   <div class="step">
     <div class="num">2</div>
@@ -172,21 +168,21 @@
 
 <!-- ═══ TIER 3: Scholarship ═══ -->
 <div class="path-section">
-  <h2 style="font-size:1.05rem; margin-top:0.5rem; border-left-color:var(--subtle);">③ Trust — See the Scholarship</h2>
+  <h2 style="font-size:1.05rem; margin-top:0.5rem; border-left-color:var(--subtle);">Explore the classics</h2>
 
   <div class="step">
     <div class="num">5</div>
-    <h3>What Zhang Zhongjing Knew That We Forgot</h3>
-    <p class="desc">The 2nd-century physician behind the Shanghan Lun. Not a mystic — a careful observer whose framework modern science is only now catching up to.</p>
-    <p class="links"><a href="/posts/20-what-zhang-zhongjing-knew.html">Read →</a></p>
+    <h3>Huangdi Neijing: The Yellow Emperor's Inner Classic, Explained</h3>
+    <p class="desc">A tour of the books collected under a single name.</p>
+    <p class="links"><a href="/posts/50-the-yellow-emperors-inner-classic.html">Read →</a></p>
   </div>
 </div>
 
 
 <!-- ═══ BRANCHES ═══ -->
-<h2>Where to Go Next</h2>
+<h2 id="subjects">Browse by topic</h2>
 
-<p>You now have the core framework. Follow the thread that draws you:</p>
+<p>Pick the question that brought you here.</p>
 
 <div class="branch">
   <div class="branch-card">
@@ -241,14 +237,7 @@
 
 
 </main>
-<footer>
-  <p>&copy; 2026 TCM Way. All illustrations and written content are copyrighted.</p>
-  <p><a href="/disclaimer.html">Medical Disclaimer</a> &middot; <a href="/privacy.html">Privacy</a> &middot; <a href="/contact.html">Contact</a> &middot; <a href="/rss.xml">RSS</a></p>
-  <div style="text-align:center;padding-top:12px;border-top:1px solid #e8dcc8;">
-    <img width="300" height="300" src="/images/brand/logo-tcmway-header.png" alt="TCM Way" style="max-width:140px;width:100%;height:auto;vertical-align:middle;margin-right:6px;">
-    <span style="color:#997a5c;font-size:0.85rem;">TCM Way &mdash; Ancient wisdom, modern life.</span>
-  </div>
-</footer>
+<footer class="tcm-footer"><div class="tcm-shell"><span class="tcm-signature">© 2026 TCM Way</span><nav class="tcm-footnav" aria-label="More from TCM Way"><a href="/start-here.html">Start Here</a><a href="/archive.html">Archive</a><a href="/podcast/">All podcast episodes</a><a href="/ollies-corner.html">Ollie’s Corner</a><a href="/about.html">About</a><a href="/subscribe/">Subscribe</a><a href="/editorial-policy.html">Editorial Policy</a><a href="/disclaimer.html">Medical Disclaimer</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a><a href="/rss.xml">Blog RSS</a><a href="/podcast/feed.xml">Podcast RSS</a></nav></div></footer>
 
 </body>
 </html>

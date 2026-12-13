@@ -61,6 +61,9 @@
       current.voice = voice;
       current.lang = voice.lang;
       current.rate = .94;
+      if (next === 1) current.onstart = () => {
+        if (generation === run) document.dispatchEvent(new Event('tcm:read-aloud'));
+      };
       current.onend = speakNext;
       current.onerror = () => {
         if (generation !== run) return;

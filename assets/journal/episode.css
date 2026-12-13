@@ -71,3 +71,89 @@
 .ep-resume button { min-height: 44px; padding: 8px 13px; border: 1px solid var(--ep-ink); border-radius: 3px; color: var(--ep-ink); background: var(--ep-paper); font: 650 14px/1.3 var(--ep-sans); cursor: pointer; }
 .ep-resume button:first-child { background: var(--ep-lime); }
 .ep-resume button:focus-visible { outline: 3px solid var(--rust, #8f3b20); outline-offset: 3px; }
+
+/* Episode transcript. The native disclosure and MP3 fragments work without scripts. */
+.ep-transcript {
+  width: min(100% - clamp(40px, 8vw, 144px), 1200px);
+  margin-inline: auto;
+  padding-block: clamp(26px, 4vw, 60px);
+  overflow-wrap: anywhere;
+}
+.ep-transcript summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 52px;
+  margin: 0;
+  list-style: none;
+  font: 500 clamp(30px, 3.8vw, 50px)/1.08 var(--ep-serif);
+  letter-spacing: -.035em;
+  cursor: pointer;
+}
+.ep-transcript summary::-webkit-details-marker { display: none; }
+.ep-transcript summary::after {
+  content: "";
+  width: 13px;
+  height: 13px;
+  margin: 0 9px 5px;
+  flex: none;
+  transform: rotate(45deg);
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+}
+.ep-transcript[open] summary::after { transform: rotate(225deg); margin-block: 5px 0; }
+.ep-transcript summary:focus-visible { outline: 3px solid #597500; outline-offset: 4px; }
+.ep-transcript .ep-transcript-note {
+  max-width: 64ch;
+  margin-block: 14px 26px;
+  color: var(--ep-muted);
+  font: 400 16px/1.55 var(--ep-sans);
+}
+.ep-transcript section {
+  padding: 24px 0;
+  border-top: 1px solid #a6ad9e;
+  scroll-margin-top: 20px;
+}
+.ep-transcript h3 { margin: 0 0 12px; font: 650 clamp(18px, 2vw, 23px)/1.24 var(--ep-sans); }
+.ep-transcript h3 a {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  text-decoration: none;
+}
+.ep-transcript h3 a:hover { text-decoration: underline; }
+.ep-transcript .ep-stamp {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 7px;
+  padding: 8px 10px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font: 600 13px/1.2 var(--ep-mono);
+}
+.ep-transcript .ep-stamp::before {
+  content: "";
+  border: 5px solid transparent;
+  border-left: 8px solid;
+  border-right: none;
+}
+.ep-transcript a:hover .ep-stamp, .ep-transcript a:focus-visible .ep-stamp { background: var(--ep-lime); }
+.ep-transcript section p {
+  max-width: 66ch;
+  font: 400 clamp(18px, 1.45vw, 21px)/1.62 var(--ep-serif);
+}
+.ep-transcript section p + p { margin-top: .95em; }
+.ep-transcript .ep-back-player { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+@media (min-width: 980px) {
+  .ep-transcript section {
+    display: grid;
+    grid-template-columns: minmax(210px, 1fr) minmax(0, 2fr);
+    column-gap: clamp(32px, 6vw, 105px);
+  }
+  .ep-transcript h3 { grid-column: 1; grid-row: 1; }
+  .ep-transcript section p { grid-column: 2; }
+  .ep-transcript h3 a { align-items: flex-start; flex-direction: column; gap: 8px; }
+}

@@ -31,7 +31,7 @@ FOOTER_RE = re.compile(r"<footer\b", re.IGNORECASE)
 MAIN_RE = re.compile(r"<main\b", re.IGNORECASE)
 MAIN_OPEN_RE = re.compile(r"<main\b([^>]*)>", re.IGNORECASE)
 CSS_RE = re.compile(r'href=["\']/css/mobile-accessibility\.css(?:\?[^"\']*)?["\']', re.IGNORECASE)
-LISTEN_RE = re.compile(r'(/js/listen\.js\?v=)([^"\']+)', re.IGNORECASE)
+LISTEN_RE = re.compile(r'(/js/(?:listen|read-aloud)\.js\?v=)([^"\']+)', re.IGNORECASE)
 BAIDU_RE = re.compile(
     r"\n?<script>\s*var _hmt = _hmt \|\| \[\];.*?hm\.baidu\.com.*?</script>\s*",
     re.IGNORECASE | re.DOTALL,
@@ -69,7 +69,10 @@ def migrate_html(path: Path, text: str) -> tuple[str, list[str]]:
         text = text[:head_end.start()] + CSS_LINK + "\n" + text[head_end.start():]
         changes.append("css")
 
-    listen_version = HUB_LISTEN_VERSION if ' data-hub-cta="' in text else LISTEN_VERSION
+    if '/js/read-aloud.js?' in text:
+        listen_version = "20261213"
+    else:
+        listen_version = HUB_LISTEN_VERSION if ' data-hub-cta="' in text else LISTEN_VERSION
 
     def replace_listen(match: re.Match[str]) -> str:
         if match.group(2) == listen_version:

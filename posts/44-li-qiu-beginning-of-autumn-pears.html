@@ -48,32 +48,26 @@
   @media(max-width:600px){body{padding:0 1rem 2rem}header{padding:2rem 0 1.5rem}header .brand-name{font-size:1.5rem}article h1{font-size:1.6rem}}
 </style>
 <link rel="stylesheet" href="/css/mobile-accessibility.css?v=20261118-a11y">
+<link rel="stylesheet" href="/assets/journal/theme.css?v=20261213">
+<link rel="stylesheet" href="/assets/journal/reading.css?v=20261213">
+<link rel="stylesheet" href="/assets/journal/brand-restoration.css?v=20261213">
+<script defer src="/js/reader-events.js?v=20261213"></script>
 </head>
-<body>
+<body class="journal-reader journal-essay">
 
-<header>
-  <img width="300" height="300" src="/images/brand/logo-tcmway-header.png" class="brand-symbol" alt="TCM Way">
-  <p class="brand-name">TCM Way</p>
-  <nav>
-    <a href="/">Home</a>
-    <a href="/start-here.html">Start Here</a>
-    <a href="/archive.html">Archive</a>
-    <a href="/podcast/">Podcast</a>
-    <a href="/ollies-corner.html">Ollie's Corner</a>
-    <a href="/about.html">About</a>
-  </nav>
-</header>
-<main id="main-content">
+<a class="tcm-skip" href="#main-content">Skip to content</a>
+<header class="tcm-masthead"><div class="tcm-shell">
+<div class="tcm-topline"><a class="tcm-wordmark" href="/" aria-label="TCM Way home"><img src="/images/brand/logo-tcmway-header.png" width="300" height="300" alt="TCM Way — hand-drawn yin-yang pendant and brush lettering"></a>
+<nav class="tcm-navigation" aria-label="Primary"><a href="/archive.html">Archive</a><a href="/start-here.html">Start Here</a><a href="/podcast/">Podcast</a><a href="/about.html"><img width="26" height="26" src="/images/ollie-mini-80.png" alt=""> About</a></nav></div></div></header>
+<main tabindex="-1" id="main-content">
 
 
 <article>
-  <div class="meta">August 7, 2026 &middot; By Ollie &middot; 10 min read</div>
-  <div class="last-updated" style="color:var(--subtle);font-size:0.85rem;margin-top:0.3rem;">Last updated: August 7, 2026</div>
-
+<div class="reader-context"><a href="/archive.html">The journal</a> <span aria-hidden="true">/</span> Article 44</div>
 <h1>Li Qiu: Why the First Day of Autumn Makes the Chinese Reach for Pears</h1>
-<div style="background:#fef0e2;border-left:4px solid #e8a87c;padding:0.9rem 1.2rem;margin:1.5rem 0;border-radius:0 6px 6px 0;font-size:0.95rem;">
-  <strong>Prefer listening?</strong> This article is also <strong>EP11</strong> of the <a href="/podcast/#ep11" style="color:#b83a2a;">East &amp; Inner with Ollie</a> podcast — <a href="https://youtu.be/OCobzNWy8-Q" style="color:#b83a2a;">watch on YouTube</a> · <a href="https://medium.com/@tcmway/li-qiu-why-the-first-day-of-autumn-makes-the-chinese-reach-for-pears-b2b0c11d17e2" style="color:#b83a2a;">read on Medium</a>.
-</div>
+<div class="meta">August 7, 2026 &middot; By <a href="/about.html">Ollie</a> &middot; 10 min read</div>
+<div class="last-updated" style="color:var(--subtle);font-size:0.85rem;margin-top:0.3rem;">Last updated: August 7, 2026</div>
+<div class="reader-tools"><a class="reader-episode" href="/podcast/#ep11"><span aria-hidden="true">▶</span> Episode 11 · 20:14</a><a class="reader-external" href="https://youtu.be/OCobzNWy8-Q">YouTube</a><a class="reader-external" href="https://medium.com/@tcmway/li-qiu-why-the-first-day-of-autumn-makes-the-chinese-reach-for-pears-b2b0c11d17e2">Medium</a></div>
 
 Here we are. It’s August 7th, and the air is thick enough to swim through. The sun is still hammering down, cicadas are buzzing at full volume, and you’re probably reaching for another glass of iced tea. And yet, according to a calendar that has guided a quarter of the world’s population for millennia, today is the first day of autumn.
 
@@ -201,6 +195,7 @@ So as you go about your day, even if it’s hot and sticky, take a moment. Notic
   medical advice, diagnosis, or treatment. <a href="/disclaimer.html">Full disclaimer</a>.
 </div>
 </article>
+<aside class="reader-credit"><a href="/editorial-policy.html">Editorial policy</a> <span aria-hidden="true">·</span> <a href="/contact.html">Suggest a correction</a></aside>
 
 <!-- BACK TO HOME -->
   <p style="margin:2.5rem 0 1rem;"><a href="/" style="color:var(--accent);text-decoration:none;font-size:1.05rem;">← Back to Home</a></p>
@@ -221,9 +216,7 @@ So as you go about your day, even if it’s hot and sticky, take a moment. Notic
 
 
 </main>
-<footer>
-  <p>&copy; 2026 TCM Way &middot; <a href="/disclaimer.html">Medical Disclaimer</a> &middot; <a href="/privacy.html">Privacy</a> &middot; <a href="/contact.html">Contact</a> &middot; <a href="/rss.xml">RSS</a></p>
-</footer>
+<footer class="tcm-footer"><div class="tcm-shell"><span class="tcm-signature">© 2026 TCM Way</span><nav class="tcm-footnav" aria-label="More from TCM Way"><a href="/start-here.html">Start Here</a><a href="/archive.html">Archive</a><a href="/podcast/">All podcast episodes</a><a href="/ollies-corner.html">Ollie’s Corner</a><a href="/about.html">About</a><a href="/subscribe/">Subscribe</a><a href="/editorial-policy.html">Editorial Policy</a><a href="/disclaimer.html">Medical Disclaimer</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a><a href="/rss.xml">Blog RSS</a><a href="/podcast/feed.xml">Podcast RSS</a></nav></div></footer>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -269,6 +262,6 @@ So as you go about your day, even if it’s hot and sticky, take a moment. Notic
   ]
 }
 </script>
-<script src="/js/listen.js?v=20261118-a11y"></script>
+<script src="/js/read-aloud.js?v=20261213"></script>
 </body>
 </html>
