@@ -6,6 +6,26 @@
 
   <meta name="description" content="A late-night forum post says it has been three days. Ollie follows four different stories behind the same count, reading the Yangming chapter of the Discussion of Cold Damage alongside details a calendar cannot supply. What changes when we ask what happened before, what changed afterward, and what the number leaves out?">
   <title>Three Days, Four Stories · East &amp; Inner · TCM Way</title>
+  <script>
+  // Start before styles and artwork. This does not fetch any audio.
+  const episodeRange = (() => {
+    try {
+      if (!window.isSecureContext || !('serviceWorker' in navigator) ||
+          location.pathname !== '/podcast/three-days-four-stories.html') return;
+      const workers = navigator.serviceWorker;
+      const url = new URL('ep26-range.js', location.href).href;
+      const active = () => workers.controller?.scriptURL === url;
+      if (workers.controller && !active()) return;
+      const ready = new Promise(resolve => {
+        workers.addEventListener('controllerchange', resolve, {once: true});
+        workers.register(url, {scope: location.pathname}).then(() => {
+          if (active()) resolve();
+        }, resolve);
+      });
+      return {active, ready};
+    } catch { /* Keep the native player in private or restricted contexts. */ }
+  })();
+  </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-G9S528TPWH"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());(function(){var ua=navigator.userAgent||'',ref=document.referrer||'',src='';if(/Instagram/i.test(ua)||/instagram\.com/i.test(ref))src='instagram';else if(/(FBAN|FBAV|FB_IAB)/i.test(ua)||/facebook\.com/i.test(ref))src='facebook';var p={};if(src&&!/[?&]utm_source=/.test(location.search)){p={campaign_source:src,campaign_medium:'referral',campaign_name:'social_referrer'};}gtag('config','G-G9S528TPWH',p);})();</script>
 <link rel="icon" type="image/png" sizes="32x32" href="/images/brand/favicon.png">
@@ -269,17 +289,8 @@
   let savedTime = 0;
   let started = false;
 
-  const workerURL = new URL('ep26-range.js', location.href).href;
   const seekURL = player.src + '?seek';
-  let workers;
-  try {
-    if (window.isSecureContext && 'serviceWorker' in navigator && location.pathname === '/podcast/three-days-four-stories.html') {
-      workers = navigator.serviceWorker;
-      if (!workers.controller || workers.controller.scriptURL === workerURL) {
-        workers.register(workerURL, {scope: location.pathname}).catch(() => {});
-      }
-    }
-  } catch { /* Native playback also works with registration disabled. */ }
+  let intent = 0;
 
   function validSeconds(value) {
     const seconds = Number(value);
@@ -386,12 +397,17 @@
     pendingTime = null;
   }
 
-  function playFrom(seconds) {
-    // Keep the seek flag on the request itself. Do not wait for a worker
-    // or change the source of a player that is already loading.
-    if (seconds > 0 && player.readyState === HTMLMediaElement.HAVE_NOTHING &&
-        player.paused && player.src !== seekURL && workers?.controller?.scriptURL === workerURL) {
-      player.src = seekURL;
+  async function playFrom(seconds) {
+    const id = ++intent;
+    if (seconds > 0 && episodeRange && !player.readyState && player.paused && player.src !== seekURL) {
+      // Only defer a first click on Chromium while user activation is available.
+      // WebKit needs synchronous play. Later clicks and navigation supersede this one.
+      if (!episodeRange.active() && navigator.userAgentData && navigator.userActivation?.isActive) {
+        report('Preparing audio…');
+        await Promise.race([episodeRange.ready, new Promise(resolve => setTimeout(resolve, 3000))]);
+        if (id !== intent || !player.paused || player.readyState) return;
+      }
+      if (episodeRange.active()) player.src = seekURL;
     }
     pendingTime = seconds;
     seekWhenReady();
@@ -419,7 +435,7 @@
     });
   }
   player.addEventListener('loadedmetadata', seekWhenReady);
-  player.addEventListener('play', () => { options.hidden = true; loading(); });
+  player.addEventListener('play', () => { ++intent; options.hidden = true; loading(); });
   player.addEventListener('waiting', loading);
   player.addEventListener('playing', () => {
     clearLoading();
@@ -454,6 +470,7 @@
     if (document.hidden) remember();
   });
   window.addEventListener('pagehide', () => {
+    ++intent;
     remember();
     player.pause();
   });
