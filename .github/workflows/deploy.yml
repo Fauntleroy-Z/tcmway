@@ -40,87 +40,30 @@ jobs:
       - name: Verify article share widgets
         run: python3 scripts/verify-share-widgets.py
 
-      - name: Regenerate archive + counts
-        run: python3 regenerate-archive.py
-
       - name: Verify mobile accessibility migration is complete
         run: python3 scripts/mobile-a11y-migrate.py --check
 
-      # 2026-09-15：llms.txt 此前为 09-12 一次性生成，发布后从不刷新（#53/#54/#55/fn06 漏收）。
-      # 并入 CI 自动流程，与 archive/rss/sitemap 同批落库（由下方 auto-commit 提交）。
-      - name: Regenerate llms.txt
-        run: python3 gen_llms_txt.py
-
-      - name: Assemble podcast audio parts
-        run: |
-          if compgen -G "podcast/ep*.part*.mp3" > /dev/null; then
-            sudo apt-get update
-            sudo apt-get install -y --no-install-recommends ffmpeg
-            python3 podcast/scripts/assemble-parts.py
-          else
-            echo "No podcast audio parts present; skipping ffmpeg install and assembly."
-          fi
-
-      - name: Commit auto-updates
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git diff --staged --quiet || git commit -m "auto: regenerate archive + category counts [skip ci]"
-          git push
-
-      - name: Reject future-dated posts (发布日铁律)
-        run: |
-          python3 - <<'PY'
-          import glob, re
-          from datetime import date, datetime
-          from zoneinfo import ZoneInfo
-          today = datetime.now(ZoneInfo("Asia/Shanghai")).date()
-          bad = []
-          for f in sorted(glob.glob("posts/*.html")):
-              html = open(f, encoding="utf-8").read()
-              m = re.search(r'"datePublished":\s*"(\d{4}-\d{2}-\d{2})"', html)
-              if m:
-                  d = date.fromisoformat(m.group(1))
-              else:
-                  m2 = re.search(r'class="meta">([A-Z][a-z]+ \d{1,2}, \d{4})', html)
-                  if not m2:
-                      continue
-                  try:
-                      d = datetime.strptime(m2.group(1), "%B %d, %Y").date()
-                  except ValueError:
-                      continue
-              if d > today:
-                  bad.append((f, d.isoformat()))
-          if bad:
-              print("🔴 FUTURE-DATED POSTS BLOCK DEPLOY（未经主人确认不得上线）:")
-              for f, d in bad:
-                  print("   ", f, "datePublished=", d, "today=", today)
-              raise SystemExit(1)
-          print(f"✅ date gate OK (Asia/Shanghai today={today})")
-          PY
+      - name: Exercise release guardrails
+        run: python3 -B -m unittest discover -s scripts -p test_verify_release.py -v
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Stage deploy files（内部文件不上线 + 体积红线自检）
+      - name: Stage a filtered copy outside the checkout
         run: |
-          rm -rf _site
-          mkdir -p _site
-          rsync -a --exclude-from=.deployignore ./ _site/
-          SIZE_MB=$(du -sm _site | cut -f1)
-          echo "📦 部署体积: ${SIZE_MB} MB / 1000 MB 红线"
-          if [ "$SIZE_MB" -gt 1000 ]; then
-            echo "🔴 部署体积超过红线，拒绝部署（请先清理大素材）"
-            exit 1
+          mkdir "$RUNNER_TEMP/site"
+          rsync -a --exclude=.git --exclude-from=.deployignore ./ "$RUNNER_TEMP/site/"
+          if compgen -G "$RUNNER_TEMP/site/podcast/ep*.part*.mp3" > /dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends ffmpeg
           fi
-          LEAK=$(find _site \( -name '*.py' -o -name '*.md' -o -name '*.zip' \) | head -20)
-          if [ -n "$LEAK" ]; then
-            echo "🔴 检测到内部文件泄漏，拒绝部署："
-            echo "$LEAK"
-            exit 1
-          fi
-          echo "✅ 站点文件检查通过"
+
+      - name: Check dates, rebuild twice and validate the exact Pages package
+        run: |
+          python3 -B scripts/verify-release.py "$RUNNER_TEMP/site" "$RUNNER_TEMP/approved.txt"
+          size=$(du -sm "$RUNNER_TEMP/site" | cut -f1)
+          echo "Pages disk usage: $size MiB / 1000 MiB"
+          test "$size" -le 1000
 
       # A full rerun uploads a new artifact. A deploy-only rerun uses this build's output.
       - name: Name Pages artifact
@@ -131,7 +74,23 @@ jobs:
         uses: actions/upload-pages-artifact@v4
         with:
           name: ${{ steps.artifact.outputs.name }}
-          path: '_site'
+          path: ${{ runner.temp }}/site
+
+      - name: Commit only verified generated files after upload
+        if: github.ref == 'refs/heads/master'
+        run: |
+          git diff --quiet HEAD --
+          while IFS= read -r output; do
+            git ls-files --error-unmatch -- "$output" >/dev/null
+            cp "$RUNNER_TEMP/site/$output" "$output"
+            git add -- "$output"
+          done < "$RUNNER_TEMP/approved.txt"
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git commit -m "auto: synchronize verified publication indexes [skip ci]"
+            git push origin HEAD:refs/heads/master
+          fi
 
   # A separate job gives the artifact service time to expose the uploaded artifact.
   deploy:
