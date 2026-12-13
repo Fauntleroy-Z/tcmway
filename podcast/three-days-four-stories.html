@@ -16,7 +16,7 @@
 <meta property="og:url" content="https://tcmway.net/podcast/three-days-four-stories.html">
 <meta property="og:image" content="https://tcmway.net/images/comic-77-bw.webp">
 <link rel="stylesheet" href="/assets/journal/theme.css">
-  <link rel="stylesheet" href="/assets/journal/episode.css?v=20261213">
+  <link rel="stylesheet" href="/assets/journal/episode.css?v=20261213b">
 <link rel="stylesheet" href="/assets/journal/brand-restoration.css">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -55,6 +55,7 @@
       <div class="ep-player">
         <audio id="player" controls preload="none" aria-labelledby="episode-title" src="/podcast/ep26.mp3"><a href="/podcast/ep26.mp3">Play Three Days, Four Stories</a></audio>
       </div>
+      <p id="ep-status" class="ep-status" role="status"></p>
       <div class="ep-resume" id="resume-options" hidden>
         <button type="button" id="resume-playing">Resume</button>
         <button type="button" id="start-again">Play from the start</button>
@@ -83,7 +84,6 @@
           <li><a href="/podcast/ep26.mp3#t=972" data-second="972"><time>16:12</time><span>Putting the signs into words</span><b aria-hidden="true">↗</b></a></li>
           <li><a href="/podcast/ep26.mp3#t=1026" data-second="1026"><time>17:06</time><span>Back at the screen</span><b aria-hidden="true">↗</b></a></li>
         </ol>
-        <p id="ep-status" class="ep-status" role="status"></p>
       </div>
       <aside class="ep-supplement" aria-label="Episode links">
         <div>
@@ -269,6 +269,18 @@
   let savedTime = 0;
   let started = false;
 
+  const workerURL = new URL('ep26-range.js', location.href).href;
+  const seekURL = player.src + '?seek';
+  let workers;
+  try {
+    if (window.isSecureContext && 'serviceWorker' in navigator && location.pathname === '/podcast/three-days-four-stories.html') {
+      workers = navigator.serviceWorker;
+      if (!workers.controller || workers.controller.scriptURL === workerURL) {
+        workers.register(workerURL, {scope: location.pathname}).catch(() => {});
+      }
+    }
+  } catch { /* Native playback also works with registration disabled. */ }
+
   function validSeconds(value) {
     const seconds = Number(value);
     return Number.isFinite(seconds) && seconds >= 1 && seconds < 1087.01 ? seconds : 0;
@@ -336,7 +348,26 @@
     if (status.textContent !== message) status.textContent = message;
   }
 
+  let waiting = false;
+  let delayTimer;
+  function loading() {
+    if (waiting || player.paused || player.error) return;
+    waiting = true;
+    report('Loading audio…');
+    delayTimer = setTimeout(() => {
+      status.classList.add('is-delayed');
+      report('Audio is still loading. You can read the transcript below while you wait.');
+    }, 3500);
+  }
+
+  function clearLoading() {
+    clearTimeout(delayTimer);
+    waiting = false;
+    status.classList.remove('is-delayed');
+  }
+
   function syncPlayback() {
+    if (player.error || waiting) return;
     const active = chapters.filter(a => Number(a.dataset.second) <= player.currentTime).pop();
     for (const a of chapters) {
       if (started && !player.ended && a === active) a.setAttribute('aria-current', 'time');
@@ -356,10 +387,18 @@
   }
 
   function playFrom(seconds) {
+    // Keep the seek flag on the request itself. Do not wait for a worker
+    // or change the source of a player that is already loading.
+    if (seconds > 0 && player.readyState === HTMLMediaElement.HAVE_NOTHING &&
+        player.paused && player.src !== seekURL && workers?.controller?.scriptURL === workerURL) {
+      player.src = seekURL;
+    }
     pendingTime = seconds;
     seekWhenReady();
     player.play().catch(error => {
       if (error.name === 'AbortError') return;
+      if (player.error) return;
+      clearLoading();
       displayResume(savedTime);
       report('Use the audio player to start playing.');
     });
@@ -380,13 +419,31 @@
     });
   }
   player.addEventListener('loadedmetadata', seekWhenReady);
-  player.addEventListener('play', () => {
+  player.addEventListener('play', () => { options.hidden = true; loading(); });
+  player.addEventListener('waiting', loading);
+  player.addEventListener('playing', () => {
+    clearLoading();
     started = true;
-    options.hidden = true;
     syncPlayback();
   });
-  player.addEventListener('pause', () => { remember(); syncPlayback(); });
+  player.addEventListener('pause', () => {
+    if (player.error) return;
+    clearLoading();
+    if (!started) {
+      displayResume(savedTime);
+      report('Paused.');
+      return;
+    }
+    remember();
+    syncPlayback();
+  });
+  player.addEventListener('error', () => {
+    clearLoading();
+    status.classList.add('is-delayed');
+    report('Audio could not load. Try the player again or read the transcript below.');
+  });
   player.addEventListener('ended', () => {
+    clearLoading();
     writePosition(0);
     options.hidden = true;
     syncPlayback();
