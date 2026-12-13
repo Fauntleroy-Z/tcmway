@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#fdf6ee">
-  <title>Start Here with Classical Chinese Medicine | TCM Way</title>
+  <title>10 Books on Chinese Medicine | TCM Way</title>
   <meta name="description" content="Get a free, carefully chosen starter library for reading classical Chinese medicine with curiosity, context, and care.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://tcmway.net/subscribe/">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/brand/favicon.png">
   <link rel="apple-touch-icon" href="/images/brand/logo-tcmway-header.png">
-  <meta property="og:title" content="Start Here with Classical Chinese Medicine">
+  <meta property="og:title" content="10 Books on Chinese Medicine">
   <meta property="og:description" content="A free starter library for reading classical Chinese medicine with curiosity, context, and care.">
   <meta property="og:image" content="https://tcmway.net/images/brand/og-card.png">
   <meta property="og:url" content="https://tcmway.net/subscribe/">
@@ -81,9 +81,9 @@
     .capture h2 { margin: 0; font-size: clamp(1.35rem, 4.8vw, 1.95rem); line-height: 1.2; }
     .capture p { margin: .45rem 0 1.2rem; color: var(--muted); font-size: .94rem; }
     form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .6rem; }
-    label { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    label { grid-column: 1 / -1; font-weight: 700; font-size: .94rem; }
     input[type="email"] { width: 100%; min-height: 52px; padding: .8rem 1rem; color: var(--ink); border: 1px solid #cdb59c; border-radius: 7px; background: #fff; font: 1rem/1.2 Georgia, serif; }
-    input[type="email"]:focus { outline: 3px solid rgba(184, 58, 42, .18); border-color: var(--accent); }
+    input[type="email"]:focus { outline: 3px solid #93452b; outline-offset: 3px; border-color: var(--accent); }
     button, .download {
       min-height: 52px;
       padding: .8rem 1.35rem;
@@ -99,14 +99,16 @@
       align-items: center;
       justify-content: center;
     }
+    button, .download { text-align: center; overflow-wrap: anywhere; max-width: 100%; }
     button:hover, .download:hover { background: var(--accent-deep); }
-    .privacy { margin: .8rem 0 0 !important; font: .72rem/1.55 ui-monospace, Menlo, monospace !important; }
+    .capture .privacy { margin: .8rem 0 0; font-size: .88rem; }
     .direct-download { margin: 1.2rem 0 0; padding-top: 1.1rem; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-    .direct-download p { margin: 0; max-width: 340px; font-family: Georgia, serif; font-size: .88rem; }
+    .direct-download p { color: var(--muted); margin: 0; max-width: 340px; font-family: Georgia, serif; font-size: .88rem; }
     .direct-download .download { min-height: 44px; flex: 0 0 auto; }
 
-    .contents { margin: 4rem 0 0; padding: 0; list-style: none; counter-reset: shelf; }
-    .contents li { counter-increment: shelf; display: grid; grid-template-columns: 2.6rem 1fr; gap: .9rem; padding: 1.15rem 0; border-top: 1px solid var(--line); }
+    .contents { margin: 2rem 0 0; padding: 0; list-style: none; counter-reset: shelf; }
+    .contents li { counter-increment: shelf; display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: .9rem; padding: 1.15rem 0; border-top: 1px solid var(--line); }
+    .contents li { overflow-wrap: anywhere; }
     .contents li::before { content: counter(shelf, decimal-leading-zero); color: var(--accent); font: 700 .84rem/1.5 ui-monospace, Menlo, monospace; }
     .contents strong { display: block; font-size: 1.03rem; line-height: 1.35; }
     .contents span { display: block; margin-top: .25rem; color: var(--muted); font-size: .9rem; line-height: 1.55; }
@@ -114,19 +116,23 @@
     .section-title + h2 { margin: .6rem 0 1rem; font-size: clamp(1.8rem, 6vw, 3rem); line-height: 1.05; font-weight: 500; letter-spacing: -.03em; }
     .reading-note { padding: 1.25rem 1.35rem; border-left: 4px solid var(--amber); background: rgba(232, 168, 124, .12); font-size: .92rem; }
     .reading-note strong { color: var(--accent); }
-    .utm-panel { margin: 3.5rem 0 0; padding: .75rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .utm-panel span { display: block; color: var(--muted); font: .68rem/1.6 ui-monospace, Menlo, monospace; letter-spacing: .025em; overflow-wrap: anywhere; }
-    .utm-panel b { color: var(--ink); font-weight: 700; }
-    footer { padding: 0 0 2.75rem; color: var(--muted); font-size: .76rem; text-align: center; }
+    footer { padding: 2.75rem 0; color: var(--muted); font-size: .76rem; text-align: center; }
     footer nav { display: flex; justify-content: center; flex-wrap: wrap; gap: .45rem 1rem; margin-top: .5rem; }
-    footer a { color: var(--muted); }
+    footer a { color: var(--muted); padding-block: .5rem; font-size: .86rem; }
 
     @media (max-width: 620px) {
       form { grid-template-columns: 1fr; }
       button { width: 100%; }
       .direct-download { align-items: flex-start; flex-direction: column; }
       .direct-download .download { width: 100%; }
-      .home-link { display: none; }
+      .topline { flex-wrap: wrap; gap: .5rem; }
+      .home-link { font-size: .82rem; padding-block: .5rem; line-height: 1.4; }
+      main { padding-top: 1.5rem; }
+      .proof { gap: .2rem 1rem; margin-top: .9rem; font-size: .8rem; }
+      .capture { padding: 1.25rem 1rem; margin-top: 1.6rem; box-shadow: 6px 6px 0 rgba(184, 58, 42, .075); }
+      .direct-download { padding-top: 1rem; margin-top: 1rem; }
+      .direct-download p { margin: 0; }
+      .brand span { letter-spacing: .04em; }
     }
     @media (prefers-reduced-motion: no-preference) {
       .capture { animation: arrive .65s cubic-bezier(.22, 1, .36, 1) both; animation-delay: .18s; }
@@ -134,11 +140,13 @@
     }
   </style>
 <link rel="stylesheet" href="/css/mobile-accessibility.css?v=20261118-a11y">
+<script defer src="/js/reader-events.js?v=20261213"></script>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
   <header>
     <div class="shell topline">
-      <a class="brand" href="/" aria-label="TCM Way home">
+      <a class="brand" href="/">
         <img src="/images/brand/logo-tcmway-header.png" width="54" height="54" alt="">
         <span><strong>TCM WAY</strong><span>Ancient wisdom · modern life</span></span>
       </a>
@@ -146,36 +154,37 @@
     </div>
   </header>
 
-  <main id="main-content" class="shell">
+  <main id="main-content" tabindex="-1" class="shell">
     <p class="eyebrow">Free starter library · 10 books</p>
-    <h1>Begin with better questions.</h1>
-    <p class="dek">A short, opinionated shelf for anyone beginning to read Chinese medicine. No miracle claims, no giant PDF. Just a path through history, primary texts, and careful translation.</p>
+    <h1>10 books on Chinese medicine</h1>
+    <p class="dek">Start with a modern introduction, then explore the classics. Each entry explains what the book offers and when to read it.</p>
     <ul class="proof" aria-label="What is included">
       <li>10 annotated titles</li>
       <li>Suggested reading order</li>
       <li>Digital and print friendly</li>
     </ul>
 
+    <div class="direct-download">
+      <a class="download" id="download-pdf" href="/downloads/tcm-way-starter-reading-list.pdf" type="application/pdf" download>Download the reading list (PDF)</a>
+      <p>No email required.</p>
+    </div>
+
     <section class="capture" id="subscribe" aria-labelledby="capture-title">
-      <h2 id="capture-title">Send me the Starter Library</h2>
-      <p>Join Letters on classical Chinese medicine. One considered idea at a time.</p>
-      <form action="https://buttondown.com/api/emails/embed-subscribe/hsu" method="post">
+      <h2 id="capture-title">Letters from TCM Way</h2>
+      <p>Get a short note about a Chinese classic or an everyday custom in your inbox.</p>
+      <form action="https://buttondown.com/api/emails/embed-subscribe/hsu" method="post" aria-labelledby="capture-title">
         <label for="email">Email address</label>
-        <input id="email" type="email" name="email" placeholder="you@email.com" autocomplete="email" required>
+        <input id="email" type="email" name="email" aria-describedby="privacy-note" placeholder="you@email.com" autocomplete="email" required>
         <input type="hidden" name="embed" value="1">
         <input type="hidden" name="tag" value="starter-reading-list">
-        <button type="submit">Subscribe &amp; get the guide</button>
+        <button type="submit">Subscribe to Letters</button>
       </form>
-      <p class="privacy">By subscribing, you agree to receive TCM Way emails. Unsubscribe anytime.</p>
-      <div class="direct-download">
-        <p>Want the list first? The PDF is ready now; the newsletter is the ongoing reading companion.</p>
-        <a class="download" id="download-pdf" href="/downloads/tcm-way-starter-reading-list.pdf" type="application/pdf">Download the PDF</a>
-      </div>
+      <p class="privacy" id="privacy-note">Buttondown handles your email address. Check your inbox for a confirmation link. You can unsubscribe in any letter. <a href="/privacy.html">Privacy policy</a></p>
     </section>
 
     <p class="section-title">What is inside</p>
-    <h2>A map, not a canon.</h2>
-    <p class="reading-note"><strong>Reading order matters.</strong> Start with orientation and history. Approach primary texts after you know what kind of book you are holding. Treat translations as interpretations, not interchangeable window glass.</p>
+    <h2>Where to begin</h2>
+    <p class="reading-note"><strong>Reading order matters.</strong> Start with orientation and history. Approach primary texts after you know what kind of book you are holding. When you compare translations, notice where the translators make different choices.</p>
     <ol class="contents">
       <li><div><strong>The Web That Has No Weaver</strong><span>Ted J. Kaptchuk · An accessible first orientation to Chinese medical reasoning.</span></div></li>
       <li><div><strong>Medicine in China: A History of Ideas</strong><span>Paul U. Unschuld · The historical frame that prevents “ancient China” from becoming one undifferentiated idea.</span></div></li>
@@ -188,10 +197,6 @@
       <li><div><strong>Wen Bing Tiao Bian</strong><span>Wu Tang · Systematic Differentiation of Warm Diseases: a later tradition with its own logic and vocabulary.</span></div></li>
       <li><div><strong>A Flourishing Yin</strong><span>Charlotte Furth · Gender, medicine, and history in China, 960–1665: a vital check on universalizing claims.</span></div></li>
     </ol>
-
-    <div class="utm-panel" aria-live="polite">
-      <span id="utm-line">Campaign visibility: <b>direct visit</b>; no UTM parameters detected.</span>
-    </div>
   </main>
 
   <footer class="shell">
@@ -204,20 +209,5 @@
     </nav>
   </footer>
 
-  <script>
-    (() => {
-      const params = new URLSearchParams(window.location.search);
-      const names = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
-      const values = Object.fromEntries(names.map((name) => [name, params.get(name)]).filter(([, value]) => value));
-      const target = document.getElementById('utm-line');
-      if (Object.keys(values).length) {
-        const readable = names.filter((name) => values[name]).map((name) => `${name}=${values[name]}`).join(' · ');
-        target.innerHTML = 'Campaign visibility: <b>tracked visit</b> · ' + readable.replace(/[&<>"']/g, (char) => ({
-          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-        }[char]));
-      }
-    })();
-  </script>
-  <script src="/js/lead-magnet-download.js"></script>
 </body>
 </html>

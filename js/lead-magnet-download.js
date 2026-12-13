@@ -1,14 +1,7 @@
-(function () {
-  const link = document.getElementById('download-pdf');
-  if (!link) return;
-
-  link.addEventListener('click', () => {
-    if (typeof gtag !== 'function') return;
-
-    gtag('event', 'lead_magnet_download', {
-      page_path: window.location.pathname,
-      file_name: link.pathname.split('/').pop(),
-      link_url: link.href
-    });
-  });
+// Compatibility entry for older cached guide pages. All new pages load reader-events directly.
+(() => {
+  if (window.tcmReaderEventsReady || document.querySelector('script[src*="/js/reader-events.js"]')) return;
+  const script = document.createElement('script');
+  script.src = '/js/reader-events.js?v=20261213';
+  document.head.appendChild(script);
 })();
