@@ -48,7 +48,7 @@ CATEGORIES = {
             "72-the-kidney-essence-bank",
             "73-at-the-wrist-tcm-pulse-reading",
             "74-minor-snow",
-            "78-major-snow", "79-jin-and-ye",
+            "78-major-snow", "79-jin-and-ye", "80-dongzhi",
             "75-the-six-channels-are-not-a-disease-timeline",
             "fn01-drink-more-hot-water",
             "fn02-chu-shu-end-of-heat",
@@ -269,6 +269,7 @@ ARCHIVE_TERMS = {
     "77": "yang ming constipation",
     "78": "da xue solar term",
     "79": "jin ye Ling Shu",
+    "80": "dong zhi winter solstice solar term",
 }
 
 

@@ -6,7 +6,7 @@
     <link>https://tcmway.net/</link>
     <atom:link href="https://tcmway.net/rss.xml" rel="self" type="application/rss+xml"/>
     <language>en</language>
-    <lastBuildDate>Thu, 10 Dec 2026 00:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0800</lastBuildDate>
     <image>
   <url>https://tcmway.net/images/brand/logo-tcmway-header.png</url>
   <title>TCM Way</title>
@@ -14,7 +14,14 @@
 </image>
 <generator>TCM Way</generator>
   
-                                                        <item>
+                                                          <item>
+    <title>Dongzhi, One Red Petal at a Time</title>
+    <link>https://tcmway.net/posts/80-dongzhi.html</link>
+    <description>Why color just one plum blossom petal a day? At Dongzhi, Ollie finds two winter solstice suppers and an ingenious way to count the 81 days ahead.</description>
+    <pubDate>Wed, 16 Dec 2026 00:00:00 +0800</pubDate>
+    <guid>https://tcmway.net/posts/80-dongzhi.html</guid>
+  </item>
+<item>
     <title>Jin and Ye: Why Two Words for Body Fluids?</title>
     <link>https://tcmway.net/posts/79-jin-and-ye.html</link>
     <description>Why does the Spiritual Pivot use two words for body fluids? Follow jin and ye through sweating, moving joints, and the choices an English translation has to make.</description>
