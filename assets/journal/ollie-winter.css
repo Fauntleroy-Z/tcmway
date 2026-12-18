@@ -1,0 +1,73 @@
+
+body,.tcm-masthead{background:#fdf6ee;color:#392919}
+main,.tcm-shell{width:min(1130px,91%);margin:auto}
+.heading,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.heading{padding:18px 0;border-bottom:1px solid #b7a791}
+h1,h2,h3,p{margin:0}h1{font:700 26px/1 var(--sans);letter-spacing:-.05em}
+.heading i{font:italic 17px var(--serif)}
+.feature{display:grid;grid-template-columns:1fr 1.03fr;align-items:center;gap:5%;padding:36px 0 42px}
+small{font:700 12px/1.4 var(--sans);color:#8c371e;letter-spacing:.13em;text-transform:uppercase}
+h2{font:normal clamp(46px,5.6vw,78px)/.99 var(--serif);letter-spacing:-.05em;margin:16px 0}
+p{font:normal clamp(18px,1.6vw,22px)/1.44 var(--serif);margin:16px 0}
+.voice{font-style:italic;color:#8c371e}
+button{color:#fff9eb;background:#84381f;border:0;padding:14px 18px;font:600 15px var(--sans);cursor:pointer;border-radius:2px}
+button:disabled{opacity:.75;cursor:default}
+.actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:24px}
+main a{font:600 15px var(--sans)}
+.picture{background:#fff3df;position:relative;isolation:isolate}
+.picture svg{display:block;width:100%}
+.owl{position:absolute;right:5%;bottom:4%;width:36%}
+.mark{position:absolute;left:6%;bottom:7%;font:italic 17px var(--serif);color:#8c371e}
+.red{fill:#be3729}
+.row{border-top:2px solid #604731;padding:22px 0}
+.row b{font:normal 34px var(--serif);letter-spacing:-.04em}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:23px;margin-bottom:38px}
+article img{display:block;margin-bottom:12px;width:100%}
+h3{font:normal 26px/1.15 var(--serif);margin-top:6px}
+.downloads{padding:22px 0;border-top:1px solid #b7a791}
+@media(max-width:760px){.feature{display:flex;flex-direction:column;padding:18px 0 26px;gap:18px}.story{display:contents}.intro{order:1;width:100%}.picture{order:2;width:100%}.body{order:3}.heading{padding:14px 0}.heading i{font-size:13px;max-width:120px;text-align:right}h1{font-size:22px}h2{margin:8px 0 0;font-size:43px}.row b{font-size:26px}.actions{margin-top:16px;gap:14px}p{margin:0 0 10px}.tiles{grid-template-columns:1fr}.mark{font-size:14px}main a,button{font-size:14px}.row a{text-align:right}}
+
+.picture.ready .petal:not(.red){cursor:pointer}
+@media (hover:hover){.picture.ready .petal:not(.red):hover{fill:#efa085}}
+.petal{transition:fill .35s}
+@media(prefers-reduced-motion:reduce){.petal{transition:none}}
+.mark{display:grid;gap:3px}
+#count{font:600 20px var(--serif);letter-spacing:.02em}
+#saved{font:14px/1.4 var(--sans);color:#65523e;max-width:46ch;margin:12px 0 0}
+button:disabled{background:#635339;opacity:1}
+.wall{display:flex;align-items:center;gap:5%;padding:26px 0;border-top:1px solid #b7a791}
+.wall img{width:42%;border:1px solid #ebd5bb}
+.wall a{min-height:44px;display:inline-flex;align-items:center}
+.wall p{max-width:33ch}
+.wall .actions{margin-top:0}
+.row h2{font-size:clamp(32px,4vw,44px);margin:0}
+.journey img{aspect-ratio:1/1;object-fit:contain;height:auto;width:100%}
+.place{font:normal 23px/1.15 var(--serif);margin:10px 0 6px}
+.era{font:13px/1.45 var(--sans);color:#734a2e}
+.ollie-note{margin-top:10px;font:italic 18px/1.4 var(--serif)}
+summary{cursor:pointer;padding:14px 0;font-weight:600;color:#81341e}
+details{margin-bottom:20px}
+details .tiles{margin-top:16px}
+.tiles{margin-bottom:10px;row-gap:32px}
+.ollie-farewell{border-top:1px solid #b7a791;padding:22px 0 44px;max-width:660px}
+.ollie-farewell p{font-style:italic}
+@media(max-width:760px){.wall{display:block}.wall img{width:100%;margin-bottom:12px}.feature{gap:14px}.next{font-size:15px}.wall p{margin:8px 0}.actions{margin-top:10px}.heading i{line-height:1.2}.picture{width:min(100%,440px)}}
+.mark{left:10%;bottom:6%}
+.picture.ready .petal:not(.red):active{fill:#d14533}
+@media(max-width:760px){
+ .intro h2{font-size:clamp(32px,9.7vw,42px)}
+ .feature{padding-top:12px}
+ .story .body{display:contents}
+ .actions{gap:14px}
+ .story .actions{order:3;margin:0;width:100%;justify-content:center}
+ #saved{order:4;margin:0;min-height:35px;text-align:center}
+ .voice{order:5}
+ .body p:not(.voice):not(#saved){order:6}
+ .body p{width:100%;margin:0}
+ .heading h1{letter-spacing:-.04em}
+ #count{font-size:17px}
+ .next{font-size:14px}
+ .picture{max-width:390px}
+ .wall .actions{flex-wrap:wrap}
+}
+@media(max-width:360px){.actions{gap:8px}.story button{font-size:13px;padding:14px 10px}.story a{font-size:13px}.next{font-size:12px}.heading i{max-width:100px}}

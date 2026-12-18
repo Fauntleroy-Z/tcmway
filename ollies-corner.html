@@ -9,95 +9,14 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/images/brand/favicon.png?v=2">
 <title>One Pendant. A Thousand Journeys. — Ollie's Corner | TCM Way</title>
 <link rel="canonical" href="https://tcmway.net/ollies-corner.html">
-<meta name="description" content="The same yin-yang pendant. The same owl. Reimagined through the brushstrokes of Kyoto, the stained glass of Notre-Dame, the geometry of Marrakech.">
+<meta name="description" content="Color a winter petal with Ollie, explore illustrated postcards from China and beyond, and take home a winter wallpaper.">
 <meta property="og:title" content="One Pendant. A Thousand Journeys. — Ollie's Corner">
-<meta property="og:description" content="I've worn this pendant through ink and stone, across silk roads and stained-glass light. Let me show you what I saw. — Ollie">
+<meta property="og:description" content="Color a winter petal with Ollie, explore illustrated postcards from China and beyond, and take home a winter wallpaper.">
 <meta property="og:image" content="https://tcmway.net/images/brand/og-card.png">
 <meta property="og:url" content="https://tcmway.net/ollies-corner.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TCM Way">
 <meta name="twitter:card" content="summary_large_image">
-<style>
-  :root{
-    --bg:#fdf6ee;--bg-gallery:#fef7f0;--text:#3b2a1a;--accent:#b83a2a;
-    --accent-warm:#e8a87c;--light:#fef0e2;--border:#e8d5c0;--subtle:#8a6d54;--gold:#c9a84c;
-    --ink:#2c2416;--whisper:#b0957a;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:Georgia,'Times New Roman',serif;background:var(--bg-gallery);color:var(--text);line-height:1.9}
-
-  /* ── Header (brand standard) ── */
-  header{text-align:center;padding:3rem 0 2rem;border-bottom:2px solid var(--border);margin-bottom:2.5rem;background:var(--bg)}
-  .brand-symbol{display:block;margin:0 auto 1.2rem;width:110px;height:auto}
-  header .brand-name{font-size:2.2rem;font-weight:700;letter-spacing:.08em;color:var(--accent);display:inline-block;position:relative}
-  header .brand-name::after{content:"";position:absolute;bottom:-6px;left:5%;width:90%;height:3px;background:linear-gradient(90deg,transparent,var(--accent-warm),var(--accent),var(--accent-warm),transparent);border-radius:2px}
-  header p.tagline{color:var(--subtle);font-style:italic;margin-top:.6rem;font-size:.95rem;letter-spacing:.02em}
-  nav{margin-top:1.5rem}
-  nav a{color:var(--subtle);text-decoration:none;margin:0 .8rem;font-size:.9rem;letter-spacing:.06em;transition:color .3s}
-  nav a:hover{color:var(--accent)}
-  nav a.current{color:var(--accent);font-weight:600}
-
-  /* ── Hero ── */
-  .hero{text-align:center;padding:5rem 1rem 4rem;max-width:680px;margin:0 auto}
-  .hero .pendant-big{width:120px;height:auto;margin-bottom:2rem}
-  .hero h1{font-size:2.6rem;font-weight:normal;color:var(--accent);line-height:1.3;margin-bottom:1rem;letter-spacing:.02em}
-  .hero .subtitle{font-size:1.15rem;color:var(--subtle);font-style:italic;max-width:520px;margin:0 auto;line-height:1.7}
-  .hero .divider{width:60px;height:3px;background:var(--accent-warm);margin:2rem auto;border-radius:2px}
-
-  /* ── Ollie's voice ── */
-  .ollie-speaks{max-width:560px;margin:0 auto 3rem;text-align:center;padding:2rem 1.5rem;background:var(--bg);border-radius:8px;border:1px solid var(--border)}
-  .ollie-speaks p{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:1.1rem;color:var(--ink);line-height:1.8;margin-bottom:.8rem}
-  .ollie-speaks .attribution{font-size:.85rem;color:var(--accent-warm);letter-spacing:.06em;text-transform:uppercase}
-
-  /* ── Gallery ── */
-  .journeys{max-width:860px;margin:0 auto;padding:0 1rem 4rem}
-  .journey{margin-bottom:5rem;position:relative}
-  .journey img{width:100%;height:auto;border-radius:8px;border:1px solid var(--border);box-shadow:0 2px 12px rgba(139,109,84,0.10);transition:box-shadow .3s}
-  .journey img:hover{box-shadow:0 4px 24px rgba(139,109,84,0.18)}
-
-  /* ── Caption ── */
-  .journey .caption{margin-top:1rem;text-align:center}
-  .journey .caption .place{font-size:1.1rem;color:var(--accent);letter-spacing:.04em}
-  .journey .caption .era{font-size:.82rem;color:var(--subtle);margin-top:.15rem}
-  .journey .caption .ollie-note{font-size:.92rem;color:var(--whisper);font-style:italic;margin-top:.6rem;line-height:1.6;max-width:500px;margin-left:auto;margin-right:auto}
-
-  /* ── Foot — Ollie's farewell ── */
-  .ollie-farewell{text-align:center;padding:2.5rem 1rem;max-width:540px;margin:3rem auto}
-  .ollie-farewell p{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:1.05rem;color:var(--ink);line-height:1.8}
-  .ollie-farewell .attribution{font-size:.85rem;color:var(--accent-warm);margin-top:.8rem;letter-spacing:.06em}
-
-  .divider-thin{width:40px;height:2px;background:var(--accent-warm);margin:2rem auto;border-radius:2px;opacity:.6}
-
-  /* ── Back CTA ── */
-  .back-cta{text-align:center;padding:2.5rem 1rem;background:var(--light);border-radius:8px;margin:3rem auto 4rem;max-width:860px;border:1px solid var(--border)}
-  .back-cta .lead{color:var(--subtle);font-style:italic;margin-bottom:.8rem;font-size:1.05rem}
-  .back-cta a{color:var(--accent);text-decoration:none;font-weight:600;font-size:1.05rem;transition:color .2s}
-  .back-cta a:hover{color:var(--gold)}
-
-  /* ── Footer ── */
-  footer{text-align:center;padding:3rem 1rem;border-top:1px solid var(--border);color:var(--subtle);font-size:.85rem;line-height:2;max-width:860px;margin:0 auto}
-  footer a{color:var(--accent);text-decoration:none}
-  footer a:hover{text-decoration:underline}
-
-  @media(max-width:600px){
-    .brand-symbol{width:100px}.hero h1{font-size:1.8rem}.hero{padding:3rem 1rem 2rem}
-    header{padding:2rem 0 1.5rem}header .brand-name{font-size:1.8rem}
-    .ollie-speaks{padding:1.5rem 1rem;margin:0 1rem 2rem}
-  }
-  @media(max-width:400px){.brand-symbol{width:90px}}
-
-  /* ── Weekly Wallpaper ── */
-  .weekly-wallpaper{max-width:860px;margin:0 auto 4rem;padding:0 1rem;text-align:center}
-  .week-label{font-size:.85rem;color:var(--subtle);letter-spacing:.08em;text-transform:uppercase;margin-bottom:2rem}
-  .quote-hero{max-width:620px;margin:0 auto 2rem;padding:2rem 1.5rem;background:var(--bg);border-radius:8px;border:1px solid var(--border)}
-  .quote-hero .quote-text{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:1.3rem;color:var(--ink);line-height:1.7;margin-bottom:1rem}
-  .quote-hero .quote-credit{font-size:.85rem;color:var(--accent-warm);letter-spacing:.04em}
-  .wallpaper-card{margin-top:2rem}
-  .wallpaper-card img{width:100%;height:auto;max-width:700px;border-radius:8px;border:1px solid var(--border);box-shadow:0 2px 12px rgba(139,109,84,0.10)}
-  .download-links{margin-top:1.2rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap}
-  .download-links a{display:inline-block;padding:.65rem 1.4rem;background:var(--accent);color:#fff;text-decoration:none;border-radius:6px;font-size:.88rem;letter-spacing:.03em;transition:background .3s}
-  .download-links a:hover{background:var(--gold)}
-</style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"TCM Way","url":"https://tcmway.net/","description":"Ancient wisdom, modern life — classical Chinese medicine translated for the modern mind."},{"@type":"Organization","name":"TCM Way","url":"https://tcmway.net/","logo":"https://tcmway.net/images/brand/logo-tcmway-header.png"}]}
 </script>
@@ -106,206 +25,148 @@
 <link rel="stylesheet" href="/assets/journal/reading.css?v=20261213">
 <link rel="stylesheet" href="/assets/journal/brand-restoration.css?v=20261213">
 <script defer src="/js/reader-events.js?v=20261213"></script>
+<link rel="stylesheet" href="/assets/journal/ollie-winter.css">
+<script defer src="/js/ollie-winter.js"></script>
 </head>
-<body class="journal-reader">
+<body class="ollie-winter">
 
 <a class="tcm-skip" href="#main-content">Skip to content</a>
 <header class="tcm-masthead"><div class="tcm-shell">
 <div class="tcm-topline"><a class="tcm-wordmark" href="/" aria-label="TCM Way home"><img src="/images/brand/logo-tcmway-header.png" width="300" height="300" alt="TCM Way — hand-drawn yin-yang pendant and brush lettering"></a>
 <nav class="tcm-navigation" aria-label="Primary"><a href="/archive.html">Archive</a><a href="/start-here.html">Start Here</a><a href="/podcast/">Podcast</a><a href="/about.html"><img width="26" height="26" src="/images/ollie-mini-80.png" alt=""> About</a></nav></div></div></header>
-<main tabindex="-1" id="main-content">
+<main id="main-content" tabindex="-1"><div class="heading"><h1>Ollie's Corner</h1><i>One pendant. A thousand journeys.</i></div>
+<section class="feature"><div class="story"><div class="intro"><small>Dongzhi &nbsp; / &nbsp; Winter Solstice</small>
+<h2>Where do I put tomorrow?</h2></div>
+<div class="body"><p class="voice">“Eleven seconds. That's how long I got to use my freshly sharpened red pencil.”</p>
+<p>In China, one way to count the days from the winter solstice is to fill in a picture called a <em>jiujiu xiaohantu</em>. Nine sets of nine days. Eighty-one petals. One small reason to come back tomorrow.</p>
 
-
-<section class="hero">
-  <img width="240" height="240" class="pendant-big" src="/images/ollie-hero-240.webp?v=1" alt="Ollie wearing the yin-yang pendant">
-  <h1>One Pendant.<br>A Thousand Journeys.</h1>
-  <div class="divider"></div>
-  <p class="subtitle">
-    The same yin-yang pendant. The same owl. Reimagined through the
-    ancient murals of Dunhuang, the thangka pigments of Lhasa, the ink-wash clouds of Wudang, the lacquered slips of Chengdu, the market ink of Anguo, the jade mists of Qingcheng, the silk scrolls of Bozhou,
-    the carved stone of Nanyang, the court pigments of Chang'an, the brushstrokes of Kyoto, the
-    stained glass of Notre-Dame, the geometry of Marrakech —
-    and other worlds yet to come.
-  </p>
-</section>
-
-<div class="ollie-speaks">
-  <p>I've worn this pendant through ink and stone, across silk roads and stained-glass light. Let me show you what I saw.</p>
-  <div class="attribution">— Ollie</div>
-</div>
-
-<!-- ═══════════════ Weekly Wallpaper ═══════════════ -->
-<section class="weekly-wallpaper">
-  <div class="week-label">December 7 – December 13, 2026 · W50</div>
-
-  <div class="quote-hero">
-    <p class="quote-text">"Let praise and blame pass like flowers blooming and falling."</p>
-    <p class="quote-credit">— Hong Zicheng, Cai Gen Tan</p>
-  </div>
-
-  <div class="wallpaper-card">
-    <img width="2560" height="1440" src="/images/ollie-corner/wallpapers/ollie-desktop-w50.png?v=golden-20261212" alt="Ollie's Corner Weekly Wallpaper — 宠辱不惊，看庭前花开花落。" loading="lazy">
-    <div class="download-links">
-      <a href="/images/ollie-corner/wallpapers/ollie-desktop-w50.png?v=golden-20261212" download>🖥️ Desktop (2560×1440)</a>
-      <a href="/images/ollie-corner/wallpapers/ollie-phone-w50.png?v=golden-20261212" download>📱 Phone (1290×2796)</a>
-    </div>
-  </div>
-</section>
-<!-- ═══════════════ /Weekly Wallpaper ═══════════════ -->
-
-<section class="journeys">
-
-  <div class="journey">
+<div class="actions"><button id="color" type="button" disabled>Color a petal</button><a href="/posts/80-dongzhi.html">Read the winter story ↗</a></div>
+<p role="status" id="saved">Turn on JavaScript to color and save your petals.</p></div></div>
+<div class="picture"><svg aria-hidden="true" viewBox="0 0 520 420" xmlns="http://www.w3.org/2000/svg">
+<g fill="#62432a"><path d="M-5 337 Q61 293 111 227 L145 194 184 186 236 149 Q282 133 322 89 L410 63 325 98 Q285 144 239 156 L184 195 151 203 121 238 Q78 302 -5 356Z"/>
+<path d="M48 302 L78 245 69 175 80 132 77 176 84 234 128 163 147 140 125 176 86 249 65 292Z M205 175 L214 109 199 53 221 111 214 180Z M254 142 L291 154 380 141 454 104 381 146 292 160 248 149Z M332 93 L382 43 350 88Z M132 214 L171 228 226 222 172 234 128 220Z M77 275 L114 265 165 265 191 286 162 270 112 270Z"/>
+</g><g transform="translate(80 131) scale(1) rotate(0)"><path class="petal" transform="rotate(0)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(40)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(80)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(120)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(160)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(200)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(240)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(280)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(320)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><circle r="5" fill="#ac553e"/></g><g transform="translate(147 139) scale(0.84) rotate(13)"><path class="petal" transform="rotate(0)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(40)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(80)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(120)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(160)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(200)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(240)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(280)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(320)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><circle r="5" fill="#ac553e"/></g><g transform="translate(199 53) scale(0.9) rotate(26)"><path class="petal" transform="rotate(0)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(40)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(80)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(120)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(160)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(200)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(240)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(280)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(320)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><circle r="5" fill="#ac553e"/></g><g transform="translate(219 111) scale(0.72) rotate(39)"><path class="petal" transform="rotate(0)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(40)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(80)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(120)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(160)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(200)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(240)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(280)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(320)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><circle r="5" fill="#ac553e"/></g><g transform="translate(226 222) scale(1) rotate(52)"><path class="petal" transform="rotate(0)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(40)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(80)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(120)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(160)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(200)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(240)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(280)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(320)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><circle r="5" fill="#ac553e"/></g><g transform="translate(291 154) scale(0.95) rotate(65)"><path class="petal" transform="rotate(0)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(40)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(80)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(120)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(160)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(200)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(240)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(280)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(320)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><circle r="5" fill="#ac553e"/></g><g transform="translate(382 43) scale(0.7) rotate(78)"><path class="petal" transform="rotate(0)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(40)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(80)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(120)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(160)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(200)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(240)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(280)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(320)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><circle r="5" fill="#ac553e"/></g><g transform="translate(379 142) scale(0.86) rotate(91)"><path class="petal" transform="rotate(0)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(40)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(80)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(120)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(160)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(200)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(240)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(280)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(320)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><circle r="5" fill="#ac553e"/></g><g transform="translate(454 104) scale(1) rotate(104)"><path class="petal" transform="rotate(0)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(40)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(80)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(120)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(160)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(200)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(240)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(280)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><path class="petal" transform="rotate(320)" d="M0 -4 C-5 -8 -14 -26 -5 -30 Q-1 -32 0 -29 Q2 -32 6 -30 C14 -24 5 -9 0 -4Z" fill="#fffaf2" stroke="#ac553e" stroke-width="1.2"/><circle r="5" fill="#ac553e"/></g><g fill="#ae3927"><ellipse cx="191" cy="286" rx="6" ry="4"/><circle cx="410" cy="63" r="5"/><ellipse cx="70" cy="177" rx="5" ry="7"/></g></svg>
+<img width="210" class="owl" src="/images/ollie-corner/ollie-gold.png" alt="Golden Ollie wearing his yin-yang pendant">
+<div class="mark" aria-live="polite"><span id="count">0 / 81</span><span class="next">One petal a day.</span></div></div></section>
+<section class="wall" aria-labelledby="wall-title">
+<img src="/images/ollie-corner/wallpapers/dongzhi-2026-desktop.png" alt="A plum branch with a single red petal and Ollie in the corner">
+<div><h3 id="wall-title">Take winter home</h3><p>One petal for today. Eighty for the rest of winter.</p>
+<div class="actions"><a download="Ollie-Dongzhi-phone.png" href="/images/ollie-corner/wallpapers/dongzhi-2026-phone.png">Phone wallpaper ↓</a>
+<a download="Ollie-Dongzhi-desktop.png" href="/images/ollie-corner/wallpapers/dongzhi-2026-desktop.png">Desktop wallpaper ↓</a></div></div></section>
+<section class="journeys" id="journeys"><div class="row"><h2>Ollie's postcards</h2></div><div class="tiles"><div class="journey">
     <img width="1024" height="1024" src="/images/brand/journeys/dunhuang.jpg?v=golden-20261206" alt="Dunhuang Mogao Caves, Tang Dynasty mural, Silk Road" loading="lazy">
     <div class="caption">
       <div class="place">The Mogao Caves of Dunhuang</div>
       <div class="era">Tang Dynasty mural · Silk Road · 8th century</div>
       <div class="ollie-note">A thousand Buddhas watched from the cave walls. I was just a small owl in the vast desert, but the pendant caught the same light that painted these cliffs gold.</div>
     </div>
-  </div>
-
-  <div class="journey">
-    <img width="1024" height="1024" src="/images/brand/journeys/lhasa.jpg?v=golden-20261215" alt="Ollie beside a Tibetan medical thangka, the Potala Palace under a Himalayan moon, thangka painting style" loading="lazy">
-    <div class="caption">
-      <div class="place">The Men-Tsee-Khang of Lhasa</div>
-      <div class="era">Tibetan thangka painting · the Four Medical Tantras · 17th century</div>
-      <div class="ollie-note">The Tibetan doctor showed me a tree with three roots, nine trunks, and forty-seven branches. Each leaf was a disease. Each flower was a cure. I was the owl who got lost in the canopy.</div>
-    </div>
-  </div>
-
-  <div class="journey">
+  </div><div class="journey">
     <img width="1024" height="1024" src="/images/brand/journeys/wudang.jpg?v=golden-20261206" alt="Ollie on the roof of the Purple Cloud Temple, Wudang Mountain, Chinese ink wash painting" loading="lazy">
     <div class="caption">
       <div class="place">The Purple Cloud Temple of Wudang Mountain</div>
       <div class="era">Ink wash painting · Daoist inner alchemy · Ming dynasty</div>
-      <div class="ollie-note">Zhang Sanfeng watched a crane fight a snake and invented tai chi. I watched a cloud eat a mountain and invented patience. Same mountain. Different syllabus.</div>
+      <div class="ollie-note">One legend says a crane and a snake inspired Zhang Sanfeng to create tai chi. I watched a cloud eat a mountain and invented patience. Same mountain. Different syllabus.</div>
     </div>
-  </div>
-
-  <div class="journey">
+  </div><div class="journey">
     <img width="1024" height="1024" src="/images/brand/journeys/chengdu.jpg?v=golden-20261206" alt="Ollie beside bamboo medical slips and a lacquered meridian figurine, Laoguanshan Han tomb, Han dynasty lacquer painting" loading="lazy">
     <div class="caption">
       <div class="place">The Han Tomb of Laoguanshan, Chengdu</div>
       <div class="era">Han dynasty lacquer art · the buried medical library · 2nd century BCE</div>
       <div class="ollie-note">Two thousand years underground. Nine hundred twenty bamboo slips. One lacquered man with meridians painted on his skin. They buried medicine hoping it would wake up. It did.</div>
     </div>
-  </div>
-
-  <div class="journey">
+  </div></div><details><summary>Explore 12 more postcards</summary><div class="tiles"><div class="journey">
+    <img width="1024" height="1024" src="/images/brand/journeys/lhasa.jpg?v=golden-20261215" alt="Ollie beside a Tibetan medical thangka, the Potala Palace under a Himalayan moon, thangka painting style" loading="lazy">
+    <div class="caption">
+      <div class="place">The Men-Tsee-Khang of Lhasa</div>
+      <div class="era">Tibetan thangka painting · the Four Medical Tantras · 17th century</div>
+      <div class="ollie-note">The Tibetan doctor showed me a tree with three roots, nine trunks, and forty-seven branches. Each leaf was a disease. Each flower was a cure. I was the owl who got lost in the canopy.</div>
+    </div>
+  </div><div class="journey">
     <img width="1024" height="1024" src="/images/brand/journeys/anguo.jpg?v=golden-20261206" alt="Ollie in the historic medicine market of Anguo, Song dynasty genre painting" loading="lazy">
     <div class="caption">
       <div class="place">The Millennial Medicine Market of Anguo</div>
       <div class="era">Song dynasty genre painting · Along the River During Qingming · 11th century</div>
       <div class="ollie-note">'Grass becomes medicine only after passing through Anguo.' I watched a ginseng root change hands seven times before it even reached the pharmacist. By then, it had more stories than I did.</div>
     </div>
-  </div>
-
-  <div class="journey">
+  </div><div class="journey">
     <img width="1024" height="1024" src="/images/brand/journeys/qingchengshan.jpg?v=golden-20261206" alt="Ollie on Qingcheng Mountain in a blue-green landscape painting" loading="lazy">
     <div class="caption">
       <div class="place">The Daoist Sanctuary of Qingcheng Mountain</div>
       <div class="era">Blue-green landscape painting · mist and pine · Tang dynasty hermitage</div>
       <div class="ollie-note">The mountain didn't speak. Neither did I. That was the whole point. For three hundred years, a pine needle fell every autumn. I counted them all.</div>
     </div>
-  </div>
-
-  <div class="journey">
+  </div><div class="journey">
     <img width="1024" height="1024" src="/images/brand/journeys/bozhou.jpg?v=golden-20261206" alt="Ollie in the apothecary market of Bozhou, Han dynasty silk painting" loading="lazy">
     <div class="caption">
       <div class="place">The Apothecary Market of Bozhou, Hua Tuo's Hometown</div>
       <div class="era">Han silk painting style · the age of Ma Fei San · 2nd century</div>
       <div class="ollie-note">Hua Tuo mixed his powders. I mixed my metaphors. The tiger, the deer, the bear, the monkey, the crane — and one owl who arrived two thousand years late, but with excellent timing.</div>
     </div>
-  </div>
-
-  <div class="journey">
+  </div><div class="journey">
     <img width="1024" height="1024" src="/images/brand/journeys/nanyang.jpg?v=golden-20261206" alt="The Memorial Temple of Zhang Zhongjing, Nanyang" loading="lazy">
     <div class="caption">
       <div class="place">The Memorial Temple of Zhang Zhongjing, Nanyang</div>
       <div class="era">Han dynasty stone relief · the age of Shang Han Za Bing Lun · 3rd century</div>
       <div class="ollie-note">The stone remembered what the scrolls forgot. Six meridians. A thousand fevers. And one owl, holding still long enough to read the pulse of history.</div>
     </div>
-  </div>
-
-  <div class="journey">
+  </div><div class="journey">
     <img width="1024" height="1024" src="/images/brand/journeys/changan.jpg?v=golden-20261206" alt="The Imperial Medical Academy of Chang'an, Tang court painting" loading="lazy">
     <div class="caption">
       <div class="place">The Imperial Medical Academy of Chang'an</div>
       <div class="era">Tang court painting · the year Sun Simiao finished Qian Jin Yao Fang · 652</div>
       <div class="ollie-note">The pharmacist looked up from his mortar. 'You're early,' he said. I wasn't. I'd been waiting fourteen centuries.</div>
     </div>
-  </div>
-
-  <div class="journey">
+  </div><div class="journey">
     <img width="800" height="800" src="/images/brand/journeys/kyoto.webp?v=golden-20261206" alt="Kyoto temple, sumi-e ink wash, Edo period" loading="lazy">
     <div class="caption">
       <div class="place">A temple in Kyoto</div>
       <div class="era">Sumi-e ink wash · Edo period · 1688</div>
       <div class="ollie-note">The brush paused. I held my breath. So did the mountain.</div>
     </div>
-  </div>
-
-  <div class="journey">
+  </div><div class="journey">
     <img width="800" height="800" src="/images/brand/journeys/notredame.webp?v=golden-20261206" alt="Notre-Dame de Paris, Gothic stained glass" loading="lazy">
     <div class="caption">
       <div class="place">Notre-Dame de Paris</div>
       <div class="era">Gothic stained glass · Before the fire</div>
       <div class="ollie-note">Light doesn't just pass through stained glass. It confesses. Every color told me a different secret.</div>
     </div>
-  </div>
-
-  <div class="journey">
+  </div><div class="journey">
     <img width="800" height="800" src="/images/brand/journeys/silkroad.webp?v=golden-20261206" alt="The Silk Road, Persian miniature" loading="lazy">
     <div class="caption">
       <div class="place">The Silk Road</div>
       <div class="era">Persian miniature · Somewhere between Dunhuang and Samarkand</div>
       <div class="ollie-note">A merchant offered me tea. A monk offered me silence. I accepted both.</div>
     </div>
-  </div>
-
-  <div class="journey">
+  </div><div class="journey">
     <img width="800" height="800" src="/images/brand/journeys/lascaux.webp?v=golden-20261206" alt="Lascaux caves, charcoal on limestone, 17000 years ago" loading="lazy">
     <div class="caption">
       <div class="place">The cave of Lascaux</div>
       <div class="era">Charcoal on limestone · 17,000 years ago</div>
       <div class="ollie-note">Before words. Before temples. Before medicine. Someone still drew a circle and knew it meant wholeness.</div>
     </div>
-  </div>
-
-  <div class="journey">
+  </div><div class="journey">
     <img width="800" height="800" src="/images/brand/journeys/bloomsbury.webp?v=golden-20261206" alt="Bloomsbury study, literary illustration, London" loading="lazy">
     <div class="caption">
       <div class="place">A study in Bloomsbury</div>
       <div class="era">Literary illustration · London, the winter Woolf wrote Orlando</div>
       <div class="ollie-note">She looked up from her manuscript and said, "Stay a while." So I perched. For a hundred pages.</div>
     </div>
-  </div>
-
-  <div class="journey">
+  </div><div class="journey">
     <img width="800" height="800" src="/images/brand/journeys/marrakech.webp?v=golden-20261206" alt="Marrakech souk, Islamic geometric art" loading="lazy">
     <div class="caption">
       <div class="place">The souk of Marrakech</div>
       <div class="era">Islamic geometric art · An hour before dawn</div>
       <div class="ollie-note">Geometry that makes your eyes dance. I got dizzy trying to count the stars in this tilework. (There are 147. I checked.)</div>
     </div>
-  </div>
-
-</section>
-
+  </div></div></details></section>
 <div class="ollie-farewell">
   <div class="divider-thin"></div>
   <p>The pendant has more journeys ahead. I haven't been to Beijing yet. Or Udaipur. Or anywhere with a good cup of tea and a blank wall.</p>
   <div class="attribution">— Ollie, signing off</div>
 </div>
 
-<div class="back-cta">
-  <p class="lead">The pendant returns home.</p>
-  <a href="/">← Back to TCM Way</a>
-</div>
-
-
 </main>
-<footer class="tcm-footer"><div class="tcm-shell"><span class="tcm-signature">© 2026 TCM Way</span><nav class="tcm-footnav" aria-label="More from TCM Way"><a href="/start-here.html">Start Here</a><a href="/archive.html">Archive</a><a href="/podcast/">All podcast episodes</a><a href="/ollies-corner.html">Ollie’s Corner</a><a href="/about.html">About</a><a href="/subscribe/">Subscribe</a><a href="/editorial-policy.html">Editorial Policy</a><a href="/disclaimer.html">Medical Disclaimer</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a><a href="/rss.xml">Blog RSS</a><a href="/podcast/feed.xml">Podcast RSS</a></nav></div></footer>
+<footer class="tcm-footer"><div class="tcm-shell"><span class="tcm-signature">© 2026 TCM Way</span><nav class="tcm-footnav" aria-label="More from TCM Way"><a href="/start-here.html">Start Here</a><a href="/archive.html">Archive</a><a href="/podcast/">All podcast episodes</a><a href="/ollies-corner.html">Ollie's Corner</a><a href="/about.html">About</a><a href="/subscribe/">Subscribe</a><a href="/editorial-policy.html">Editorial Policy</a><a href="/disclaimer.html">Medical Disclaimer</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a><a href="/rss.xml">Blog RSS</a><a href="/podcast/feed.xml">Podcast RSS</a></nav></div></footer>
 
 </body>
 </html>
