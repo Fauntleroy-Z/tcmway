@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://tcmway.net/experiences/three-am.html">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G9S528TPWH"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-G9S528TPWH', {allow_google_signals:false, allow_ad_personalization_signals:false, page_location:'https://tcmway.net/experiences/three-am.html'});
+</script>
+<meta name="referrer" content="no-referrer">
+<title>Awake at 3 AM · TCM Way</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f1e8;color:#192e3a;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;background:#fffcf5;overflow:hidden}
+header{background:linear-gradient(165deg,#0d2039,#204359 67%,#657c80);position:relative;color:#fff8e8;isolation:isolate;padding:30px 5% 50px}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.brand{display:flex;gap:10px;align-items:center;font:italic 22px Georgia,serif}
+.brand img{width:33px;height:33px;border-radius:50%}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.quote{font-family:Georgia,"Times New Roman",serif;font-weight:normal}
+h1{font-size:clamp(39px,6.6vw,68px);letter-spacing:-.045em;line-height:1.1;margin:22px 0 10px}
+header p{max-width:59%;color:#edf2ef;text-wrap:pretty}
+.inner{padding:30px 5% 22px}
+h2{font-size:clamp(24px,3.4vw,32px);line-height:1.2}
+.options{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:18px 0 23px}
+button{cursor:pointer;font:inherit;color:inherit}
+.options button{display:flex;align-items:center;gap:10px;padding:14px 12px;border:1px solid #c9d0cb;background:transparent;border-radius:10px;text-align:left;line-height:1.32;font-size:15px}
+.options button:before{content:"";width:15px;height:15px;border:1px solid #8a979c;border-radius:50%;flex:none}
+.options button[aria-pressed=true]{background:#193f4f;color:#fffdf3;border-color:#193f4f}
+.options button[aria-pressed=true]:before{border-color:#f3d099;background:#f3d099;box-shadow:inset 0 0 0 3px #193f4f}
+button:hover,summary:hover{filter:brightness(.93);text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid #c2723c;outline-offset:3px}
+.result{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;background:#eff2eb;padding:24px;border-radius:13px}
+.label{font-size:11px;text-transform:uppercase;letter-spacing:.15em;font-weight:700;color:#8d472c}
+h3{font-size:27px;line-height:1.2;margin:7px 0 10px}
+.why{border-left:1px solid #c5cfc7;padding-left:24px;font-size:15px}
+.why p{margin-top:8px}
+#delta{color:#415859;font-style:italic}
+details{margin:18px 0;border-bottom:1px solid #ded9ce;padding-bottom:12px}
+summary{cursor:pointer;padding:6px 0;color:#274e59;font-weight:600}
+.quote{font-size:22px;margin:12px 0 6px}
+cite{display:block;font:14px/1.5 system-ui;color:#5a635e}
+details p{margin:10px 0;max-width:75ch}
+a{color:#265b66;text-underline-offset:3px}
+.player{display:flex;gap:15px;align-items:center}
+.player img{width:80px;height:80px;border-radius:8px}
+.player>div{flex:1;min-width:0}
+.player b{display:block;font-weight:550;margin:3px 0}
+audio{width:100%;height:40px;display:block;margin-top:9px}
+#jump{border:none;padding:0;background:transparent;text-decoration:underline;text-underline-offset:3px;color:#2a5864;font-size:14px}
+footer{color:#566568;margin-top:22px;font-size:14px}
+footer p{margin:8px 0}
+@media(max-width:760px){.options{grid-template-columns:repeat(2,1fr)}.result{grid-template-columns:1fr;gap:15px}.why{border:0;border-top:1px solid #c5cfc7;padding:14px 0 0}.player img{width:60px;height:60px}header p{max-width:72%}}
+@media(max-width:540px){header{padding:20px 5% 47px}header p{max-width:91%;font-size:15px}h1{font-size:clamp(33px,8.7vw,46px);margin-top:32px}.inner{padding-top:22px}.options button{font-size:14px;padding:12px 9px;gap:7px}.result{padding:18px}.player{align-items:flex-start;flex-wrap:wrap;gap:10px}.player img{width:46px;height:46px}.player .label{font-size:10px}.player b{font-size:15px}h3{font-size:24px}}
+html{-webkit-text-size-adjust:100%}
+.preview{display:inline-block;margin-top:12px;padding:3px 9px;border:1px solid #ffe1a566;border-radius:20px;color:#ffe1a5;font-size:12px}
+button,summary,a,audio{min-height:44px;min-width:44px}
+a{display:inline-flex;align-items:center}
+summary{padding:10px 0}
+#jump,#full{text-align:left;line-height:1.4;padding:8px 0}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;margin-top:6px;font-size:14px}
+#full{border:0;background:none;color:#265b66;text-decoration:underline;text-underline-offset:3px}
+audio[hidden]{display:none}
+#status:not(:empty){margin-top:8px;font-size:14px}
+@media(max-width:540px){
+  h1{margin-top:14px}
+  header p{max-width:100%}
+  .inner{overflow-wrap:anywhere}
+  .options{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .options button{min-height:64px;text-wrap:pretty}
+  .player{display:grid;grid-template-columns:46px minmax(0,1fr);align-items:center;gap:6px 10px}
+  .player>div{display:contents}
+  .player img{grid-row:1/3}
+  .player b{margin:0;line-height:1.3}
+  #jump{grid-column:1/-1;font-size:16px}
+  .actions{justify-content:space-between;column-gap:12px}
+  footer{margin-top:14px}
+}
+@media(max-width:360px){
+  .options{grid-template-columns:1fr}
+  .options button{min-height:46px;padding:10px 12px;font-size:15px}
+  .result{padding:14px}
+}
+</style>
+<link rel="stylesheet" href="/css/mobile-accessibility.css?v=20261118-a11y">
+</head>
+<body>
+<main id="main-content">
+<header>
+<canvas aria-hidden="true"></canvas>
+<div class="brand"><img src="https://tcmway.net/images/ollie-hero-240.webp" alt="">TCM Way</div>
+
+<h1>Awake at 3 AM</h1>
+<p>The hour is one detail. What else do you notice when the house goes quiet?</p>
+</header>
+<div class="inner">
+<h2 id="prompt">What feels most familiar?</h2>
+<div class="options" role="group" aria-labelledby="prompt">
+<button aria-pressed="true">My thoughts keep racing</button>
+<button aria-pressed="false">I still feel full from dinner</button>
+<button aria-pressed="false">I wake up tired in the morning</button>
+<button aria-pressed="false">I’m not quite sure</button>
+</div>
+<section class="result" aria-live="polite" aria-atomic="true">
+<div><div class="label" id="when"></div><h3 id="title"></h3><p id="step"></p></div>
+<div class="why"><div class="label" id="reason"></div><p id="explain"></p><p id="delta"></p></div>
+</section>
+<details>
+<summary>Read the original passage and its meaning</summary>
+<p class="quote"><span lang="zh" id="original"></span> &nbsp; <span id="translation"></span></p>
+<cite id="source"></cite>
+<p id="context"></p>
+<p><strong>About the body clock.</strong> Traditional charts associate 1 to 3 AM with the Liver channel. Waking at this hour cannot show that your liver is failing to clear toxins. The passage above makes no such claim.</p>
+<a href="https://www.nhlbi.nih.gov/health/insomnia/diagnosis" target="_blank" rel="noopener noreferrer">How clinicians assess sleep · NHLBI ↗</a>
+</details>
+<section aria-label="Listen to the podcast">
+<div class="player">
+<img src="https://tcmway.net/images/brand/logo-east-inner-podcast.webp" alt="">
+<div><div class="label">East &amp; Inner with Ollie · Episode 20</div>
+<b>The Six Doors of the Night</b>
+<button id="jump"></button></div>
+</div>
+<audio hidden controls preload="none" data-src="https://tcmway.net/podcast/ep20.mp3" aria-label="The Six Doors of the Night"></audio>
+<div class="actions">
+<button id="full">Play entire episode</button>
+<a id="fallback" target="_blank" rel="noopener noreferrer"></a>
+</div>
+<p id="status" role="status"></p>
+</section>
+<footer>
+<p><a href="/podcast/#ep20">Back to Episode 20</a> · <a href="/privacy.html">Privacy</a></p>
+<p>For cultural reflection. The hour alone cannot explain why you woke up. If disrupted sleep persists or affects your day, speak with a healthcare professional.</p>
+<p>Your answers stay on this page and are not sent to analytics. &nbsp; <a href="https://www.nhlbi.nih.gov/health/insomnia/treatment" target="_blank" rel="noopener noreferrer">Modern sleep guidance ↗</a></p>
+</footer>
+</div>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const entries = [
+  {
+    when:"Before bed tonight", title:"Give tomorrow a place on paper",
+    step:"Write down the thought that keeps coming back. Under it, write one small thing you can do tomorrow. Close the notebook.",
+    reason:"You noticed the same thoughts coming back. Writing down a next step gives you a way to set that task aside for the night.",
+    focus:"repeating thoughts", chapter:"The Mind That Won’t Switch Off", seconds:207,
+    original:"精神内守", translation:"“Gather your attention inward.”", chapterNo:1,
+    context:"The text describes a way of settling the mind. The notebook is our modern example of that idea."
+  },
+  {
+    when:"At your next dinner", title:"Give dinner a little more room",
+    step:"If dinner usually ends just before bed, try finishing a little earlier. Notice whether you feel more comfortable lying down.",
+    reason:"You mentioned lingering fullness. Meal timing is something you can observe without guessing what caused the waking.",
+    focus:"fullness after dinner", chapter:"The Kitchen Still Running", seconds:785,
+    original:"胃不和则卧不安", translation:"“When the stomach is unsettled, rest is uneasy.”", chapterNo:34,
+    context:"This passage discusses discomfort when lying down. Moving dinner earlier is a practical experiment. The text gives no specific dinner hour."
+  },
+  {
+    when:"Tomorrow morning", title:"Notice the morning after",
+    step:"For the next few mornings, note when you got up and how alert you felt. Include any daytime sleepiness. Bring the notes to a clinician if fatigue continues.",
+    reason:"You noticed tiredness after sleep. Recording how you function during the day adds information that a wake-up time alone misses.",
+    focus:"morning tiredness", chapter:"Eight Hours, Waking Wrecked", seconds:695,
+    original:"起居有常", translation:"“Keep regular hours for rest and activity.”", chapterNo:1,
+    context:"The text values a steady daily rhythm. A sleep diary is a modern way to notice your own rhythm and how rested you feel."
+  },
+  {
+    when:"When morning comes", title:"Start with one observation",
+    step:"Leave the clock alone tonight. In the morning, jot down the first thing you remember noticing when you woke. It’s fine to leave the cause open.",
+    reason:"You haven’t noticed a clear pattern yet. A simple observation can help you describe the night without assigning a cause.",
+    focus:"an uncertain pattern", chapter:"Three Questions for Your Night", seconds:969,
+    original:"起居有常", translation:"“Keep regular hours for rest and activity.”", chapterNo:1,
+    context:"This line is about everyday habits. It leaves room to observe several nights before drawing conclusions."
+  }
+];
+const audio = document.querySelector("audio");
+const buttons = [...document.querySelectorAll(".options button")];
+let active;
+let pending;
+let countedPlay = false;
+function cancelJump() {
+  if (pending) clearTimeout(pending.timer);
+  pending = null;
+}
+function failed(request) {
+  if (pending !== request) return;
+  cancelJump();
+  audio.pause();
+  byId("status").textContent = "Use the audio controls or open the MP3 and move to " + request.time + ".";
+}
+function checkJump() {
+  const request = pending;
+  if (!request || audio.readyState < 1 || audio.seeking) return;
+  const offset = audio.currentTime - request.seconds;
+  if (Math.abs(offset) <= 1.5) {
+    if (request.playing && !audio.paused && audio.readyState >= 2) {
+      cancelJump();
+      byId("status").textContent = "";
+      if (!countedPlay) {
+        countedPlay = true;
+        gtag('event', 'experience_audio_start');
+      }
+    }
+    return;
+  }
+  // Some iOS versions ignore a seek until the media becomes playable.
+  if (request.attempts >= 2) {
+    if (request.playing) failed(request);
+    return;
+  }
+  if (request.attempts && audio.readyState < 2) return;
+  request.attempts++;
+  try { audio.currentTime = request.seconds; }
+  catch { if (request.attempts >= 2) failed(request); }
+}
+function stamp(seconds) {
+  return Math.floor(seconds/60) + ":" + String(seconds%60).padStart(2,"0");
+}
+function setFallback(seconds) {
+  const link = byId("fallback");
+  link.href = audio.dataset.src + "#t=" + seconds;
+  link.textContent = "Open MP3 at " + stamp(seconds) + " ↗";
+}
+function start(seconds) {
+  cancelJump();
+  setFallback(seconds);
+  const request = pending = {seconds, time:stamp(seconds), attempts:0, playing:false};
+  request.timer = setTimeout(() => failed(request), 15000);
+  byId("status").textContent = "Loading at " + request.time + "…";
+  audio.hidden = false;
+  // Keep play() in the original tap, even when metadata is still unavailable.
+  try {
+    if (!audio.hasAttribute("src") || audio.error) audio.src = audio.dataset.src;
+    const playback = audio.play();
+    playback?.then(() => {
+      if (pending !== request) return;
+      request.playing = true;
+      checkJump();
+    }, () => failed(request));
+    checkJump();
+  } catch { failed(request); }
+}
+function select(entry) {
+  if (active === entry) return;
+  const previous = active;
+  active = entry;
+  cancelJump();
+  if (!audio.paused) audio.pause();
+  byId("status").textContent = "";
+  setFallback(entry.seconds);
+  buttons.forEach((button,index) => button.setAttribute("aria-pressed",String(entries[index] === entry)));
+  for (const key of ["when","title","step","original","translation","context"]) byId(key).textContent = entry[key];
+  byId("reason").textContent = previous ? "Why this changed" : "Why this suggestion";
+  byId("explain").textContent = entry.reason;
+  byId("delta").textContent = previous ? "Same hour, different clue: " + previous.focus + " → " + entry.focus + "." : "Choose another answer to compare.";
+  byId("source").textContent = "Huangdi Neijing · Suwen (Basic Questions), chapter " + (entry.chapterNo === 1 ? "1, Shang Gu Tian Zhen Lun" : "34, Ni Diao Lun") + " · TCM Way translation";
+  const time = stamp(entry.seconds);
+  byId("jump").textContent = "Play from " + time + " · " + entry.chapter;
+}
+buttons.forEach((button,i) => button.onclick = () => select(entries[i]));
+byId("jump").onclick = () => start(active.seconds);
+byId("full").onclick = () => start(0);
+for (const event of ["loadedmetadata","canplay","seeked","timeupdate"]) {
+  audio.addEventListener(event, checkJump);
+}
+audio.onplaying = () => {
+  if (pending) pending.playing = true;
+  checkJump();
+};
+audio.onerror = () => {
+  if (!audio.error) return;
+  if (pending) failed(pending);
+  else byId("status").textContent = "Open the MP3 directly using the link above.";
+};
+select(entries[0]);
+
+// A moonlit shoreline scaled to the space available in the embed.
+const canvas = document.querySelector("canvas");
+function landscape() {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  canvas.width = w*2;
+  canvas.height = h*2;
+  const c = canvas.getContext("2d");
+  c.scale(2,2);
+  let seed = 87;
+  function random() {seed = seed*16807%2147483647; return seed/2147483647;}
+  const x = w*.82, y = w<540?42:h*.36, radius = Math.min(w*.06,39);
+  for(let i=0;i<105;i++){
+    c.fillStyle="rgba(255,245,202,"+random()*.75+")";
+    c.fillRect(random()*w,random()*h*.76,1.3,1.3);
+  }
+  const halo = c.createRadialGradient(x,y,radius,x,y,radius*2.7);
+  halo.addColorStop(0,"#ffe3a733"); halo.addColorStop(1,"#ffe3a700");
+  c.fillStyle=halo; c.fillRect(0,0,w,h);
+  c.fillStyle="#ffe1a5"; c.beginPath(); c.arc(x,y,radius,0,Math.PI*2); c.fill();
+  const shore=h-32;
+  for(let i=0;i<32;i++){
+    c.fillStyle="rgba(250,216,162,"+random()*.58+")";
+    c.fillRect(x+(random()-.65)*85,shore+random()*31,random()*28,1);
+  }
+  function ridge(start,end,height,color,phase){
+    c.fillStyle=color; c.beginPath(); c.moveTo(start,shore);
+    for(let i=0;i<=180;i++){
+      const t=i/180;
+      const rise=height*(1-t)*(.78+.17*Math.cos(t*12+phase)+.06*Math.sin(t*32)+.05*random());
+      c.lineTo(start+(end-start)*t,shore-rise);
+    }
+    c.lineTo(end,shore);c.fill();
+  }
+  const scale=w<540?.32:1;
+  ridge(w,w*.59,105*scale,"#3c5966",0);
+  ridge(w*.51,w*.84,48*scale,"#294758",2);
+  ridge(w,w*.76,88*scale,"#193547",2);
+  ridge(0,w*.69,36*scale,"#193547",1);
+  ridge(0,w*.56,26*scale,"#10283b",0);
+}
+new ResizeObserver(landscape).observe(canvas);
+</script>
+</body>
+</html>
