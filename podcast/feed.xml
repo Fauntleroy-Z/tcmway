@@ -12,7 +12,7 @@
   <description><![CDATA[Classical Chinese medicine, translated for the modern ear. No jargon. No mysticism. Just the real stuff — from the Huangdi Neijing to your morning coffee. Hosted by Ollie, a lifelong student of Chinese medicine who reads the classics so you don't have to. New episodes weekly.]]></description>
   <language>en-us</language>
   <copyright>© 2026 TCM Way</copyright>
-  <lastBuildDate>Sun, 13 Dec 2026 22:47:54 +0800</lastBuildDate>
+  <lastBuildDate>Sat, 19 Dec 2026 20:37:55 +0800</lastBuildDate>
   <generator>East &amp; Inner Studio</generator>
 
   <itunes:author>Ollie</itunes:author>
@@ -30,6 +30,20 @@
     <itunes:name>Ollie</itunes:name>
     <itunes:email>ollie@tcmway.net</itunes:email>
   </itunes:owner>
+
+  <!-- ===== EP28 ===== -->
+  <item>
+    <title><![CDATA[Ep28: What Does Major Snow Sound Like?]]></title>
+    <link>https://tcmway.net/posts/78-major-snow.html</link>
+    <guid isPermaLink="true">https://tcmway.net/podcast/ep28.mp3</guid>
+    <pubDate>Sat, 19 Dec 2026 20:37:55 +0800</pubDate>
+    <description><![CDATA[At 10:53 on a warm December morning in Hong Kong, a friend sends Ollie ten seconds of sound. What does Major Snow sound like when there is no snow? Follow a shadow across a stone ruler and a finger around a clock to find out why a calendar can name the exact minute a season turns.]]></description>
+    <enclosure url="https://tcmway.net/podcast/ep28.mp3" length="18601388" type="audio/mpeg"/>
+    <itunes:duration>1163</itunes:duration>
+    <itunes:episode>28</itunes:episode>
+    <itunes:episodeType>full</itunes:episodeType>
+    <itunes:author>Ollie</itunes:author>
+  </item>
 
   <!-- ===== EP27 ===== -->
   <item>
