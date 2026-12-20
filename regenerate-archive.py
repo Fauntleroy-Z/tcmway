@@ -311,6 +311,7 @@ def generate_archive(articles, cat_map, uncategorized=None):
 </script>
 <link rel="stylesheet" href="/css/mobile-accessibility.css?v=20261128-skip-link">
 <link rel="stylesheet" href="/assets/journal/brand-restoration.css?v=20261213">
+<script defer src="/js/app-navigation.js?v=20261220"></script>
 </head>
 <body>
 <a class="tcm-skip" href="#main-content">Skip to content</a>

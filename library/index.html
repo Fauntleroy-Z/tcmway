@@ -4,14 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>My library · TCM Way</title>
+<title>TCM Way</title>
 <link rel="icon" href="/images/brand/favicon.png">
 <link rel="stylesheet" href="/css/mobile-accessibility.css?v=20261118-a11y">
 <link rel="stylesheet" href="/assets/journal/theme.css">
 <link rel="stylesheet" href="/css/library.css">
 <script defer src="/js/library.js"></script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TCM Way">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#254b3e">
+<link rel="apple-touch-icon" href="/images/ollie-corner/ollie-gold.png">
+<link rel="manifest" href="/library/site.webmanifest">
+<script defer src="/js/app-navigation.js?v=20261220"></script>
 </head>
 <body class="shelf">
+<aside id="install-tip" hidden style="padding:10px 20px;background:#254b3e;color:white;font:15px/1.5 system-ui">On iPhone, use Safari’s Share menu and Add to Home Screen to open TCM Way as a web app.</aside>
 <a class="tcm-skip" href="#main-content">Skip to content</a>
 <header class="shelf-head"><div class="wrap">
 <a href="/" aria-label="TCM Way home"><img width="88" height="88" alt="TCM Way" src="/images/brand/logo-tcmway-header.png"></a>
@@ -67,5 +75,6 @@
 <p>Export a JSON copy, or clear these items. This leaves your winter chart, other players and analytics preference alone.</p>
 <div class="book-actions"><button id="export">Export JSON</button><button id="clear">Clear library</button><button id="close" class="pill">Close</button></div>
 </dialog>
+<script>if (!(navigator.standalone || matchMedia("(display-mode: standalone)").matches)) document.getElementById("install-tip").hidden=false;</script>
 </body>
 </html>

@@ -1,0 +1,18 @@
+{
+  "id": "/library/",
+  "name": "TCM Way",
+  "short_name": "TCM Way",
+  "start_url": "/library/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#faf7f0",
+  "theme_color": "#254b3e",
+  "icons": [
+    {
+      "src": "/images/ollie-corner/ollie-gold.png",
+      "type": "image/png",
+      "sizes": "210x210",
+      "purpose": "any"
+    }
+  ]
+}
