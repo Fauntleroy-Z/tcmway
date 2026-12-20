@@ -70,7 +70,7 @@ def migrate_html(path: Path, text: str) -> tuple[str, list[str]]:
         changes.append("css")
 
     if '/js/read-aloud.js?' in text:
-        listen_version = "20261213"
+        listen_version = "20261220" if "data-reader-extra" in text else "20261213"
     else:
         listen_version = HUB_LISTEN_VERSION if ' data-hub-cta="' in text else LISTEN_VERSION
 

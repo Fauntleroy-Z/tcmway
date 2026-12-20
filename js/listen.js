@@ -142,7 +142,7 @@
       '.meta', '.last-updated', '.listen-tts-btn',
       '.post-nav', '.sources', '.ollie-speaks',
       '.comic-break', 'img', 'audio', 'figure',
-      '.sign'
+      '.sign', '[data-reader-extra]'
     ];
     removals.forEach(sel => {
       clone.querySelectorAll(sel).forEach(el => el.remove());
