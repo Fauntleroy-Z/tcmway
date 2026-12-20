@@ -171,6 +171,12 @@ def scan_articles():
         mbody = re.search(r'<article>(.*?)</article>', html, re.S)
         body_content = mbody.group(1) if mbody else html
         body_content = re.sub(r'<div class="reader-(?:context|tools)">.*?</div>', ' ', body_content, flags=re.S)
+        # The optional reading aids must not change the story's word count or opening.
+        if 'data-reader-extra' in body_content:
+            body_content = re.sub(
+                r'<(aside|section|nav)\b[^>]*\bdata-reader-extra\b[^>]*>.*?</\1>',
+                ' ', body_content, flags=re.S)
+            body_content = body_content.replace('<div id="story" class="ollie-take-badge">', '<div class="ollie-take-badge">')
         plain = re.sub(r'<[^>]+>', ' ', body_content)
         wc = len(plain.split())
         # 2026-08-21：首页 excerpt 取文章正文开头文本（剔除 meta/last-updated，
