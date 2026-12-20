@@ -58,8 +58,10 @@
 <link rel="stylesheet" href="/assets/journal/reading.css?v=20261213">
 <link rel="stylesheet" href="/assets/journal/brand-restoration.css?v=20261213">
 <script defer src="/js/reader-events.js?v=20261213"></script>
+<link rel="stylesheet" href="/assets/journal/seasonal-reading.css?v=1">
+<script defer src="/js/seasonal-reading.js?v=1"></script>
 </head>
-<body class="journal-reader journal-essay">
+<body class="journal-reader journal-essay seasonal-essay">
 
 <a class="tcm-skip" href="#main-content">Skip to content</a>
 <header class="tcm-masthead"><div class="tcm-shell">
@@ -73,9 +75,17 @@
 <h1>What Does “Major Snow” Mean in the Chinese Calendar?</h1>
 <div class="meta">December 4, 2026 &middot; By <a href="/about.html">Ollie</a> &middot; 10 min read</div>
 <div class="last-updated">Last updated: December 4, 2026</div>
+<div class="season-layout">
+<div class="season-main">
+<section class="season-brief" id="in-brief" aria-label="In brief" data-reader-extra>
+<span class="season-caption">In brief</span>
+<p><strong>Major Snow</strong> (Daxue, also called Heavy Snow) is one of the 24 Chinese solar terms. It begins when the Sun’s apparent ecliptic longitude reaches 255°. The name reflects a northern Chinese season. It doesn’t predict snow where you live.</p>
+<div class="season-refs"><a href="#longitude">Why 255°?</a><a href="https://www.hko.gov.hk/en/gts/time/24solarterms.htm">Hong Kong Observatory ↗</a></div>
+</section>
+<nav class="season-jump" aria-label="Reading options" data-reader-extra><a href="#story">Read the story ↓</a><a href="#listen">Listen · 25 sec</a><a href="#clocks">Compare clocks</a><a href="#faq">FAQ</a><a href="#sources">Sources</a><a href="#cite">Cite</a></nav>
 <div class="reader-tools"></div>
 
-<div class="ollie-take-badge">
+<div id="story" class="ollie-take-badge">
   <img src="/images/brand/pendant-mini-40.png" alt="" width="22" height="22">
   <span>Ollie's Take</span>
 </div>
@@ -91,7 +101,7 @@
 <figcaption>Ollie can read the hour. The name takes him farther from home.</figcaption>
 </figure>
 
-<h2>Where the snow got its name</h2>
+<h2 id="name">Where the snow got its name</h2>
 
 <p>The twenty-four solar terms, collectively called <em>jieqi</em>, grew from observations associated with the reaches of the Yellow River in China. As the <a href="https://ich.unesco.org/en/RL/the-twenty-four-solar-terms-knowledge-of-time-and-practices-developed-in-china-through-observation-of-the-suns-annual-motion-00647">UNESCO heritage entry</a> explains, people used their observation of the Sun’s annual motion to divide the year and organize seasonal activities. The resulting system joined a repeatable celestial cycle to the work and customs of communities on the ground.</p>
 
@@ -101,7 +111,7 @@
 
 <p>The distinction already appears in the neighboring names. Fifteen degrees before Heavy Snow comes <a href="https://tcmway.net/posts/74-minor-snow.html">Minor Snow</a>. Earlier in the autumn sequence is <a href="https://tcmway.net/posts/67-frosts-descent-the-last-15-days-of-autumn.html">Frost’s Descent</a>. These names preserve seasonal observations, but the calendar does not require every reader to encounter snow or frost at the appointed moment.</p>
 
-<h2>Measuring the year at Gaocheng</h2>
+<h2 id="shadow">Measuring the year at Gaocheng</h2>
 
 <p>A <a href="https://ich.unesco.org/en/10b-representative-list-00891?id=00647&amp;include=slideshow_inc.php">photograph in the UNESCO archive</a> brings us to Gaocheng, in Henan province. Schoolchildren are at the old observatory for a lesson. The caption says that people from the local community help the students measure the Sun’s shadow and calculate solar terms. There is something generous about that choice of lesson. An adult could hand a child the right date in seconds. Measuring a shadow gives the child a chance to ask how anyone got the date in the first place.</p>
 
@@ -117,19 +127,28 @@
 
 <p>Ollie sets one talon at the end of the drawn shadow, then tilts his head toward a second mark. “Which one was December?” he asks. Someone who kept dates beside the marks could tell him. There is no way to read a month off the bare line under his foot.</p>
 
-<h2>What 255 degrees means</h2>
+<h2 id="longitude">What 255 degrees means</h2>
 
 <p>The <a href="https://www.hko.gov.hk/en/gts/time/24solarterms.htm">Hong Kong Observatory’s solar term guide</a> describes that cycle through the ecliptic, the Sun’s apparent yearly path as seen from Earth. Astronomers divide the full circle into twenty-four equal sections of fifteen degrees. A new solar term begins each time the Sun reaches the next specified longitude.</p>
 
 <p>Heavy Snow begins when the Sun reaches an apparent ecliptic longitude of 255 degrees. Minor Snow begins at 240 degrees, and the Winter Solstice follows at 270 degrees. The three points are successive positions on the same circle. Their spacing is astronomical; the weather names attached to them come from the calendar’s historical vocabulary.</p>
 
 <p>In 2026 the 10:53 a.m. crossing on December 7 in Hong Kong falls at 6:53 p.m. on December 6 for someone using UTC−8. You could circle different squares on two paper calendars while talking to each other about exactly the same instant. For a friend checking your arithmetic, the most helpful thing to copy from the almanac is the little time-zone label next to the hour.</p>
+<aside class="season-clock" id="clocks" data-reader-extra aria-labelledby="clock-title">
+<span class="season-caption">One instant, two calendars</span>
+<h3 id="clock-title">What time was it in your city?</h3>
+<div class="time-pair"><div><span>Hong Kong</span><time datetime="2026-12-07T10:53:00+08:00">Dec 7, 2026 · 10:53 AM</time></div>
+<div><label for="compare-city">Compare with</label>
+<select id="compare-city" hidden><option value="America/Los_Angeles">Los Angeles</option><option value="America/New_York">New York</option><option value="Europe/London">London</option><option value="Australia/Sydney">Sydney</option><option value="Asia/Singapore">Singapore</option><option value="Asia/Kolkata">Kolkata</option></select>
+<span id="clock-fallback">Los Angeles</span><output for="compare-city" id="time-there" aria-live="polite">Dec 6, 2026 · 6:53 PM</output></div></div>
+<a href="https://www.hko.gov.hk/en/gts/astron2026/files/2026cal12.pdf#page=1">Check the 2026 almanac ↗</a>
+</aside>
 
 <img class="comic-break" src="/images/comic-78-mid2-bw.webp" width="800" height="800" alt="Ollie locates Heavy Snow between Minor Snow and the winter solstice on a solar longitude diagram." loading="lazy">
 
 <p>Everyday calendar language also uses the name for more than that instant. Heavy Snow may refer to the span that begins at the 255-degree crossing and continues until the next solar term. The exact crossing and the following interval are related, but they are not identical: one is a calculated moment, while the other is a section of the seasonal calendar.</p>
 
-<h2>Why the old name remains</h2>
+<h2 id="calendar">Why the old name remains</h2>
 
 <p>The twenty-four names did not appear all at once. The <a href="https://www.hko.gov.hk/en/publica/wxonwings/files/wowMay2006.pdf#page=9">Hong Kong Observatory’s historical overview</a> describes an earlier framework built around the solstices and equinoxes, followed by the beginnings of the four seasons. Further divisions eventually produced the full sequence. This development made the annual cycle more finely grained while retaining names tied to recognizable changes in the original regional setting.</p>
 
@@ -145,15 +164,15 @@
 
 <p>Cover the words on the December page with your thumb. The time is still legible, and a reader who knows the geometry could put a pencil mark in precisely the right place on the circle. Lift your thumb and a corner of the Yellow River country comes back into view, on a page printed in Hong Kong, in two words: Heavy Snow.</p>
 
-<h2>FAQ</h2>
+<h2 id="faq">FAQ</h2>
 
-<div class="faq-item"><h3>What is the difference between Major Snow, Heavy Snow, and Daxue?</h3><p>Daxue is the Chinese name commonly rendered as Major Snow or Heavy Snow. The difference is translation, not astronomy. The Hong Kong Observatory uses Heavy Snow in its tables, while Major Snow often appears in English-language cultural explanations and pairs neatly with Minor Snow. All three labels point to the same solar term, defined by the Sun’s apparent ecliptic longitude of 255 degrees. They do not describe separate dates, weather grades or regional versions of the calendar. The choice of English wording changes the label, not the event being calculated.</p></div>
+<div class="faq-item"><h3 id="translation">What is the difference between Major Snow, Heavy Snow, and Daxue?</h3><p>Daxue is the Chinese name commonly rendered as Major Snow or Heavy Snow. The difference is translation, not astronomy. The Hong Kong Observatory uses Heavy Snow in its tables, while Major Snow often appears in English-language cultural explanations and pairs neatly with Minor Snow. All three labels point to the same solar term, defined by the Sun’s apparent ecliptic longitude of 255 degrees. They do not describe separate dates, weather grades or regional versions of the calendar. The choice of English wording changes the label, not the event being calculated.</p></div>
 
-<div class="faq-item"><h3>Why do the solar terms appear alongside lunar dates on the calendar?</h3><p>The traditional Chinese calendar is lunisolar: its months follow lunar phases, while the solar terms follow the Sun’s apparent annual motion. A lunar month begins around a new moon, but twelve lunar months do not equal one complete solar year. The solar terms provide fixed points within that yearly cycle, helping the calendar remain connected to the seasons as lunar dates shift. This is why a calendar can show a lunar day and a solar term together. They come from different calculations, but both belong to the same calendar system.</p></div>
+<div class="faq-item"><h3 id="lunisolar">Why do the solar terms appear alongside lunar dates on the calendar?</h3><p>The traditional Chinese calendar is lunisolar: its months follow lunar phases, while the solar terms follow the Sun’s apparent annual motion. A lunar month begins around a new moon, but twelve lunar months do not equal one complete solar year. The solar terms provide fixed points within that yearly cycle, helping the calendar remain connected to the seasons as lunar dates shift. This is why a calendar can show a lunar day and a solar term together. They come from different calculations, but both belong to the same calendar system.</p></div>
 
-<div class="faq-item"><h3>Why does the Hong Kong Observatory list Heavy Snow under a Minor Solar Term column?</h3><p>In everyday Chinese, <em>jieqi</em> can mean all twenty-four solar terms. When a calendar pairs <em>jieqi</em> with <em>zhongqi</em>, the word has a narrower meaning. Here it names twelve markers that alternate with the twelve <em>zhongqi</em>. The Hong Kong Observatory’s bilingual almanac pairs zhongqi with Major Solar Terms and the narrower jieqi with Minor Solar Terms. Daxue appears in the minor column, while the following Winter Solstice appears in the major column. Think of “Heavy Snow” as the name you look up and “Minor Solar Term” as the heading above the entry.</p></div>
+<div class="faq-item"><h3 id="minor-term">Why does the Hong Kong Observatory list Heavy Snow under a Minor Solar Term column?</h3><p>In everyday Chinese, <em>jieqi</em> can mean all twenty-four solar terms. When a calendar pairs <em>jieqi</em> with <em>zhongqi</em>, the word has a narrower meaning. Here it names twelve markers that alternate with the twelve <em>zhongqi</em>. The Hong Kong Observatory’s bilingual almanac pairs zhongqi with Major Solar Terms and the narrower jieqi with Minor Solar Terms. Daxue appears in the minor column, while the following Winter Solstice appears in the major column. Think of “Heavy Snow” as the name you look up and “Minor Solar Term” as the heading above the entry.</p></div>
 
-<h2>Sources</h2>
+<h2 id="sources">Sources</h2>
 <ul>
 <li><a href="https://www.hko.gov.hk/en/gts/time/24solarterms.htm">Hong Kong Observatory: The 24 Solar Terms</a></li>
 <li><a href="https://www.hko.gov.hk/en/gts/astron2026/files/2026cal12.pdf#page=1">Hong Kong Observatory: December 2026 Astronomical Calendar</a></li>
@@ -163,6 +182,11 @@
 <li><a href="https://ich.unesco.org/en/10b-representative-list-00891?id=00647&amp;include=slideshow_inc.php">UNESCO: Photographs of the Twenty-Four Solar Terms</a></li>
 <li><a href="https://whc.unesco.org/document/104639#page=104">ICOMOS and International Astronomical Union: Heritage Sites of Astronomy and Archaeoastronomy</a></li>
 </ul>
+<section id="cite" class="season-cite" aria-label="How to cite this article" data-reader-extra>
+<span class="season-caption">Cite this article</span>
+<p>Ollie. “What Does ‘Major Snow’ Mean in the Chinese Calendar?” <i>TCM Way</i>, December 4, 2026. <a href="https://tcmway.net/posts/78-major-snow.html">https://tcmway.net/posts/78-major-snow.html</a></p>
+<a href="/posts/80-dongzhi.html#chart">Try the winter chart →</a>
+</section>
 <!-- RELATED POSTS -->
 <div class="related-posts" style="margin:3rem 0 2rem; padding:2rem 0; border-top:2px solid var(--border);">
   <h2 style="font-weight:normal; color:var(--accent); font-size:1.15rem; margin-bottom:1.2rem;">Continue Reading</h2>
@@ -187,6 +211,17 @@
   medical advice, diagnosis, or treatment. <a href="/disclaimer.html">Full disclaimer</a>.
 </div>
 
+</div>
+<aside id="listen" class="season-card" aria-labelledby="episode" data-reader-extra>
+<div class="season-id"><img src="/images/ollie-corner/ollie-gold.png" alt="Golden Ollie" width="50" height="50"><span>East &amp; Inner · EP28</span></div>
+<h2 id="episode">What Does Major Snow Sound Like?</h2>
+<p>Listen to 25 seconds from a story set in Hong Kong.</p>
+<audio controls preload="none" src="/assets/journal/audio/major-snow-sample.mp3" aria-label="Listen to a 25-second excerpt of episode 28"></audio>
+<details><summary>Read the clip transcript</summary><p>Suppose it’s December seventh, two thousand twenty-six, and I call a friend in Hong Kong. I ask her to step onto her balcony at ten fifty-three in the morning and hit record. I want the exact sound of Major Snow. She laughs, holds up her phone, and sends me a ten-second clip. No wind. No sleet. Just one tiny, unexpected domestic noise right on the minute.</p></details>
+<a class="next-stop" href="/podcast/#ep28">Full episode · 19:23 →</a>
+<a class="story-return" href="#story">Back to the story ↑</a>
+</aside>
+</div>
 </article>
 <aside class="reader-credit"><a href="/editorial-policy.html">Editorial policy</a> <span aria-hidden="true">·</span> <a href="/contact.html">Suggest a correction</a></aside>
 
@@ -211,7 +246,7 @@
 </main>
 <footer class="tcm-footer"><div class="tcm-shell"><span class="tcm-signature">© 2026 TCM Way</span><nav class="tcm-footnav" aria-label="More from TCM Way"><a href="/start-here.html">Start Here</a><a href="/archive.html">Archive</a><a href="/podcast/">All podcast episodes</a><a href="/ollies-corner.html">Ollie’s Corner</a><a href="/about.html">About</a><a href="/subscribe/">Subscribe</a><a href="/editorial-policy.html">Editorial Policy</a><a href="/disclaimer.html">Medical Disclaimer</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a><a href="/rss.xml">Blog RSS</a><a href="/podcast/feed.xml">Podcast RSS</a></nav></div></footer>
 
-<script src="/js/read-aloud.js?v=20261213"></script>
+<script src="/js/read-aloud.js?v=20261220"></script>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -224,9 +259,20 @@
       "dateModified": "2026-12-04",
       "author": {
         "@type": "Person",
-        "name": "Ollie"
+        "name": "Ollie",
+        "url": "https://tcmway.net/about.html"
       },
-      "url": "https://tcmway.net/posts/78-major-snow.html"
+      "url": "https://tcmway.net/posts/78-major-snow.html",
+      "inLanguage": "en",
+      "citation": [
+        "https://www.hko.gov.hk/en/gts/time/24solarterms.htm",
+        "https://www.hko.gov.hk/en/gts/astron2026/files/2026cal12.pdf#page=1",
+        "https://ich.unesco.org/en/RL/the-twenty-four-solar-terms-knowledge-of-time-and-practices-developed-in-china-through-observation-of-the-suns-annual-motion-00647",
+        "https://www.hko.gov.hk/en/publica/wxonwings/files/wowMay2006.pdf#page=9",
+        "https://zh.wikisource.org/wiki/%E9%BB%83%E5%B8%9D%E5%85%A7%E7%B6%93/%E7%B4%A0%E5%95%8F%E7%AC%AC%E4%B8%80%E5%8D%B7#%E5%9B%9B%E6%B0%A3%E8%AA%BF%E7%A5%9E%E5%A4%A7%E8%AB%96%E7%AF%87%E7%AC%AC%E4%BA%8C",
+        "https://ich.unesco.org/en/10b-representative-list-00891?id=00647&include=slideshow_inc.php",
+        "https://whc.unesco.org/document/104639#page=104"
+      ]
     },
     {
       "@type": "FAQPage",

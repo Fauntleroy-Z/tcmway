@@ -79,7 +79,7 @@
       '.post-nav', '.sources', '.ollie-speaks',
       '.reader-context', '.reader-tools', '.reader-credit', '.reader-further', '.related-posts', '[data-tcmway-newsletter-cta]',
       '.comic-break', 'img', 'audio', 'figure',
-      '.sign'
+      '.sign', '[data-reader-extra]'
     ];
     removals.forEach(sel => {
       clone.querySelectorAll(sel).forEach(el => el.remove());
