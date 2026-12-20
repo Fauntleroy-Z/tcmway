@@ -2,6 +2,6 @@
 (() => {
   if (window.tcmReaderEventsReady || document.querySelector('script[src*="/js/reader-events.js"]')) return;
   const script = document.createElement('script');
-  script.src = '/js/reader-events.js?v=20261213';
+  script.src = '/js/reader-events.js?v=20261220-r1';
   document.head.appendChild(script);
 })();

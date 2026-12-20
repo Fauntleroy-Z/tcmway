@@ -1,5 +1,6 @@
 (() => {
   if (!(navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches)) return;
+  if (document.getElementById('tcm-phone-tabs')) return;
   // The native Safari controls are not present in a Home Screen window.
   const bar=document.createElement('nav');
   bar.id='tcm-phone-tabs';
@@ -23,7 +24,7 @@
   for(const [label,href,shape] of [
     ['Back','','M11 5L4 12L11 19M4 12H20'],
     ['Library','/library/','M4 4V20M9 4V20M14 5L20 19'],
-    ['Podcast','/podcast/#ep28','M3 15V12A9 9 0 0 1 21 12V15M3 14H7V20H5Q3 20 3 18ZM21 14H17V20H19Q21 20 21 18Z']
+    ['Podcast','/podcast/','M3 15V12A9 9 0 0 1 21 12V15M3 14H7V20H5Q3 20 3 18ZM21 14H17V20H19Q21 20 21 18Z']
   ]) {
     const el=document.createElement(href?'a':'button');
     if(href)el.href=href;
@@ -38,5 +39,9 @@
     bar.append(el);
   }
   document.body.append(bar);
+  window.addEventListener('pageshow', () => {
+    const back = bar.querySelector('button');
+    back.disabled = history.length <= 1;
+  });
 
 })();

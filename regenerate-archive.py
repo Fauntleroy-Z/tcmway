@@ -304,14 +304,14 @@ def generate_archive(articles, cat_map, uncategorized=None):
 <link rel="alternate" type="application/rss+xml" title="TCM Way RSS Feed" href="https://tcmway.net/rss.xml">
 <link rel="stylesheet" href="/assets/journal/theme.css">
 <link rel="stylesheet" href="/assets/journal/archive.css?v=20261213">
-<script defer src="/js/reader-events.js?v=20261213"></script>
+<script defer src="/js/reader-events.js?v=20261220-r1"></script>
 <script defer src="/js/archive-search.js?v=20261213"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"TCM Way","url":"https://tcmway.net/","description":"Ancient wisdom, modern life — classical Chinese medicine translated for the modern mind."},{"@type":"Organization","name":"TCM Way","url":"https://tcmway.net/","logo":"https://tcmway.net/images/brand/logo-tcmway-header.png"}]}
 </script>
 <link rel="stylesheet" href="/css/mobile-accessibility.css?v=20261128-skip-link">
 <link rel="stylesheet" href="/assets/journal/brand-restoration.css?v=20261213">
-<script defer src="/js/app-navigation.js?v=20261220"></script>
+<script defer src="/js/app-navigation.js?v=20261220-r1"></script>
 </head>
 <body>
 <a class="tcm-skip" href="#main-content">Skip to content</a>

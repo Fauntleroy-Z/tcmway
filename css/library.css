@@ -68,3 +68,9 @@
 }
 @media(max-width:380px){.story{grid-template-columns:1fr}.story img{width:110px}.shelf nav{gap:9px}.shelf-head img{width:51px;height:51px}.shelf-tools [data-filter]{margin-right:5px}.shelf-intro img{width:60px;height:60px}}
 @media print{.mark-tools,.shelf button{display:none!important}}
+
+/* A lookup can be left without replacing the saved reading position. */
+.shelf .start-story{font:600 13px/1.4 var(--sans);color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.mark-tools.mark-lookup{flex-wrap:wrap}
+.mark-tools.mark-lookup .mark-note{display:block!important;max-width:none;flex-basis:100%;order:1}
+.journal-reader .mark-tools.mark-lookup button:not(:first-child){text-align:center;max-width:42%}

@@ -4,7 +4,8 @@
 This migration is intentionally idempotent. It:
 1. wraps page content in a single <main id="main-content"> landmark;
 2. loads /css/mobile-accessibility.css after inline page styles;
-3. sets listen.js cache keys for the accessibility and Hub CTA releases.
+3. sets listen.js cache keys for the accessibility and Hub CTA releases;
+4. maintains standalone navigation on public reader pages and their utility pages.
 
 Usage:
   python3 scripts/mobile-a11y-migrate.py --check
@@ -68,6 +69,26 @@ def migrate_html(path: Path, text: str) -> tuple[str, list[str]]:
     if head_end and not CSS_RE.search(text):
         text = text[:head_end.start()] + CSS_LINK + "\n" + text[head_end.start():]
         changes.append("css")
+
+    # Navigation has its own script so an analytics opt-out or blocker cannot
+    # disable it. Keep the withdrawal notice and private previews untouched.
+    public_reader = '/js/reader-events.js' in text or path.relative_to(ROOT).as_posix() in {
+        'library/index.html', 'analytics-choice.html', 'experiences/three-am.html',
+    }
+    if public_reader and path.name != "31-how-a-cold-becomes-cancer.html":
+        nav_tag = '<script defer src="/js/app-navigation.js?v=20261220-r1"></script>'
+        nav_re = re.compile(r'<script defer src="/js/app-navigation\.js(?:\?[^"]*)?"></script>')
+        if nav_re.search(text):
+            updated = nav_re.sub(nav_tag, text)
+        else:
+            updated = text.replace('</head>', nav_tag + "\n</head>", 1)
+        if updated != text:
+            text = updated
+            changes.append("app-navigation")
+        updated = re.sub(r'/js/reader-events\.js\?v=[^"]+', '/js/reader-events.js?v=20261220-r1', text)
+        if updated != text:
+            text = updated
+            changes.append("reader-events-version")
 
     if '/js/read-aloud.js?' in text:
         listen_version = "20261220" if "data-reader-extra" in text else "20261213"

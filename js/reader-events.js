@@ -76,7 +76,7 @@
 
   document.addEventListener('click', event => {
     const link = event.target.closest?.('a[href]');
-    if (!link) return;
+    if (!link || link.closest('#tcm-phone-tabs')) return;
     const path = link.pathname;
     if (link.protocol === 'mailto:') {
       if (!path) record('share_click', {platform: 'email'});
@@ -152,6 +152,8 @@
     if (!episode) return;
     const fields = {episode_id: episode};
     let resume = false, started = false, listening = 0, lastTime, lastTick;
+    player.addEventListener('tcm:resume-request', () => { resume = true; });
+    player.addEventListener('tcm:resume-cancel', () => { resume = false; });
     if (player.id === 'player') {
       document.getElementById('resume-playing')?.addEventListener('click', () => { resume = true; }, true);
       document.getElementById('start-again')?.addEventListener('click', () => { resume = false; });

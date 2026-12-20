@@ -56,14 +56,22 @@
     audio.after(group);
 
     let saved = 0, durable = false, played = false, storageFailed = false;
+    let expected = '', pendingPlay = false;
     function readDevice() {
-      if (!eligible) return 0;
+      if (!eligible) return null;
       try {
         const item = JSON.parse(localStorage.getItem(durableKey));
         if (item?.guid === guid && valid(item.seconds) && Number.isSafeInteger(item.updatedAt) && item.updatedAt > 0)
-          return item.seconds;
+          return item;
       } catch { /* Missing or blocked browser storage. */ }
-      return 0;
+      return null;
+    }
+
+    const identity = item => item ? JSON.stringify([item.seconds,item.updatedAt]) : '';
+    function writeDevice(seconds, previous) {
+      const item = {guid, seconds, updatedAt: Math.max(Date.now(), (previous?.updatedAt || 0) + 1)};
+      localStorage.setItem(durableKey, JSON.stringify(item));
+      expected = identity(item);
     }
 
     function render(message) {
@@ -83,8 +91,10 @@
     }
 
     function restore() {
-      saved = readDevice();
-      durable = !!saved;
+      const item = readDevice();
+      expected = identity(item);
+      durable = !!item;
+      saved = item?.seconds || 0;
       try {
         const tab = Number(sessionStorage.getItem(key));
         if (!durable && valid(tab)) saved = tab;
@@ -93,7 +103,7 @@
     }
 
     function forget(removeDevice) {
-      played = false;
+      played = pendingPlay = false;
       try {
         if (eligible && removeDevice) localStorage.removeItem(durableKey);
         sessionStorage.removeItem(key);
@@ -102,12 +112,28 @@
         return;
       }
       saved = 0;
+      expected = '';
       durable = false;
       render('Progress cleared.');
     }
 
+    function syncDevice() {
+      const item = readDevice();
+      if (identity(item) === expected) return true;
+      // Invalidate an older playback session before any pause, exit or end
+      // handler can replace the new device position.
+      played = pendingPlay = false;
+      if (!item && durable) forget(false);
+      else {
+        try { sessionStorage.removeItem(key); } catch { /* Optional tab storage. */ }
+        restore();
+      }
+      return false;
+    }
+
     function remember(explicit = false) {
       if (!explicit && (!played || audio.seeking || audio.error)) return;
+      if (eligible && !syncDevice()) return;
       const seconds = explicit && !played ? saved : audio.currentTime;
       if (!valid(seconds)) {
         if (seconds >= duration - 1) forget(durable);
@@ -115,10 +141,8 @@
         return;
       }
       try {
-        // Do not recreate a bookmark another tab has removed.
-        if (durable && !explicit && !readDevice()) return forget(false);
         if (eligible && (durable || explicit)) {
-          localStorage.setItem(durableKey, JSON.stringify({guid, seconds, updatedAt: Date.now()}));
+          writeDevice(seconds,readDevice());
           durable = true;
           saved = seconds;
           try { sessionStorage.removeItem(key); } catch { /* Device save succeeded. */ }
@@ -129,15 +153,22 @@
         render();
       } catch {
         storageFailed = true;
+        if (!durable) saved = seconds; // Keep an in-memory place when both stores are blocked.
         render('Could not save your new position. The player still works.');
       }
     }
 
     resume.addEventListener('click', () => {
-      const failed = () => render('Could not resume. Try the player at ' + stamp(saved) + '.');
+      const failed = () => {
+        audio.dispatchEvent(new Event('tcm:resume-cancel'));
+        render('Could not resume. Try the player at ' + stamp(saved) + '.');
+      };
+      if (eligible) syncDevice();
+      if (!saved) return;
       try {
         // Before metadata, currentTime sets the native default playback start.
         audio.currentTime = saved;
+        audio.dispatchEvent(new Event('tcm:resume-request'));
         audio.play().catch(failed);
       } catch { failed(); }
     });
@@ -149,19 +180,41 @@
       });
       window.addEventListener('storage', event => {
         if (event.key !== durableKey && event.key !== null) return;
-        if (event.newValue === null) forget(false);
-        else restore();
+        syncDevice();
       });
       window.addEventListener('tcmway:audio-clear', () => forget(false));
     }
-    audio.addEventListener('playing', () => { played = true; render(); });
-    audio.addEventListener('pause', () => { if (!audio.ended) remember(); });
-    audio.addEventListener('ended', () => forget(durable));
+    audio.addEventListener('play', () => {
+      if (audio.paused) return; // A queued event may belong to a player already paused.
+      // Stop another native player in the directory, without preloading audio.
+      for (const other of document.querySelectorAll('.episode audio')) {
+        if (other !== audio && !other.paused) other.pause();
+      }
+      if (eligible) {
+        syncDevice();
+        try {
+          // Claim the current device bookmark for this newly started playback.
+          // Its time stays unchanged until actual playback has occurred.
+          if (durable) writeDevice(saved,readDevice());
+        } catch { storageFailed = true; }
+      }
+      pendingPlay = true;
+    });
+    audio.addEventListener('playing', () => {
+      if (pendingPlay) { played = true; pendingPlay = false; }
+      render();
+    });
+    audio.addEventListener('pause', () => {
+      if (!audio.ended) { remember(); played = pendingPlay = false; }
+    });
+    audio.addEventListener('ended', () => {
+      if (played && (!eligible || syncDevice())) forget(durable);
+    });
     card.addEventListener('click', event => {
       if (event.target.closest('a[href]')) remember();
     });
     window.addEventListener('pagehide', () => remember());
-    window.addEventListener('pageshow', restore);
+    window.addEventListener('pageshow', () => { if (eligible) syncDevice(); else restore(); });
     document.addEventListener('visibilitychange', () => { if (document.hidden) remember(); });
     restore();
   }

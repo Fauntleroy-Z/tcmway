@@ -66,14 +66,19 @@
           if (el.hidden) document.querySelector('[data-filter="saved"]').focus();
         } catch (_) { status.textContent = unavailable; }
       });
-      link.after(mark);
-      return {id, el, place, link, mark, description: place.textContent};
+      const start = document.createElement('a');
+      start.href = paths.get(id) + '#start-reading';
+      start.className = 'start-story';
+      start.textContent = 'Read from beginning';
+      start.hidden = true;
+      link.after(mark, start);
+      return {id, el, place, link, mark, start, description: place.textContent};
     });
     const filters = [...document.querySelectorAll('[data-filter]')];
     function render() {
       try {
         let n = 0;
-        for (const {id, el, place, link, mark, description} of cards) {
+        for (const {id, el, place, link, mark, start, description} of cards) {
           const data = read(id);
           const resume = data && data.point && data.percent > 0;
           if (data) n++;
@@ -82,6 +87,8 @@
           mark.setAttribute('aria-label', mark.textContent + ' ' + el.querySelector('h2').textContent);
           link.textContent = resume ? 'Continue reading' : 'Read story';
           link.href = paths.get(id) + (resume ? '#resume-reading' : '');
+          el.querySelector('h2 a').href = link.href;
+          start.hidden = !resume;
           place.textContent = resume ? data.percent + '% through the story' :
             data ? 'Saved in this browser' : description;
         }
@@ -97,7 +104,7 @@
         for (const f of filters) f.setAttribute('aria-pressed', String((f.dataset.filter === 'saved') === onlySaved));
       } catch (_) {
         status.textContent = unavailable;
-        for (const {el,mark} of cards) { el.hidden = false; mark.hidden = true; }
+        for (const {el,mark,start} of cards) { el.hidden = false; mark.hidden = start.hidden = true; }
         byId('filters').hidden = byId('manage').hidden = true;
       }
     }
@@ -181,62 +188,97 @@
         const old = read(story);
         toggle(story, old);
         refresh();
-        if (!old) { moved = true; remember(); }
+        if (!old && !temporary) remember(true);
       } catch (_) { failed(); }
     });
     const resume = button('Resume', restore);
-    resume.hidden = true;
-    bar.append(mark,resume,note,shelf,meter);
+    const adopt = button('Continue here', () => {
+      if (!where()) return;
+      temporary = false;
+      clearHash();
+      remember(true);
+      refresh();
+    });
+    resume.hidden = adopt.hidden = true;
+    bar.append(mark,resume,adopt,note,shelf,meter);
     document.querySelector('article .last-updated').after(bar);
-    let moved = false, timer, current = null;
+
+    const initialHash = location.hash;
+    let temporary = !!initialHash && !['#resume-reading','#start-reading'].includes(initialHash);
+    let intentUntil = 0, moved = false, timer, current = null;
     const offset = () => bar.offsetHeight + 24;
     const match = data => data && data.version === version &&
       points.find(row => row.section === data.section && row.point === data.point);
+    const clearHash = () => history.replaceState(history.state,'',location.pathname + location.search);
     function failed() {
-      current = null; mark.hidden = resume.hidden = true;
+      current = null;
+      mark.hidden = resume.hidden = adopt.hidden = true;
       note.textContent = 'Storage unavailable';
       note.style.maxWidth = 'none';
     }
     function refresh() {
       try {
-        const saved = read(story);
-        current = saved;
-        mark.textContent = saved ? 'Saved ✓' : 'Save';
-        mark.setAttribute('aria-pressed',String(!!saved));
-        mark.title = saved ? 'Remove this story and its position' : 'Save this story and its reading position in this browser';
-        resume.hidden = !match(saved) || saved.percent === 0;
-        note.textContent = !saved ? 'In this browser' : saved.point && !match(saved) ?
-          'Story updated' : saved.percent + '% saved';
+        current = read(story);
+        mark.textContent = current ? 'Saved ✓' : 'Save';
+        mark.setAttribute('aria-pressed',String(!!current));
+        mark.title = current ? 'Remove this story and its position' : 'Save this story and its reading position in this browser';
+        updateControls();
       } catch (_) { failed(); }
     }
     function where() {
       const top = offset();
+      // The sources heading is the last reading position; extras below it do not
+      // count as reading. The FAQ remains part of the story when read in order.
+      if (points[end].el.getBoundingClientRect().bottom < top - 3) return null;
       let row = points[0];
       for (const p of points) {
         if (p.el.getBoundingClientRect().top > top + 3) break;
         row = p;
       }
-      meter.value = row.percent;
       return row;
     }
-    function remember() {
+    function updateControls() {
+      resume.hidden = !match(current) || current.percent === 0;
+      resume.textContent = temporary ? 'Back to saved place' : 'Resume';
+      adopt.hidden = !temporary || !current || !where();
+      note.textContent = temporary && current ? 'Looking up · place kept' : !current ? 'In this browser' :
+        current.point && !match(current) ? 'Story updated' : current.percent + '% saved';
+      meter.value = current?.percent || 0;
+      bar.classList.toggle('mark-lookup',temporary && !!current);
+    }
+    function stopTracking() {
       clearTimeout(timer);
-      const {section,point,percent} = where();
-      if (!moved || !current || (point === current.point && version === current.version)) return;
-      // Scrolling through the cover to reach Resume must not erase the bookmark.
-      if (current.percent && points[0].el.getBoundingClientRect().top > offset() + 3) return;
       moved = false;
+      intentUntil = 0;
+    }
+    function remember(explicit = false) {
+      clearTimeout(timer);
+      if (temporary || !current || (!explicit && !moved)) return;
+      moved = false;
+      const row = where();
+      if (!row) return;
+      const {section,point,percent} = row;
+      if (!explicit && current.percent && points[0].el.getBoundingClientRect().top > offset() + 3) return;
+      if (point === current.point && version === current.version) return;
       try {
-        // Discard stale writes after another tab has removed the bookmark.
+        // Compare the whole previously observed record before writing, including
+        // progress updated by another tab. Keep the v1 storage format.
         const saved = read(story);
-        if (!saved || saved.stamp !== current.stamp) { refresh(); return; }
+        if (!saved || JSON.stringify(saved) !== JSON.stringify(current)) {
+          stopTracking();
+          refresh();
+          return;
+        }
         current = {id: story,stamp: saved.stamp,version,section,point,percent};
         localStorage.setItem(key(story),JSON.stringify(current));
-        note.textContent = percent + '% saved';
+        updateControls();
         resume.hidden = true;
       } catch (_) { failed(); }
     }
     function restore() {
+      stopTracking();
+      temporary = false;
+      clearHash();
       refresh();
       const target = match(current);
       if (!target) {
@@ -244,31 +286,67 @@
         note.textContent = current ? 'Story updated' : 'No saved place';
         return;
       }
-      moved = false;
       const el = target.el;
       el.setAttribute('tabindex', '-1');
       el.focus({preventScroll:true});
       window.scrollBy(0,el.getBoundingClientRect().top - offset());
       resume.hidden = true;
-      where();
+    }
+    function lookup() {
+      stopTracking();
+      temporary = true;
+      updateControls();
+    }
+    function arm() {
+      if (!temporary) intentUntil = performance.now() + 2200;
     }
     refresh();
-    where();
-    if (location.hash === '#resume-reading') {
-      history.replaceState(history.state,'',location.pathname + location.search);
+    if (initialHash === '#resume-reading') {
+      clearHash();
       window.addEventListener('load', () => requestAnimationFrame(restore), {once:true});
+    } else if (initialHash === '#start-reading') {
+      clearHash();
+      window.addEventListener('load', () => {
+        stopTracking();
+        window.scrollTo(0,0);
+        remember(true);
+      }, {once:true});
     }
+    document.addEventListener('click', event => {
+      const link = event.target.closest?.('a[href]');
+      if (link && link.origin === location.origin && link.pathname === location.pathname && link.hash &&
+          !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+        remember();
+        lookup();
+      }
+    }, true);
+    window.addEventListener('hashchange', lookup);
+    for (const name of ['touchmove','wheel']) window.addEventListener(name, arm, {passive:true});
+    window.addEventListener('keydown', event => {
+      if (['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(event.key) &&
+          !event.target.closest('button,a,input,select,textarea,[contenteditable]')) arm();
+    });
     window.addEventListener('scroll', () => {
+      if (temporary) {
+        adopt.hidden = !current || !where();
+        return;
+      }
+      if (performance.now() > intentUntil) return;
       moved = true;
       clearTimeout(timer);
-      timer = setTimeout(remember,120);
+      timer = setTimeout(() => remember(),120);
     },{passive:true});
-    shelf.addEventListener('click', remember);
-    window.addEventListener('pagehide',remember);
-    document.addEventListener('visibilitychange', () => { if (document.hidden) remember(); });
-    window.addEventListener('pageshow',refresh);
+    shelf.addEventListener('click', () => remember());
+    window.addEventListener('pagehide', () => { remember(); stopTracking(); });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { remember(); stopTracking(); }
+    });
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) stopTracking();
+      refresh();
+    });
     window.addEventListener('storage', e => {
-      if (!e.key || e.key === key(story)) { moved = false; refresh(); }
+      if (!e.key || e.key === key(story)) { stopTracking(); refresh(); }
     });
   }
   if (onShelf) library();
