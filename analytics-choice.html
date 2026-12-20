@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Manage whether TCM Way counts visits from this browser in Google Analytics.">
+<link rel="canonical" href="https://tcmway.net/analytics-choice.html">
+<title>Analytics preferences · TCM Way</title>
+<link rel="icon" type="image/png" href="/images/brand/favicon.png">
+<style>
+*{box-sizing:border-box}
+body{background:#faf7ee;color:#1f352b;font:17px/1.6 system-ui,sans-serif;max-width:42rem;margin:auto;padding:clamp(1rem,5vw,3rem)}
+header{padding:0 0 1.2rem;border-bottom:1px solid #a7b6a5}
+header a{font:bold 1.55rem Georgia,serif;text-decoration:none;color:inherit}
+a{color:#883d21;text-underline-offset:.18em}
+h1{font:normal clamp(2rem,6vw,3rem)/1.1 Georgia,serif;margin:2rem 0 1rem}
+.status{border-left:.25rem solid #2e5a43;background:#e4ebdd;padding:1rem}
+button{background:#204a37;border:1px solid #204a37;color:#fff;padding:.85rem 1.1rem;font:600 1rem/1.35 system-ui,sans-serif;cursor:pointer;border-radius:.4rem}
+button+button{color:#204a37;background:transparent}
+button:disabled{opacity:.6;cursor:default}
+.actions{display:flex;gap:.7rem;flex-wrap:wrap}
+:focus-visible{outline:3px solid #9e4b25;outline-offset:4px}
+small{font-size:.9rem;color:#425348}
+footer{display:flex;flex-wrap:wrap;gap:1.25rem;border-top:1px solid #a7b6a5;padding-top:1rem}
+</style>
+<link rel="stylesheet" href="/css/mobile-accessibility.css?v=20261118-a11y">
+</head>
+<body>
+<header><a href="/">TCM Way</a></header>
+<main id="main-content">
+<h1>Analytics preferences</h1>
+<p>Choose whether Google Analytics counts your visits to TCM Way in this browser. This page never loads Google Analytics.</p>
+<p id="status" class="status" role="status">JavaScript and site storage are needed to change your choice.</p>
+<div class="actions">
+<button id="off" type="button" disabled>Exclude this browser</button>
+<button id="on" type="button" disabled>Resume analytics</button>
+</div>
+<p><small>We save your choice in this browser on this site only. Repeat on each device or browser you use. Clearing site data or ending a private session can reset the choice. Previous visits stay in reports.</small></p>
+<p><small>After changing your choice, reload any pages you already have open. Other sites, hosting logs and podcast services have separate settings.</small></p>
+</main>
+<footer><a href="/">Return to TCM Way</a><a href="/privacy.html">Privacy policy</a></footer>
+<script>
+(() => {
+  'use strict';
+  const status = document.getElementById('status');
+  const off = document.getElementById('off'), on = document.getElementById('on');
+  const key = 'tcmway.analytics.off.v1', qa = 'tcmway.analytics.qa.v1';
+  function update(choice) {
+    try {
+      if (choice === 'exclude') localStorage.setItem(key, '1');
+      if (choice === 'resume') {
+        localStorage.removeItem(key);
+        sessionStorage.removeItem(qa);
+      }
+      const excluded = localStorage.getItem(key) === '1';
+      const tab = sessionStorage.getItem(qa) === '1';
+      off.disabled = excluded;
+      on.disabled = !excluded && !tab;
+      const note = location.origin === 'https://tcmway.net' ? '' : ' Preview only. This setting does not change the public site.';
+      status.textContent = (excluded ? 'This browser is excluded.' :
+        tab ? 'Visits in this tab are excluded for this session.' :
+        'Standard analytics settings apply on your next visit.') + note;
+    } catch (_) {
+      off.disabled = on.disabled = true;
+      status.textContent = 'We could not save or check your choice. Please check your browser’s site storage settings.';
+    }
+  }
+  off.addEventListener('click', () => update('exclude'));
+  on.addEventListener('click', () => update('resume'));
+  window.addEventListener('pageshow', () => update());
+  window.addEventListener('storage', () => update());
+  update();
+})();
+</script>
+</body>
+</html>

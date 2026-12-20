@@ -5,13 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://tcmway.net/experiences/three-am.html">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-G9S528TPWH"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-G9S528TPWH', {allow_google_signals:false, allow_ad_personalization_signals:false, page_location:'https://tcmway.net/experiences/three-am.html'});
-</script>
+<script defer src="/js/tcm-measure.js?v=20261220" data-site-tag="G-G9S528TPWH" data-experience="three-am"></script>
 <meta name="referrer" content="no-referrer">
 <title>Awake at 3 AM · TCM Way</title>
 <style>
@@ -205,7 +199,7 @@ function checkJump() {
       byId("status").textContent = "";
       if (!countedPlay) {
         countedPlay = true;
-        gtag('event', 'experience_audio_start');
+        if (typeof window.gtag === 'function') window.gtag('event', 'experience_audio_start');
       }
     }
     return;
