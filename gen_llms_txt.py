@@ -31,7 +31,7 @@ def desc_of(path):
     m = re.search(r'<meta name="description" content="(.*?)"', s, re.S)
     if not m:
         m = re.search(r'name="description"\s+content="(.*?)"', s, re.S)
-    return clean(m.group(1))[:140] if m else ""
+    return clean(m.group(1)) if m else ""
 
 
 def main():
@@ -54,7 +54,7 @@ def main():
     lines.append("- [Mind and Emotion reading path](https://tcmway.net/mind-emotion.html): A guided path through TCM ideas about anxiety, overthinking, grief, organ patterns, Shen, Hun, Po, and mental-health red flags.")
     lines.append("- [Read Your Body reading path](https://tcmway.net/read-your-body.html): A guided path through daily health signals, the Ten Questions, tongue observation, pulse reading, five body types, and diagnostic limits.")
     lines.append("- [Podcast — East & Inner with Ollie](https://tcmway.net/podcast/): Audio podcast,")
-    lines.append("  one episode per blog article, plus an RSS feed at /podcast/feed.xml.")
+    lines.append("  with selected companion articles and an [RSS feed](https://tcmway.net/podcast/feed.xml).")
     lines.append("- [About](https://tcmway.net/about.html): What TCM Way is and who writes it.")
     lines.append("- [Editorial Policy](https://tcmway.net/editorial-policy.html): Authorship, source standards, AI use, corrections, independence, and medical boundaries.")
     lines.append("")
