@@ -28,7 +28,8 @@
       document.querySelector('.listen-tts-btn.playing')?.click();
     });
     document.addEventListener('click', e => {
-      if (e.target.closest('.listen-tts-btn')) clip.pause();
+      // The clip's play handler also clicks Stop. Only starting speech should pause audio.
+      if (e.target.closest('.listen-tts-btn:not(.playing)')) clip.pause();
     }, true);
   }
 })();

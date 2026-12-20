@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>My library · TCM Way</title>
+<link rel="icon" href="/images/brand/favicon.png">
+<link rel="stylesheet" href="/css/mobile-accessibility.css?v=20261118-a11y">
+<link rel="stylesheet" href="/assets/journal/theme.css">
+<link rel="stylesheet" href="/css/library.css">
+<script defer src="/js/library.js"></script>
+</head>
+<body class="shelf">
+<a class="tcm-skip" href="#main-content">Skip to content</a>
+<header class="shelf-head"><div class="wrap">
+<a href="/" aria-label="TCM Way home"><img width="88" height="88" alt="TCM Way" src="/images/brand/logo-tcmway-header.png"></a>
+<nav aria-label="Primary"><a href="/archive.html">Archive</a><a href="/podcast/">Podcast</a><a href="/library/" aria-current="page">My library</a></nav>
+</div></header>
+<main id="main-content" tabindex="-1" class="wrap">
+<section class="shelf-intro">
+<div><span class="eyebrow">The winter collection</span>
+<h1>My library</h1>
+<p>Save a story to remember your place in this browser.</p></div>
+<img width="122" height="122" src="/images/ollie-corner/ollie-gold.png" alt="Ollie wearing his pendant">
+</section>
+<noscript>Turn on JavaScript to save your place. You can still read both stories below.</noscript>
+<div class="shelf-tools">
+<div role="group" aria-label="Show stories" hidden id="filters">
+<button aria-pressed="true" data-filter="all">All stories</button>
+<button aria-pressed="false" data-filter="saved">Saved <span id="count">0</span></button>
+</div>
+<button id="manage" hidden>Manage data</button>
+</div>
+<div id="shelf-status" role="status"></div>
+<div id="empty" hidden><h2>Nothing saved yet</h2><p>Choose a story and tap Save. Your reading position will follow as you scroll.</p><button id="browse" class="pill">Browse stories</button></div>
+<div class="stories">
+<section class="story" data-story="78">
+<img src="/images/comic-78-bw.webp" width="800" height="800" alt="Four panels of Ollie puzzling over the name Major Snow.">
+<div class="story-copy">
+<span class="eyebrow">No. 78 &nbsp; / &nbsp; Daxue</span>
+<h2><a href="/posts/78-major-snow.html">What Does “Major Snow” Mean in the Chinese Calendar?</a></h2>
+<p class="place">Compare the moment winter turns in six cities.</p>
+<div class="book-actions"><a class="pill" href="/posts/78-major-snow.html">Read story</a></div>
+</div></section>
+<section class="story" data-story="80">
+<img src="/images/comic-80-bw.webp" width="800" height="800" alt="Ollie colors a single petal on a winter counting chart.">
+<div class="story-copy">
+<span class="eyebrow">No. 80 &nbsp; / &nbsp; Winter solstice</span>
+<h2><a href="/posts/80-dongzhi.html">Dongzhi, One Red Petal at a Time</a></h2>
+<p class="place">Count the days of winter, one plum blossom at a time.</p>
+<div class="book-actions"><a class="pill" href="/posts/80-dongzhi.html">Read story</a></div>
+</div></section>
+</div>
+<section class="shelf-audio" id="audio28">
+<img width="100" height="100" src="/images/brand/logo-east-inner-podcast.webp" alt="">
+<div><span class="eyebrow">East &amp; Inner &nbsp; / &nbsp; Episode 28</span>
+<h2>What Does Major Snow Sound Like?</h2>
+<p id="audio-place">19:23 &nbsp; · &nbsp; Save your listening position in the player.</p></div>
+<div class="book-actions"><a class="pill" href="/podcast/#ep28">Open player</a><button hidden id="drop-audio">Remove</button></div>
+</section>
+<footer>Only in this browser. No account needed. Clearing site data removes your library.</footer>
+</main>
+<dialog id="data-dialog" aria-labelledby="data-title">
+<h2 id="data-title">Your library data</h2>
+<p>This browser keeps saved stories, reading positions and the listening position you choose to save for episode 28. Anyone using this browser can see them.</p>
+<p>Export a JSON copy, or clear these items. This leaves your winter chart, other players and analytics preference alone.</p>
+<div class="book-actions"><button id="export">Export JSON</button><button id="clear">Clear library</button><button id="close" class="pill">Close</button></div>
+</dialog>
+</body>
+</html>
