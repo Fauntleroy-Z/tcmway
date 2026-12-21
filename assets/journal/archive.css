@@ -93,3 +93,33 @@
   .archive-filters { grid-template-columns: minmax(0, 1fr); }
   .archive-library .art-num { font-size: 13px; }
 }
+
+/* Reviewed question matches sit above the ordinary article list. */
+#archive-questions {
+  margin-top: 16px;
+  padding: 14px 18px 8px;
+  background: #eef0e5;
+  border: 1px solid #c7cbb9;
+  border-left: 3px solid #526a4e;
+  color: #254b3e;
+}
+#archive-questions h2 {
+  margin: 0;
+  font: 650 15px/1.4 var(--sans);
+  letter-spacing: normal;
+}
+#archive-questions a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 44px;
+  padding: 8px 0;
+  color: inherit;
+  font: 500 clamp(20px, 2.3vw, 25px)/1.22 var(--serif);
+  text-decoration: none;
+}
+#archive-questions a[hidden] { display: none; }
+#archive-questions a::after { content: "→"; }
+#archive-questions a:hover { text-decoration: underline; text-underline-offset: 4px; }
+#archive-questions a:focus-visible { outline: 3px solid #80441f; outline-offset: 2px; }

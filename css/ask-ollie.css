@@ -31,3 +31,5 @@
 @media(max-width:780px){.ask-results{grid-template-columns:1fr}}
 @media(max-width:620px){.ask-entry{gap:8px;padding:12px 13px}.ask-entry p{font-size:14px}.shelf .ask-entry .pill{font-size:13px;padding-inline:11px}.ask-intro{padding-top:18px}.ask-intro h1{font-size:clamp(39px,11vw,51px)}.ask-card{padding:16px 16px}.ask-card h2{font-size:25px}.ask-topic-picker{padding-top:12px}.shelf .ask-topics button{font-size:13px;padding-inline:10px}.ask-sources summary{font-size:14px}}
 @media(max-width:350px){.ask-entry{align-items:flex-start;flex-direction:column}.ask-entry .pill{margin-top:4px}}
+.ask-card[id] { scroll-margin-top: 16px; }
+.ask-card:target, .ask-card:focus-visible { outline: 2px solid #854021; outline-offset: 3px; }

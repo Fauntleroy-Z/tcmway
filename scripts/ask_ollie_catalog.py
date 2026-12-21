@@ -69,6 +69,26 @@ ITEMS = (
      "The article discusses personal start dates. The museum describes the historical custom."),
 )
 
+# Match complete phrases only. The archive uses the same reviewed titles and IDs as Ask.
+ARCHIVE_PHRASES = {
+    "translation": ("major snow", "heavy snow", "daxue", "da xue", "大雪"),
+    "longitude": ("255 degrees", "255°", "solar longitude", "大雪黄经"),
+    "minor-term": ("minor solar term", "minor solar terms"),
+    "lunisolar": ("lunisolar", "lunar calendar", "solar terms and lunar dates"),
+    "first-petal": ("dongzhi", "dong zhi", "冬至", "winter solstice", "winter solstice date",
+                    "time zone", "time zones", "dongzhi date", "is the winter solstice always december 21",
+                    "冬至日期", "冬至是哪天", "冬至是几号"),
+    "lunar-date": ("lunar date", "dongzhi lunar date", "冬至农历", "冬至农历日期"),
+    "calligraphy": ("81 petals", "winter chart", "nine nines", "九九消寒图", "数九",
+                    "八十一瓣", "jiujiu xiaohantu", "why are there 81 petals",
+                    "how many petals are on a winter chart"),
+    "counting": ("paper chart", "make a winter chart", "winter chart on paper",
+                 "make a paper chart", "draw a winter chart", "make a paper winter chart",
+                 "make a winter chart on paper", "制作消寒图", "纸质消寒图", "消寒图怎么画", "怎样画消寒图"),
+    "missed-day": ("missed a day", "miss a day", "missed a petal", "漏涂一天"),
+    "hemisphere": ("southern hemisphere", "start a winter chart", "南半球"),
+}
+
 # SHA-256 of the reviewed public paragraphs / sources blocks, independent of
 # page templates and reader UI. Changes require an explicit re-review.
 PINS = {
@@ -136,6 +156,22 @@ def public_text(site, path):
     return text
 
 
+def render_archive_questions():
+    require(set(ARCHIVE_PHRASES) == {row[0] for row in ITEMS}, "Archive phrases out of sync")
+    links = []
+    for anchor, path, _, _, question, *_ in ITEMS:
+        aliases = html.escape("|".join(ARCHIVE_PHRASES[anchor]))
+        links.append(
+            f'<a href="/ask-ollie/#{anchor}" data-story="/{path}" data-aliases="{aliases}" hidden>'
+            f'{html.escape(question)}</a>'
+        )
+    return (
+        '<section id="archive-questions" aria-labelledby="question-heading" hidden>\n'
+        '<h2 id="question-heading">Ask Ollie</h2>\n'
+        + "\n".join(links) + "\n</section>"
+    )
+
+
 def render_catalog():
     escape = html.escape
     parts = []
@@ -150,7 +186,7 @@ def render_catalog():
                 seen.add(source_path)
         action = "Read answer in article" if origin == "FAQ" else "Read original section"
         parts.append(
-            f'<article class="ask-card" data-topics="{topics}" data-question="{anchor}">\n'
+            f'<article class="ask-card" id="{anchor}" tabindex="-1" data-topics="{topics}" data-question="{anchor}">\n'
             f'<p class="ask-kind">{story} · {kind}</p>\n'
             f'<h2>{escape(question)}</h2>\n'
             f'<div class="ask-actions"><a class="pill ask-original" href="/{path}#{anchor}">{action}</a></div>\n'
@@ -163,13 +199,17 @@ def render_catalog():
 
 def verify(site):
     page = site / CATALOG
+    archive = (site / "archive.html").read_text(encoding="utf-8")
     if not page.exists():
+        require('/ask-ollie/#' not in archive, "Dangling Ask Ollie entry: archive")
         # Deliberate removal is safe only when all entry links are removed too.
         for path in ("library/index.html", SNOW, WINTER):
             f = site / path
             require(not f.exists() or 'href="/ask-ollie/"' not in f.read_text(encoding="utf-8"),
                     f"Dangling Ask Ollie entry: {path}")
         return
+    require(render_archive_questions() in archive and archive.count('/ask-ollie/#') == len(ITEMS),
+            "Archive differs from reviewed question map")
     require(not page.is_symlink(), "Catalog is a symlink")
     text = page.read_text(encoding="utf-8")
     require('<meta name="robots" content="noindex,nofollow">' in text, "Catalog must be noindex")
@@ -196,6 +236,7 @@ def verify(site):
         require(digest(section(sources[path],anchor)) == PINS[path,anchor],
                 f"Reviewed source changed: {path}#{anchor}")
     for anchor,path,topics,kind,question,origin,refs,scope in ITEMS:
+        require(text.count(f'id="{anchor}"') == 1, f"Duplicate question anchor: {anchor}")
         if origin == "FAQ":
             require(source_heading(section(sources[path],anchor)) == question, f"FAQ title changed: {anchor}")
         for source_path,url,_ in refs:

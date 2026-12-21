@@ -174,6 +174,11 @@ def rebuild(site, work, posts):
         target = work / name
         target.parent.mkdir(exist_ok=True, parents=True)
         shutil.copyfile((site if name in GENERATED else SOURCE) / name, target)
+    shutil.copyfile(SOURCE / "scripts/ask_ollie_catalog.py", work / "scripts/ask_ollie_catalog.py")
+    guide = Path("ask-ollie/index.html")
+    if (site / guide).is_file():
+        (work / guide.parent).mkdir()
+        shutil.copyfile(site / guide, work / guide)
     shutil.copytree(site / "posts", work / "posts")
     before = snapshot(work)
     for attempt in (1, 2):

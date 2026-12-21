@@ -22,10 +22,46 @@
       const text = normalize([link.textContent, row.dataset.keywords,
         link.pathname.split('/').pop().replace(/^(fn)?\d+-|\.html$/gi, ''), section.dataset.topic,
         section.querySelector('h2').textContent, id.startsWith('fn') ? 'field note' : ''].join(' '));
-      return {row, id, text, compact: text.replaceAll(' ', '')};
+      return {row, id, path: link.pathname, text, compact: text.replaceAll(' ', '')};
     });
     return {section, entries};
   });
+
+  // Question lookup accepts whole, reviewed phrases. Never drop unfamiliar words.
+  function phrase(value) {
+    return value.normalize('NFKD').toLowerCase()
+      .replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '')
+      .replace(/[-–—,，\s]+/g, ' ').trim().replace(/[?？.!。]+$/, '').trim();
+  }
+
+  const guide = document.getElementById('archive-questions');
+  const questions = Array.from(guide?.querySelectorAll('a[data-aliases]') || [], link => {
+    const terms = [link.textContent, ...link.dataset.aliases.split('|')];
+    const group = groups.find(group => group.entries.some(entry => entry.path === link.dataset.story));
+    return {link, group, phrases: new Set(terms.map(phrase))};
+  });
+
+  // Allow a short question around a phrase, but never match part of a longer request.
+  function questionSubject(query) {
+    const meaning = /^what does (.+) mean$/.exec(query);
+    if (meaning) return meaning[1];
+    return query.replace(/^(?:what is|why|how do i|how can i) (?:the )?/, '');
+  }
+
+  function filterQuestions(raw) {
+    if (!guide) return 0;
+    const query = phrase(raw);
+    const subject = questionSubject(query);
+    let matched = 0;
+    for (const {link, group, phrases} of questions) {
+      const eligible = group && (!topic.value || topic.value === group.section.dataset.topic);
+      const matches = phrases.has(query) || phrases.has(subject);
+      link.hidden = !eligible || !matches || matched >= 2;
+      if (!link.hidden) matched++;
+    }
+    guide.hidden = matched === 0;
+    return matched;
+  }
 
   const total = groups.reduce((n, group) => n + group.entries.length, 0);
   function filter() {
@@ -48,11 +84,22 @@
       section.hidden = visible === 0;
       found += visible;
     }
-    empty.hidden = found !== 0;
+    const matched = filterQuestions(raw);
+    empty.hidden = found !== 0 || matched !== 0;
     status.textContent = raw || topic.value ? `Showing ${found} of ${total} articles` : `${total} articles`;
+    if (matched) status.textContent += matched === 1 ? ' · 1 question' : ' · 2 questions';
   }
 
   input.addEventListener('input', filter);
+  input.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' || event.isComposing || event.keyCode === 229) return;
+    const first = guide?.querySelector('a:not([hidden])');
+    if (first) {
+      event.preventDefault();
+      first.focus();
+      first.scrollIntoView({block: 'center'});
+    }
+  });
   topic.addEventListener('change', filter);
   panel.querySelector('button').addEventListener('click', () => {
     input.value = topic.value = '';

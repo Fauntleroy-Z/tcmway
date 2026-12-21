@@ -21,7 +21,28 @@
     count.textContent = visible + (visible === 1 ? ' question' : ' questions');
   }
 
-  for (const button of buttons) button.addEventListener('click', () => select(button));
+  function showLinkedQuestion() {
+    const card = cards.find(row => '#' + row.id === location.hash);
+    if (!card) return;
+    if (card.hidden) select(buttons[0]);
+    card.focus({preventScroll: true});
+    card.scrollIntoView({block: 'start'});
+  }
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      if (cards.some(row => '#' + row.id === location.hash)) {
+        try {
+          history.replaceState(history.state, '', location.pathname + location.search);
+        } catch {
+          // Filters still work if history updates are blocked.
+        }
+      }
+      select(button);
+    });
+  }
+  window.addEventListener('hashchange', showLinkedQuestion);
+
   // Keep the reading context on this history entry only. A fresh visit starts at All.
   results.addEventListener('click', event => {
     const link = event.target.closest('a');
@@ -72,5 +93,6 @@
 
   picker.hidden = false;
   select(buttons[0]);
+  showLinkedQuestion();
   window.addEventListener('pageshow', restore);
 })();

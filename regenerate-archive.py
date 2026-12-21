@@ -282,6 +282,9 @@ ARCHIVE_TERMS = {
 def generate_archive(articles, cat_map, uncategorized=None):
     from html import escape, unescape
 
+    from scripts.ask_ollie_catalog import CATALOG, render_archive_questions
+
+    questions = render_archive_questions() if os.path.isfile(os.path.join(BLOG, CATALOG)) else ""
     uncategorized = uncategorized or {}
     header = '''<!DOCTYPE html>
 <html lang="en">
@@ -303,9 +306,9 @@ def generate_archive(articles, cat_map, uncategorized=None):
 <link rel="canonical" href="https://tcmway.net/archive.html">
 <link rel="alternate" type="application/rss+xml" title="TCM Way RSS Feed" href="https://tcmway.net/rss.xml">
 <link rel="stylesheet" href="/assets/journal/theme.css">
-<link rel="stylesheet" href="/assets/journal/archive.css?v=20261213">
+<link rel="stylesheet" href="/assets/journal/archive.css?v=20261221-2b">
 <script defer src="/js/reader-events.js?v=20261220-r1"></script>
-<script defer src="/js/archive-search.js?v=20261213"></script>
+<script defer src="/js/archive-search.js?v=20261221-2b"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"TCM Way","url":"https://tcmway.net/","description":"Ancient wisdom, modern life — classical Chinese medicine translated for the modern mind."},{"@type":"Organization","name":"TCM Way","url":"https://tcmway.net/","logo":"https://tcmway.net/images/brand/logo-tcmway-header.png"}]}
 </script>
@@ -322,11 +325,11 @@ def generate_archive(articles, cat_map, uncategorized=None):
 <main id="main-content" class="archive-library" tabindex="-1">
 <h1>Article archive</h1>
 <div id="archive-filters" class="archive-filters" role="search" aria-label="Articles" hidden>
-  <label>Search articles
-    <input id="archive-search" type="search" placeholder="Try sleep, wei qi or #76" autocomplete="off" spellcheck="false" aria-controls="archive-results">
+  <label>Search articles and questions
+    <input id="archive-search" type="search" placeholder="Try 81 petals, Daxue or #76" autocomplete="off" spellcheck="false" aria-controls="archive-results archive-questions">
   </label>
   <label>Topic
-    <select id="archive-topic" aria-controls="archive-results">
+    <select id="archive-topic" aria-controls="archive-results archive-questions">
       <option value="">All topics</option>
 '''
     groups = [(key, info["name"], sorted(cat_map[key]))
@@ -340,6 +343,7 @@ def generate_archive(articles, cat_map, uncategorized=None):
   <button type="button">Clear</button>
 </div>
 <p id="archive-count" class="archive-status" role="status" aria-live="polite" aria-atomic="true">{len(articles)} articles</p>
+{questions}
 <p id="archive-empty" class="archive-empty" hidden>No matches. Try a broader keyword such as “sleep” or choose All topics.</p>
 <div id="archive-results">
 '''

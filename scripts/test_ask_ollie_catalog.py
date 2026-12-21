@@ -10,7 +10,7 @@ class CatalogTests(unittest.TestCase):
         scratch = tempfile.TemporaryDirectory()
         self.addCleanup(scratch.cleanup)
         self.site = Path(scratch.name)
-        for name in (catalog.SNOW,catalog.WINTER,catalog.CATALOG,"library/index.html","rss.xml","sitemap.xml","llms.txt"):
+        for name in (catalog.SNOW,catalog.WINTER,catalog.CATALOG,"archive.html","library/index.html","rss.xml","sitemap.xml","llms.txt"):
             target=self.site/name
             target.parent.mkdir(parents=True,exist_ok=True)
             shutil.copyfile(catalog.ROOT/name,target)
@@ -89,7 +89,20 @@ class CatalogTests(unittest.TestCase):
         (self.site/catalog.CATALOG).unlink()
         self.reject("Dangling Ask Ollie entry")
 
+    def test_archive_route_drift(self):
+        self.edit("archive.html", "/ask-ollie/#translation", "/ask-ollie/#counting")
+        self.reject("Archive differs")
+
+    def test_archive_orphan(self):
+        (self.site/catalog.CATALOG).unlink()
+        self.reject("Dangling Ask Ollie entry: archive")
+
+    def test_duplicate_card_target(self):
+        self.edit(catalog.CATALOG, "</main>", '<div id="counting"></div></main>')
+        self.reject("Duplicate question anchor")
+
     def test_deliberate_removal(self):
+        self.edit("archive.html", catalog.render_archive_questions(), "")
         (self.site/catalog.CATALOG).unlink()
         for name in (catalog.SNOW,catalog.WINTER,"library/index.html"):
             self.edit(name,'href="/ask-ollie/"','href="/library/"')
