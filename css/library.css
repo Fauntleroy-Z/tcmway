@@ -74,3 +74,25 @@
 .mark-tools.mark-lookup{flex-wrap:wrap}
 .mark-tools.mark-lookup .mark-note{display:block!important;max-width:none;flex-basis:100%;order:1}
 .journal-reader .mark-tools.mark-lookup button:not(:first-child){text-align:center;max-width:42%}
+
+/* A compact reading-shelf entry to the existing personal winter chart. */
+.winter-shelf{margin:0 0 26px;background:#f5eee0;border:1px solid #cfc1aa;border-top:3px solid #973b23;color:var(--ink)}
+.winter-shelf summary{display:flex;align-items:center;gap:12px;padding:16px 20px;min-height:64px;cursor:pointer;list-style:none}
+.winter-shelf summary::-webkit-details-marker{display:none}
+.winter-shelf summary::after{content:"";width:9px;height:9px;border-right:2px solid #80391e;border-bottom:2px solid #80391e;transform:rotate(45deg);margin:0 3px 4px 2px;flex:none}
+.winter-shelf[open] summary::after{transform:rotate(225deg);margin-top:7px}
+.winter-heading{display:grid;gap:2px;flex:1;min-width:0}
+.winter-heading .winter-title{font:500 27px/1.1 var(--serif);letter-spacing:-.035em}
+#winter-year{font:600 12px/1.4 var(--sans);color:#75583e}
+#winter-count{font:650 14px/1.35 var(--sans);color:#80391e;text-align:right;max-width:42%}
+.winter-content{padding:0 20px 17px}
+#winter-progress{display:block;appearance:none;width:100%;height:7px;border:none;background:#e3d5bb;border-radius:6px;overflow:hidden;accent-color:#a7432b}
+#winter-progress::-webkit-progress-bar{background:#e3d5bb}
+#winter-progress::-webkit-progress-value{background:#a7432b}
+#winter-progress::-moz-progress-bar{background:#a7432b}
+.winter-content #winter-status{font-size:16px;margin:10px 0 12px;color:#493c2f}
+.winter-content #winter-open{background:#80391e}
+.winter-content #winter-open:hover{background:#632b17}
+.winter-content #winter-archive{font:13px/1.45 var(--sans);color:#675744;margin:12px 0 0}
+.winter-shelf summary:focus-visible,.winter-shelf a:focus-visible{outline:3px solid #80441f;outline-offset:3px}
+@media(max-width:620px){.winter-shelf summary{padding:12px 14px;gap:8px}.winter-heading .winter-title{font-size:23px}#winter-count{font-size:13px}.winter-content{padding:0 14px 14px}.winter-content #winter-status{font-size:15px}}
