@@ -30,6 +30,10 @@ ITEMS = (
      "What is the difference between Major Snow, Heavy Snow, and Daxue?",
      "FAQ", ((SNOW, HKO, "Hong Kong Observatory · Solar term names and longitudes"),),
      "The observatory table supplies the astronomical reference; the article explains the English names."),
+    ("longitude", SNOW, "snow calendar", "Calendar & astronomy",
+     "Why does Major Snow begin at 255°?",
+     "Article section", ((SNOW, HKO, "Hong Kong Observatory · Solar term names and longitudes"),),
+     "Look for Heavy Snow in the observatory table. The article explains how to read the angle."),
     ("minor-term", SNOW, "snow calendar", "Calendar terms",
      "Why does the Hong Kong Observatory list Heavy Snow under a Minor Solar Term column?",
      "FAQ", ((SNOW, HKO, "Hong Kong Observatory · Major and minor solar terms"),),
@@ -51,6 +55,10 @@ ITEMS = (
      "Why does the winter chart have 81 petals?",
      "Article section", ((WINTER, PALACE, "Palace Museum · Historical winter charts"),),
      "The museum describes historical chart designs; the article provides cultural context."),
+    ("counting", WINTER, "dongzhi chart", "Article guidance",
+     "How can I make a winter chart on paper?",
+     "Article section", ((WINTER, PALACE, "Palace Museum · Historical background"),),
+     "The paper activity is the author’s suggestion, with dates for winter 2026–27 in China. The museum documents historical designs."),
     ("missed-day", WINTER, "dongzhi chart", "Article guidance",
      "What should I do if I miss a day on my chart?",
      "FAQ", ((WINTER, PALACE, "Palace Museum · Historical background"),),
@@ -64,6 +72,8 @@ ITEMS = (
 # SHA-256 of the reviewed public paragraphs / sources blocks, independent of
 # page templates and reader UI. Changes require an explicit re-review.
 PINS = {
+    ('posts/78-major-snow.html', 'longitude'): 'c87de74129023e1a31312d9cc339f060e9d4cf4807ff3389b2a81a786b6f1b75',
+    ('posts/80-dongzhi.html', 'counting'): 'd4ca5d8deafbf624dcde8779067d8a403993bd80aef53d4df0aa81f918fa93f6',
     ('posts/78-major-snow.html', 'lunisolar'): '012fdc507242560f1d46ad819fcc7baa41b17b407f48753869bb02168f7131fd',
     ('posts/78-major-snow.html', 'minor-term'): 'cb564a3fb73c949d3ebeb5670c80d2535bb2d1953fc22925a0e4f3db20f0ae4a',
     ('posts/78-major-snow.html', 'sources'): 'a72a945750d849448ad3bff587ba7b7bf40c7f102c3ec21075c7956d7f8c0c3b',
@@ -130,7 +140,7 @@ def render_catalog():
     escape = html.escape
     parts = []
     for anchor, path, topics, kind, question, origin, refs, scope in ITEMS:
-        story = "Major Snow" if path == SNOW else "Dongzhi"
+        story = {SNOW: "Major Snow", WINTER: "Dongzhi"}[path]
         references = []
         seen = set()
         for source_path, url, label in refs:
@@ -179,6 +189,7 @@ def verify(site):
         require('href="/ask-ollie/"' in sources[path], f"Article entry missing: {path}")
     require('href="/ask-ollie/"' in (site / "library/index.html").read_text(encoding="utf-8"),
             "Library entry missing")
+    require(len({item[0] for item in ITEMS}) == len(ITEMS), "Duplicate question ID")
     expected = {(path,anchor) for anchor,path,*_ in ITEMS} | {(path,"sources") for path in sources}
     require(set(PINS) == expected, "Public source pins incomplete")
     for path,anchor in expected:
@@ -190,7 +201,7 @@ def verify(site):
         for source_path,url,_ in refs:
             links = [html.unescape(x) for x in re.findall(r'<a\b[^>]*href="([^"]+)"', section(sources[source_path],"sources"))]
             require(url in links, f"Source reference not cited: {anchor}")
-    print("Ask Ollie gate PASS: 8 question routes, 10 reviewed section pins, original citations and noindex")
+    print(f"Ask Ollie gate PASS: {len(ITEMS)} question routes, {len(PINS)} reviewed section pins, original citations and noindex")
 
 
 if __name__ == "__main__":

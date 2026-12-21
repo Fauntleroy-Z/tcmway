@@ -273,9 +273,9 @@ ARCHIVE_TERMS = {
     "75": "Shang Han Lun six stages",
     "76": "tai yang wei qi",
     "77": "yang ming constipation",
-    "78": "da xue solar term",
+    "78": "da xue solar term 大雪 255 degrees",
     "79": "jin ye Ling Shu",
-    "80": "dong zhi winter solstice solar term",
+    "80": "dong zhi winter solstice solar term 冬至 winter chart nine nines 数九 81 petals 八十一瓣 jiujiu xiaohantu 九九消寒图",
 }
 
 
