@@ -236,6 +236,7 @@ def release(site, manifest):
         alias.unlink()
     shutil.copyfile(site / "rss.xml", alias)  # Also handles checkouts with core.symlinks=false.
     validate_package(site)
+    subprocess.run([sys.executable, "-B", str(SOURCE / "scripts/ask_ollie_catalog.py"), str(site)], check=True)
     manifest.write_text("".join(f"{name}\n" for name in outputs), encoding="utf-8")
     print(f"PASS: two identical builds, {len(outputs)} allowlisted changes")
 
