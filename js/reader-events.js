@@ -32,6 +32,11 @@
     } catch { /* A blocked analytics provider must not affect reading or playback. */ }
   }
 
+  // Only these fixed actions can leave the guide. No term, topic, answer or URL.
+  for (const name of ['term_guide_open', 'term_guide_source', 'term_guide_passage', 'term_guide_episode']) {
+    document.addEventListener(name, () => record(name));
+  }
+
   function isLocal(link) {
     return link.origin === location.origin || link.origin === 'https://tcmway.net';
   }

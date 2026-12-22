@@ -1,0 +1,35 @@
+/* Reading toolbar enhancement. The guide itself stays off the initial page. */
+html.term-modal-open {overflow:hidden;overscroll-behavior:none}
+dialog.term-dialog {
+  width:min(620px,calc(100% - 32px));height:min(810px,90vh);height:min(810px,90dvh);
+  max-width:none;max-height:none;margin:auto;padding:0;overflow:hidden;
+  color:#1a4235;background:#f8f5ec;border:0;border-radius:15px;box-shadow:0 12px 80px #102b2557
+}
+dialog.term-dialog[open]{display:flex;flex-direction:column}
+dialog.term-dialog::backdrop{background:#152e28a3}
+.term-dialog>div{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:4px 18px;background:#1c4538}
+.term-dialog>div :is(a,button){margin:0;display:inline-flex;align-items:center;min-height:44px;color:white;font:600 14px/1.25 system-ui,sans-serif;border:0;cursor:pointer;background:transparent;padding:4px}
+.term-dialog :focus-visible{outline:2px solid #d0ed91;outline-offset:-2px}
+.term-dialog>p{margin:16px 20px;font:16px/1.55 system-ui,sans-serif}
+.term-dialog>[hidden]{display:none!important}
+.term-dialog>iframe{width:100%;min-height:0;flex:1;display:block;border:0;background:#f8f5ec}
+[data-term-lookup]{display:inline-flex;align-items:center;min-height:44px;font:600 14px/1.35 var(--sans,system-ui);text-underline-offset:4px}
+.journal-reader .reader-tools a[data-term-lookup]{color:#224c3e;border-color:#829884}
+.journal-reader .reader-tools a[data-term-lookup]:hover{background:#244a3e;color:#fff}
+.episode a[data-term-lookup]{color:#244a3e;margin-inline-start:14px;text-decoration:underline}
+.archive-library a[data-term-lookup]{color:#214a39}
+@media(max-width:620px){
+  dialog.term-dialog{margin:auto 0 0;width:100%;height:91vh;height:91dvh;border-radius:14px 14px 0 0}
+  .term-dialog>div{padding-inline:12px}
+  .episode a[data-term-lookup]{margin-inline-start:0;display:flex;width:max-content}
+}
+@media print{.term-dialog,[data-term-lookup]{display:none!important}}
+
+button.selected-term:not([hidden]){
+  position:fixed;inset:auto 16px calc(18px + env(safe-area-inset-bottom)) auto;z-index:96;
+  background:#21493b;color:#fff;border:1px solid #f9f8f0;border-radius:30px;
+  font:600 15px/1.3 system-ui,sans-serif;cursor:pointer;min-height:46px;padding:10px 19px;
+  box-shadow:0 5px 20px #09281826
+}
+#tcm-phone-tabs ~ button.selected-term:not([hidden]),
+body:has(#tcm-phone-tabs) button.selected-term:not([hidden]){bottom:calc(82px + env(safe-area-inset-bottom))}

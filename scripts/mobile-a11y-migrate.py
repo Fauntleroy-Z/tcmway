@@ -85,7 +85,8 @@ def migrate_html(path: Path, text: str) -> tuple[str, list[str]]:
         if updated != text:
             text = updated
             changes.append("app-navigation")
-        updated = re.sub(r'/js/reader-events\.js\?v=[^"]+', '/js/reader-events.js?v=20261220-r1', text)
+        events_version = '20261222-r1' if 'data-term-lookup' in text else '20261220-r1'
+        updated = re.sub(r'/js/reader-events\.js\?v=[^"]+', f'/js/reader-events.js?v={events_version}', text)
         if updated != text:
             text = updated
             changes.append("reader-events-version")
