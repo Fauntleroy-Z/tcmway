@@ -1,0 +1,557 @@
+[
+  {
+    "key": "qi",
+    "name": "Qi",
+    "forms": [],
+    "kind": "hit",
+    "code": "v01"
+  },
+  {
+    "key": "yin-yang",
+    "name": "Yin and yang",
+    "forms": [],
+    "kind": "hit",
+    "code": "v02"
+  },
+  {
+    "key": "inner-classic",
+    "name": "Huangdi Neijing",
+    "forms": [],
+    "kind": "hit",
+    "code": "v03"
+  },
+  {
+    "key": "major-snow",
+    "name": "Major Snow",
+    "forms": [],
+    "kind": "hit",
+    "code": "v04"
+  },
+  {
+    "key": "five-phases",
+    "name": "Five phases",
+    "forms": [],
+    "kind": "hit",
+    "code": "v05"
+  },
+  {
+    "key": "suwen",
+    "name": "Suwen",
+    "forms": [],
+    "kind": "hit",
+    "code": "v06"
+  },
+  {
+    "key": "lingshu",
+    "name": "Lingshu",
+    "forms": [],
+    "kind": "hit",
+    "code": "v07"
+  },
+  {
+    "key": "fluids",
+    "name": "Jin and ye",
+    "forms": [],
+    "kind": "hit",
+    "code": "v08"
+  },
+  {
+    "key": "wei-qi",
+    "name": "Wei qi",
+    "forms": [],
+    "kind": "hit",
+    "code": "v09"
+  },
+  {
+    "key": "extraordinary",
+    "name": "Extraordinary vessels",
+    "forms": [],
+    "kind": "hit",
+    "code": "v10"
+  },
+  {
+    "key": "meridians",
+    "name": "Meridians",
+    "forms": [],
+    "kind": "hit",
+    "code": "v11"
+  },
+  {
+    "key": "dongzhi",
+    "name": "Winter solstice",
+    "forms": [],
+    "kind": "hit",
+    "code": "v12"
+  },
+  {
+    "key": "autumn",
+    "name": "Beginning of Autumn",
+    "forms": [],
+    "kind": "hit",
+    "code": "v13"
+  },
+  {
+    "key": "acupuncture",
+    "name": "Acupuncture",
+    "forms": [],
+    "kind": "hit",
+    "code": "v14"
+  },
+  {
+    "key": "cupping",
+    "name": "Cupping",
+    "forms": [],
+    "kind": "hit",
+    "code": "v15"
+  },
+  {
+    "key": "moxa",
+    "name": "Moxibustion",
+    "forms": [],
+    "kind": "hit",
+    "code": "v16"
+  },
+  {
+    "key": "mencius",
+    "name": "Mencius",
+    "forms": [],
+    "kind": "hit",
+    "code": "v17"
+  },
+  {
+    "key": "solar-terms",
+    "name": "Solar terms",
+    "forms": [
+      "solar terms",
+      "节气",
+      "jie qi",
+      "24 solar terms",
+      "24 chinese solar terms",
+      "二十四节气",
+      "er shi si jie qi"
+    ],
+    "kind": "gap",
+    "code": "v18"
+  },
+  {
+    "key": "minor-heat",
+    "name": "Minor Heat",
+    "forms": [
+      "minor heat",
+      "小暑",
+      "xiao shu"
+    ],
+    "kind": "gap",
+    "code": "v19"
+  },
+  {
+    "key": "major-heat",
+    "name": "Major Heat",
+    "forms": [
+      "major heat",
+      "大暑",
+      "da shu"
+    ],
+    "kind": "gap",
+    "code": "v20"
+  },
+  {
+    "key": "end-of-heat",
+    "name": "End of Heat",
+    "forms": [
+      "end of heat",
+      "处暑",
+      "chu shu",
+      "limit of heat"
+    ],
+    "kind": "gap",
+    "code": "v21"
+  },
+  {
+    "key": "white-dew",
+    "name": "White Dew",
+    "forms": [
+      "white dew",
+      "白露",
+      "bai lu"
+    ],
+    "kind": "gap",
+    "code": "v22"
+  },
+  {
+    "key": "autumn-equinox",
+    "name": "Autumn Equinox",
+    "forms": [
+      "autumn equinox",
+      "秋分",
+      "qiu fen"
+    ],
+    "kind": "gap",
+    "code": "v23"
+  },
+  {
+    "key": "frosts-descent",
+    "name": "Frost’s Descent",
+    "forms": [
+      "frost’s descent",
+      "霜降",
+      "shuang jiang"
+    ],
+    "kind": "gap",
+    "code": "v24"
+  },
+  {
+    "key": "minor-snow",
+    "name": "Minor Snow",
+    "forms": [
+      "minor snow",
+      "小雪",
+      "xiao xue",
+      "light snow"
+    ],
+    "kind": "gap",
+    "code": "v25"
+  },
+  {
+    "key": "summer-solstice",
+    "name": "Summer solstice",
+    "forms": [
+      "summer solstice",
+      "夏至",
+      "xia zhi"
+    ],
+    "kind": "gap",
+    "code": "v26"
+  },
+  {
+    "key": "san-fu-tian",
+    "name": "San Fu Tian",
+    "forms": [
+      "san fu tian",
+      "三伏天",
+      "three fu days",
+      "san fu",
+      "三伏"
+    ],
+    "kind": "gap",
+    "code": "v27"
+  },
+  {
+    "key": "geng-days",
+    "name": "Geng days",
+    "forms": [
+      "geng days",
+      "庚日",
+      "geng day",
+      "geng ri"
+    ],
+    "kind": "gap",
+    "code": "v28"
+  },
+  {
+    "key": "chu-fu",
+    "name": "Chu Fu",
+    "forms": [
+      "chu fu",
+      "初伏",
+      "beginning fu"
+    ],
+    "kind": "gap",
+    "code": "v29"
+  },
+  {
+    "key": "zhong-fu",
+    "name": "Zhong Fu",
+    "forms": [
+      "zhong fu",
+      "中伏",
+      "middle fu"
+    ],
+    "kind": "gap",
+    "code": "v30"
+  },
+  {
+    "key": "mo-fu",
+    "name": "Mo Fu",
+    "forms": [
+      "mo fu",
+      "末伏",
+      "final fu"
+    ],
+    "kind": "gap",
+    "code": "v31"
+  },
+  {
+    "key": "da-shu-boat",
+    "name": "Da Shu Boat",
+    "forms": [
+      "da shu boat",
+      "大暑船",
+      "da shu chuan"
+    ],
+    "kind": "gap",
+    "code": "v32"
+  },
+  {
+    "key": "white-dew-tea",
+    "name": "White Dew Tea",
+    "forms": [
+      "white dew tea",
+      "白露茶",
+      "bai lu cha"
+    ],
+    "kind": "gap",
+    "code": "v33"
+  },
+  {
+    "key": "tie-qiu-biao",
+    "name": "Tie Qiu Biao",
+    "forms": [
+      "tie qiu biao",
+      "贴秋膘"
+    ],
+    "kind": "gap",
+    "code": "v34"
+  },
+  {
+    "key": "shang-han-lun",
+    "name": "Shang Han Lun",
+    "forms": [
+      "shang han lun",
+      "伤寒论",
+      "treatise on cold damage",
+      "傷寒論"
+    ],
+    "kind": "gap",
+    "code": "v35"
+  },
+  {
+    "key": "bencao-gangmu",
+    "name": "Bencao Gangmu",
+    "forms": [
+      "bencao gangmu",
+      "本草纲目",
+      "compendium of materia medica",
+      "本草綱目"
+    ],
+    "kind": "gap",
+    "code": "v36"
+  },
+  {
+    "key": "pi-wei-lun",
+    "name": "Pi Wei Lun",
+    "forms": [
+      "pi wei lun",
+      "脾胃论",
+      "discussion on the spleen and stomach",
+      "脾胃論"
+    ],
+    "kind": "gap",
+    "code": "v37"
+  },
+  {
+    "key": "yueling-qishier-hou-jijie",
+    "name": "Yueling Qishi'er Hou Jijie",
+    "forms": [
+      "yueling qishi'er hou jijie",
+      "月令七十二候集解",
+      "collection of the 72 pentads of the monthly commands"
+    ],
+    "kind": "gap",
+    "code": "v38"
+  },
+  {
+    "key": "si-qi-tiao-shen-da-lun",
+    "name": "Si Qi Tiao Shen Da Lun",
+    "forms": [
+      "si qi tiao shen da lun",
+      "四气调神大论",
+      "四氣調神大論"
+    ],
+    "kind": "gap",
+    "code": "v39"
+  },
+  {
+    "key": "qijing-bamai-kao",
+    "name": "Qijing Bamai Kao",
+    "forms": [
+      "qijing bamai kao",
+      "奇经八脉考",
+      "an examination of the eight extraordinary vessels",
+      "奇經八脈考"
+    ],
+    "kind": "gap",
+    "code": "v40"
+  },
+  {
+    "key": "three-treasures",
+    "name": "Three Treasures",
+    "forms": [
+      "three treasures",
+      "三宝",
+      "san bao",
+      "jing qi shen",
+      "精气神"
+    ],
+    "kind": "gap",
+    "code": "v41"
+  },
+  {
+    "key": "meridian-clock",
+    "name": "Meridian clock",
+    "forms": [
+      "meridian clock",
+      "子午流注",
+      "ziwu liuzhu"
+    ],
+    "kind": "gap",
+    "code": "v42"
+  },
+  {
+    "key": "tai-chi",
+    "name": "Tai Chi",
+    "forms": [
+      "tai chi",
+      "太极拳",
+      "tai ji quan",
+      "tai chi chuan",
+      "太極拳"
+    ],
+    "kind": "gap",
+    "code": "v43"
+  },
+  {
+    "key": "qigong",
+    "name": "Qi Gong",
+    "forms": [
+      "qi gong",
+      "气功",
+      "氣功"
+    ],
+    "kind": "gap",
+    "code": "v44"
+  },
+  {
+    "key": "baduanjin",
+    "name": "Baduanjin",
+    "forms": [
+      "baduanjin",
+      "八段锦",
+      "eight pieces of brocade",
+      "八段錦"
+    ],
+    "kind": "gap",
+    "code": "v45"
+  },
+  {
+    "key": "ying-qi",
+    "name": "Ying Qi",
+    "forms": [
+      "ying qi",
+      "营气",
+      "營氣"
+    ],
+    "kind": "gap",
+    "code": "v46"
+  },
+  {
+    "key": "yuan-qi",
+    "name": "Yuan Qi",
+    "forms": [
+      "yuan qi",
+      "元气",
+      "original qi",
+      "元氣"
+    ],
+    "kind": "gap",
+    "code": "v47"
+  },
+  {
+    "key": "gu-qi",
+    "name": "Gu Qi",
+    "forms": [
+      "gu qi",
+      "谷气",
+      "food qi",
+      "穀氣"
+    ],
+    "kind": "gap",
+    "code": "v48"
+  },
+  {
+    "key": "zong-qi",
+    "name": "Zong Qi",
+    "forms": [
+      "zong qi",
+      "宗气",
+      "chest qi",
+      "宗氣"
+    ],
+    "kind": "gap",
+    "code": "v49"
+  },
+  {
+    "key": "shen",
+    "name": "Shen (spirit)",
+    "forms": [
+      "神",
+      "shén",
+      "shen"
+    ],
+    "kind": "gap",
+    "code": "v50"
+  },
+  {
+    "key": "jing",
+    "name": "Jing (essence)",
+    "forms": [
+      "精",
+      "jīng",
+      "jing"
+    ],
+    "kind": "gap",
+    "code": "v51"
+  },
+  {
+    "key": "dao",
+    "name": "Dao (the Way)",
+    "forms": [
+      "道",
+      "tao",
+      "dào",
+      "dao"
+    ],
+    "kind": "gap",
+    "code": "v52"
+  },
+  {
+    "key": "ren",
+    "name": "Ren (benevolence)",
+    "forms": [
+      "仁",
+      "rén",
+      "ren"
+    ],
+    "kind": "gap",
+    "code": "v53"
+  },
+  {
+    "key": "wu-wei",
+    "name": "Wu wei",
+    "forms": [
+      "无为",
+      "無為",
+      "wú wéi",
+      "wu wei"
+    ],
+    "kind": "gap",
+    "code": "v54"
+  },
+  {
+    "key": "unlisted",
+    "name": "Other missing term",
+    "forms": [],
+    "kind": "other",
+    "code": "v55"
+  }
+]

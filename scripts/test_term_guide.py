@@ -59,3 +59,18 @@ class GuideTests(unittest.TestCase):
         changed=guide.patch_article(text,[])
         self.assertEqual(guide.patch_article(changed,[]),changed)
         self.assertEqual(changed.count('data-term-lookup'),1)
+
+    def test_explicit_feedback_only(self):
+        panel = guide.vote_panel()
+        self.assertIn('hidden id="guide-vote"',panel)
+        self.assertIn('/privacy.html#term-votes',panel)
+        self.assertIn('id="term-votes"',(guide.ROOT/'privacy.html').read_text())
+        vote = (guide.ROOT/'js/guide-votes.js').read_text()
+        self.assertNotRegex(vote, r"\b(?:gtag|dataLayer|sendBeacon|XMLHttpRequest|setItem|innerHTML)\b|\.value\b")
+        for guard in ('event.isTrusted', "credentials:'omit'", "referrerPolicy:'no-referrer'",
+                      "mode:'same-origin'", "method:'HEAD'", "redirect:'error'", "cache:'no-store'"):
+            self.assertIn(guard,vote)
+        self.assertEqual(vote.count('fetch('),1)
+        self.assertIn("fetch('/terms/tally/' + code + '.txt'",vote)
+        self.assertNotIn('check.txt',vote)
+        self.assertIn('guide-votes.js', (guide.ROOT/'terms/index.html').read_text())

@@ -102,3 +102,14 @@ footer{padding-bottom:env(safe-area-inset-bottom)}
   .filters{display:flex;gap:3px}
   .filters button,.embedded .filters button{font-size:12px;padding-inline:6px;flex:1 0 auto}
 }
+
+/* Feedback follows the result, with the disclosure before the action. */
+#guide-vote{margin:16px 0 8px;padding:14px 16px;border-left:3px solid #799175;background:#edf1e7}
+.vote-question{font:600 17px/1.4 var(--sans);margin:4px 0}
+#vote-privacy,#guide-vote [role=status]{font:14px/1.45 var(--sans);color:var(--sub)}
+#vote-privacy a{color:var(--green);text-decoration:underline}
+.vote-choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.vote-choices button{border:1px solid #718675;border-radius:22px;background:#fffef9;overflow-wrap:anywhere}
+.vote-choices button:enabled:hover{background:var(--green);color:white}
+.vote-choices button:disabled{background:transparent;cursor:default;color:var(--sub)}
+#guide-vote [role=status]:not(:empty){margin-top:6px}

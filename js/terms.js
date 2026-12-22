@@ -10,6 +10,7 @@
   const directory = byId('directory');
   const status = byId('status');
   const forms = new Map();
+  const proposed = JSON.parse(byId('guide-vote')?.dataset.topics || '[]').filter(t=>t.kind==='gap');
   let group = 'All';
   const tidy = value => value.toLowerCase().normalize('NFC').replace(/['’]/g,'')
     .replace(/[-–—,，/]+/g,' ').trim().replace(/[?？!.。]+$/,'').trim().replace(/\s+/g,' ');
@@ -38,6 +39,17 @@
     if (fold(query)!==query) return words.some(w=>compact(w)===term);
     return words.some(w=>compact(fold(w))===term);
   }
+  // Free text stays here. Only editorial keys cross the feedback boundary.
+  function voteChoices(query, matches, exact) {
+    if (!query || group !== 'All') return [];
+    if (exact) return matches.map(node=>node.id);
+    const normalize = value=>compact(fold(value).replace(/[()]/g,''));
+    const term = normalize(query);
+    const candidates = proposed.filter(t=>[t.name,...t.forms].some(w=>normalize(w)===term));
+    if (candidates.length) return candidates.map(t=>t.key);
+    // A complete proposal (e.g. Jing) may coexist with a prefix suggestion (jingluo).
+    return matches.length ? [] : ['unlisted'];
+  }
   function filter(auto = false) {
     const raw = tidy(input.value.replace(/^[“‘(\s]+|[)”’;,\s]+$/g,''));
     const query = raw.replace(/^what (?:is|are) (?:the )?/,'').replace(/^what does (.+) mean$/,'$1');
@@ -53,6 +65,7 @@
     }
     for (const button of rail.children) button.setAttribute('aria-pressed',String(button.textContent===group));
     directory.open = !matches.length;
+    window.renderGuideVote?.(voteChoices(query,matches,exact));
     status.textContent = !matches.length ? 'No match here. Try another spelling or check a source below.' :
       query==='qi' && matches.length===2 ? 'Two readings. Choose qì or qí.' :
       matches.length + (matches.length===1 ? ' entry' : ' entries') + (exact ? '' : ' starting with your search');
@@ -78,6 +91,7 @@
     button.onclick=()=>{group=name; input.value=''; filter()};
     rail.append(button);
   }
+  input.addEventListener('compositionstart',()=>window.renderGuideVote?.([]));
   input.oninput=event=>{ if(!event.isComposing) filter(true) };
   input.addEventListener('compositionend',()=>filter(true));
   input.onkeydown=event=>{

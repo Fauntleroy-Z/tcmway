@@ -77,6 +77,27 @@ def patch_article(text, entries):
     return text
 
 
+def vote_panel():
+    topics = json.loads((ROOT / 'terms/topics.json').read_text())
+    if [t['code'] for t in topics] != [f'v{i:02}' for i in range(1,56)]:
+        raise ValueError('Keep existing topic codes stable')
+    if (len({t['key'] for t in topics}) != len(topics)
+            or {t['key']:t['name'] for t in topics if t['kind']=='hit'} != {e.key:e.name for e in ENTRIES}
+            or [t['key'] for t in topics if t['kind']=='other'] != ['unlisted']):
+        raise ValueError('Check the editorial topic list')
+    for t in topics:
+        if t['kind'] not in ('hit','gap','other') or not re.fullmatch('[a-z-]+',t['key']):
+            raise ValueError('Invalid topic')
+        if (ROOT / 'terms/tally' / (t['code']+'.txt')).read_text() != 'ok\n':
+            raise ValueError('Missing vote target')
+    data = esc(json.dumps(topics, ensure_ascii=False, separators=(',',':')))
+    return (f'<aside hidden id="guide-vote" data-topics="{data}" aria-labelledby="vote-title">\n'
+            '<p class="kicker" id="vote-title">Optional feedback</p><p class="vote-question"></p>\n'
+            '<p id="vote-privacy">A vote sends a fixed topic code. A missing-term report sends one general code. Our hosts may log the code with your IP address. '
+            '<a href="/privacy.html#term-votes">Privacy</a></p>\n'
+            '<div class="vote-choices"></div><p role="status"></p></aside>\n')
+
+
 def podcast_lookup(guide):
     """Ship the same reviewed guide with the player, without an in-play request.
 
@@ -85,7 +106,7 @@ def podcast_lookup(guide):
     """
     css = '\n'.join((ROOT / name).read_text() for name in (
         'css/mobile-accessibility.css', 'assets/journal/theme.css', 'css/terms.css'))
-    js = (ROOT / 'js/terms.js').read_text()
+    js = '\n'.join((ROOT / name).read_text() for name in ('js/guide-votes.js', 'js/terms.js'))
     main = guide[guide.index('<main '):guide.index('</main>') + len('</main>')]
     main = re.sub(r'<img\b[^>]*>', '', main)
     if re.search(r'<(?:script|iframe|object|embed|link|style)\b|\son[a-z]+\s*=|\ssrc\s*=', main, re.I):
@@ -142,7 +163,7 @@ def main(write=False):
     bottom = rest.split(END)[1]
     content = '\n'.join(cards[e.key] for e in ENTRIES)
     directory = '\n'.join(source_link(s) for s in DIRECTORY)
-    edits[file] = (top+BEGIN+'\n'+content+'\n</section>\n'
+    edits[file] = (top+BEGIN+'\n'+content+'\n</section>\n'+vote_panel()+
                    '<details id="directory"><summary>Search beyond TCM Way</summary>\n'
                    '<p>Choose a library or institution. Enter your own words there. Source links open in a new tab.</p>\n'
                    +directory+'\n</details>\n'+END+bottom)
