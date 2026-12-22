@@ -1,8 +1,11 @@
 """Regression tests for the static catalog. Fixtures never alter the checkout."""
+import os
+import runpy
 import shutil
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 import ask_ollie_catalog as catalog
 
 class CatalogTests(unittest.TestCase):
@@ -88,6 +91,13 @@ class CatalogTests(unittest.TestCase):
     def test_catalog_deleted_but_entry_remains(self):
         (self.site/catalog.CATALOG).unlink()
         self.reject("Dangling Ask Ollie entry")
+
+    def test_archive_via_cron_without_importable_scripts_package(self):
+        with patch.dict(os.environ, GITHUB_WORKSPACE=str(self.site)), \
+             patch.dict("sys.modules", {"scripts.ask_ollie_catalog": None}):
+            generator = runpy.run_path(str(catalog.ROOT / "regenerate-archive.py"))
+            archive = generator["generate_archive"]({}, {})
+        self.assertIn(catalog.render_archive_questions(), archive)
 
     def test_archive_route_drift(self):
         self.edit("archive.html", "/ask-ollie/#translation", "/ask-ollie/#counting")

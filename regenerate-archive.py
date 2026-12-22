@@ -281,10 +281,15 @@ ARCHIVE_TERMS = {
 
 def generate_archive(articles, cat_map, uncategorized=None):
     from html import escape, unescape
+    from pathlib import Path
+    from runpy import run_path
 
-    from scripts.ask_ollie_catalog import CATALOG, render_archive_questions
-
-    questions = render_archive_questions() if os.path.isfile(os.path.join(BLOG, CATALOG)) else ""
+    # The cron wrapper can resolve "scripts" to a different package.
+    source = Path(__file__).resolve().parent / "scripts" / "ask_ollie_catalog.py"
+    catalog = run_path(str(source))
+    questions = ""
+    if (Path(BLOG) / catalog["CATALOG"]).is_file():
+        questions = catalog["render_archive_questions"]()
     uncategorized = uncategorized or {}
     header = '''<!DOCTYPE html>
 <html lang="en">
