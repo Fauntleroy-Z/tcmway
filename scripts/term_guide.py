@@ -2,6 +2,8 @@
 from pathlib import Path
 from html import escape as esc
 import argparse
+import hashlib
+import json
 import re
 import xml.etree.ElementTree as ET
 from term_entries import DIRECTORY, ENTRIES
@@ -75,6 +77,33 @@ def patch_article(text, entries):
     return text
 
 
+def podcast_lookup(guide):
+    """Ship the same reviewed guide with the player, without an in-play request.
+
+    The frame is a build-time literal. Never interpolate reader text or URL
+    parameters into it. The lookup script passes selections as properties only.
+    """
+    css = '\n'.join((ROOT / name).read_text() for name in (
+        'css/mobile-accessibility.css', 'assets/journal/theme.css', 'css/terms.css'))
+    js = (ROOT / 'js/terms.js').read_text()
+    main = guide[guide.index('<main '):guide.index('</main>') + len('</main>')]
+    main = re.sub(r'<img\b[^>]*>', '', main)
+    if re.search(r'<(?:script|iframe|object|embed|link|style)\b|\son[a-z]+\s*=|\ssrc\s*=', main, re.I):
+        raise ValueError('Unexpected active content in podcast notes')
+    if re.search(r'</(?:script|style)', css + js, re.I):
+        raise ValueError('Unexpected closing tag in embedded assets')
+    doc = ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
+           '<meta name="viewport" content="width=device-width,initial-scale=1">'
+           '<meta name="referrer" content="no-referrer"><title>Words in context · TCM Way</title>'
+           '<style>' + css + '</style></head><body>' + main + '<script>' + js + '</script></body></html>')
+    lookup = (ROOT / 'js/term-lookup.js').read_text()
+    marker = "frame.src = '/terms/';"
+    if lookup.count(marker) != 1:
+        raise ValueError('Check the lookup frame initializer')
+    return ('// Generated from the public guide by scripts/term_guide.py. Do not edit.\n'
+            + lookup.replace(marker, 'frame.srcdoc = ' + json.dumps(doc, ensure_ascii=False) + ';'))
+
+
 def main(write=False):
     site = ROOT
     if len(ENTRIES)!=len(BY_KEY):
@@ -117,8 +146,16 @@ def main(write=False):
                    '<details id="directory"><summary>Search beyond TCM Way</summary>\n'
                    '<p>Choose a library or institution. Enter your own words there. Source links open in a new tab.</p>\n'
                    +directory+'\n</details>\n'+END+bottom)
+    player = site / 'podcast/index.html'
+    bundle = podcast_lookup(edits[file])
+    edits[site / 'js/podcast-term-lookup.js'] = bundle
+    version = hashlib.sha256(bundle.encode()).hexdigest()[:12]
+    edits[player], count = re.subn(r'/js/(?:podcast-)?term-lookup\.js\?v=[a-z0-9]+',
+                                   '/js/podcast-term-lookup.js?v=' + version, podcast)
+    if count != 1:
+        raise ValueError('Expected one podcast lookup script')
     for path,text in edits.items():
-        if path.read_text()!=text:
+        if not path.exists() or path.read_text()!=text:
             changed.append(path.relative_to(ROOT))
             if write:
                 path.write_text(text)

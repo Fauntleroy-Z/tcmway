@@ -9,6 +9,18 @@ class GuideTests(unittest.TestCase):
         with redirect_stdout(io.StringIO()):
             guide.main()
 
+    def test_podcast_needs_no_network_during_playback(self):
+        html = (guide.ROOT / 'terms/index.html').read_text()
+        bundle = guide.podcast_lookup(html)
+        self.assertIn('frame.srcdoc = ', bundle)
+        self.assertNotIn("frame.src = '/terms/'", bundle)
+        self.assertNotIn('srcdoc = selected', bundle)
+        self.assertEqual(bundle, (guide.ROOT / 'js/podcast-term-lookup.js').read_text())
+        for e in guide.ENTRIES:
+            self.assertIn(e.name, bundle)
+        with self.assertRaises(ValueError):
+            guide.podcast_lookup(html.replace('</main>', '<script src="/other"></script></main>'))
+
     def test_public_sources(self):
         for source in [*guide.DIRECTORY, *(s for entry in guide.ENTRIES for s in entry.refs)]:
             self.assertIn('rel="noopener noreferrer" target="_blank"',guide.source_link(source))
