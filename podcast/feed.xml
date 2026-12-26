@@ -12,7 +12,7 @@
   <description><![CDATA[Classical Chinese medicine, translated for the modern ear. No jargon. No mysticism. Just the real stuff — from the Huangdi Neijing to your morning coffee. Hosted by Ollie, a lifelong student of Chinese medicine who reads the classics so you don't have to. New episodes weekly.]]></description>
   <language>en-us</language>
   <copyright>© 2026 TCM Way</copyright>
-  <lastBuildDate>Thu, 24 Dec 2026 07:02:41 +0800</lastBuildDate>
+  <lastBuildDate>Sat, 26 Dec 2026 22:17:04 +0800</lastBuildDate>
   <generator>East &amp; Inner Studio</generator>
 
   <itunes:author>Ollie</itunes:author>
@@ -30,6 +30,20 @@
     <itunes:name>Ollie</itunes:name>
     <itunes:email>ollie@tcmway.net</itunes:email>
   </itunes:owner>
+
+  <!-- ===== EP30 ===== -->
+  <item>
+    <title><![CDATA[Ep30: Jin and Ye: Why Two Words for Body Fluids?]]></title>
+    <link>https://tcmway.net/posts/79-jin-and-ye.html</link>
+    <guid isPermaLink="true">https://tcmway.net/podcast/ep30.mp3</guid>
+    <pubDate>Sat, 26 Dec 2026 22:17:04 +0800</pubDate>
+    <description><![CDATA[A damp fingertip lifts the corner of a page. A knuckle bends. As he reads the Spiritual Pivot, Ollie takes a red pencil and writes “outside” beside the passage about sweat and “inside” beside the one about joints. Listen for the detail that makes him reach for the eraser. Read the article: <a href="https://tcmway.net/posts/79-jin-and-ye.html">https://tcmway.net/posts/79-jin-and-ye.html</a> On the Apple Podcasts website, select “Episode Webpage”.]]></description>
+    <enclosure url="https://tcmway.net/podcast/ep30.mp3" length="19672365" type="audio/mpeg"/>
+    <itunes:duration>1229</itunes:duration>
+    <itunes:episode>30</itunes:episode>
+    <itunes:episodeType>full</itunes:episodeType>
+    <itunes:author>Ollie</itunes:author>
+  </item>
 
   <!-- ===== EP29 ===== -->
   <item>
