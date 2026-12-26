@@ -47,6 +47,7 @@ CATEGORIES = {
             "71-your-poop-is-a-morning-report",
             "72-the-kidney-essence-bank",
             "73-at-the-wrist-tcm-pulse-reading",
+            "81-listening-and-smelling",
             "74-minor-snow",
             "78-major-snow", "79-jin-and-ye", "80-dongzhi",
             "75-the-six-channels-are-not-a-disease-timeline",
