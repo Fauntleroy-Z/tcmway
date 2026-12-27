@@ -130,5 +130,10 @@
   });
   window.addEventListener('pageshow', filter);
   filter();
+  // Unlock only after filtering and all handlers are ready. A failed script
+  // leaves the static archive and guide usable, with no moving controls.
+  if (input.dataset.hint) input.placeholder = input.dataset.hint;
+  input.disabled = topic.disabled = false;
+  panel.removeAttribute('inert');
   panel.hidden = false;
 })();

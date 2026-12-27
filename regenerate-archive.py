@@ -300,8 +300,6 @@ def generate_archive(articles, cat_map, uncategorized=None):
     header = '''<!DOCTYPE html>
 <html lang="en">
 <head>
-<script defer src="/js/tcm-measure.js?v=20261220" data-site-tag="G-G9S528TPWH"></script>
-
 <meta charset="UTF-8">
 <link rel="icon" type="image/png" sizes="32x32" href="/images/brand/favicon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -317,33 +315,35 @@ def generate_archive(articles, cat_map, uncategorized=None):
 <link rel="canonical" href="https://tcmway.net/archive.html">
 <link rel="alternate" type="application/rss+xml" title="TCM Way RSS Feed" href="https://tcmway.net/rss.xml">
 <link rel="stylesheet" href="/assets/journal/theme.css">
-<link rel="stylesheet" href="/assets/journal/archive.css?v=20261227">
-<script defer src="/js/reader-events.js?v=20261222-r1"></script>
-<script defer src="/js/terms.js?v=20261227"></script>
-<script defer src="/js/archive-search.js?v=20261227"></script>
+<link rel="stylesheet" href="/assets/journal/archive.css?v=20261227-m1">
+<noscript><style>.archive-library .archive-filters { display: none; }</style></noscript>
 <link rel="stylesheet" href="/css/term-lookup.css?v=1">
-<script defer src="/js/term-lookup.js?v=1"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"TCM Way","url":"https://tcmway.net/","description":"Ancient wisdom, modern life — classical Chinese medicine translated for the modern mind."},{"@type":"Organization","name":"TCM Way","url":"https://tcmway.net/","logo":"https://tcmway.net/images/brand/logo-tcmway-header.png"}]}
 </script>
 <link rel="stylesheet" href="/css/mobile-accessibility.css?v=20261128-skip-link">
 <link rel="stylesheet" href="/assets/journal/brand-restoration.css?v=20261213">
+<script defer src="/js/terms.js?v=20261227" fetchpriority="high"></script>
+<script defer src="/js/archive-search.js?v=20261227-m1" fetchpriority="high"></script>
+<script defer src="/js/tcm-measure.js?v=20261220" data-site-tag="G-G9S528TPWH"></script>
+<script defer src="/js/reader-events.js?v=20261222-r1"></script>
+<script defer src="/js/term-lookup.js?v=1"></script>
 <script defer src="/js/app-navigation.js?v=20261220-r1"></script>
 </head>
 <body>
 <a class="tcm-skip" href="#main-content">Skip to content</a>
 <header class="tcm-masthead"><div class="tcm-shell">
 <div class="tcm-topline"><a class="tcm-wordmark" href="/" aria-label="TCM Way home"><img src="/images/brand/logo-tcmway-header.png" width="300" height="300" alt="TCM Way — hand-drawn yin-yang pendant and brush lettering"></a>
-<nav class="tcm-navigation" aria-label="Primary"><a href="/archive.html" aria-current="page">Archive</a><a href="/start-here.html">Start Here</a><a href="/podcast/">Podcast</a><a href="/about.html"><img width="26" height="26" src="/images/ollie-mini-80.png" alt=""> About</a></nav></div></div></header>
+<nav class="tcm-navigation" aria-label="Primary"><a href="/archive.html" aria-current="page">Archive</a><a href="/start-here.html">Start Here</a><a href="/podcast/">Podcast</a><a href="/about.html"><img width="26" height="26" loading="lazy" src="/images/ollie-mini-80.png" alt=""> About</a></nav></div></div></header>
 
 <main id="main-content" class="archive-library" tabindex="-1">
 <h1>Article archive</h1>
-<div id="archive-filters" class="archive-filters" role="search" aria-label="Archive search" hidden>
+<div id="archive-filters" class="archive-filters" role="search" aria-label="Archive search" inert>
   <label>Search articles, questions and terms
-    <input id="archive-search" type="search" placeholder="Try qi, 81 petals or #76" autocomplete="off" spellcheck="false" autocapitalize="off" aria-controls="archive-results archive-questions">
+    <input id="archive-search" type="search" disabled placeholder="Browse all articles below" data-hint="Try qi, 81 petals or #76" autocomplete="off" spellcheck="false" autocapitalize="off" aria-controls="archive-results archive-questions">
   </label>
   <label>Topic
-    <select id="archive-topic" aria-controls="archive-results archive-questions">
+    <select id="archive-topic" disabled aria-controls="archive-results archive-questions">
       <option value="">All topics</option>
 '''
     groups = [(key, info["name"], sorted(cat_map[key]))

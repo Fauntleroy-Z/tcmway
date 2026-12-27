@@ -39,7 +39,9 @@
   border-color: var(--ink);
   font-weight: 600;
 }
-.archive-filters button:hover { color: var(--ink); background: var(--lime); }
+/* The first paint uses the final grid, including wrapped labels on narrow phones. */
+.archive-filters[inert] :is(input, select, button) { opacity: .7; cursor: default; }
+.archive-filters:not([inert]) button:hover { color: var(--ink); background: var(--lime); }
 .archive-status { margin: 14px 0 0; font-size: 15px; color: var(--quiet); }
 .archive-empty { padding-top: 24px; border-top: 1px solid var(--rule); }
 .archive-group { margin-top: 34px; }
