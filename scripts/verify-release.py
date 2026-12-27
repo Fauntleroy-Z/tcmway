@@ -245,6 +245,8 @@ def release(site, manifest):
     if alias.is_symlink():
         alias.unlink()
     shutil.copyfile(site / "rss.xml", alias)  # Also handles checkouts with core.symlinks=false.
+    # Only the isolated Pages output is packed. Source HTML, indexes and writeback stay separate.
+    subprocess.run([sys.executable, "-B", str(SOURCE / "scripts/library_pack.py"), str(site)], check=True)
     validate_package(site)
     subprocess.run([sys.executable, "-B", str(SOURCE / "scripts/ask_ollie_catalog.py"), str(site)], check=True)
     manifest.write_text("".join(f"{name}\n" for name in outputs), encoding="utf-8")

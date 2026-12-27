@@ -8,9 +8,9 @@
 <link rel="icon" href="/images/brand/favicon.png">
 <link rel="stylesheet" href="/css/mobile-accessibility.css?v=20261118-a11y">
 <link rel="stylesheet" href="/assets/journal/theme.css">
-<link rel="stylesheet" href="/css/library.css?v=20261221-1b">
+<link rel="stylesheet" href="/css/library.css?v=20261227-c1">
 <link rel="stylesheet" href="/css/ask-ollie.css?v=20261221">
-<script defer src="/js/library.js?v=20261220-r1"></script>
+<script defer src="/js/library.js?v=20261227-c1"></script>
 <script defer src="/js/ollie-winter.js?v=20261221-1b"></script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TCM Way">
@@ -21,7 +21,13 @@
 <script defer src="/js/app-navigation.js?v=20261220-r1"></script>
 </head>
 <body class="shelf">
+<script>
+if (location.pathname === '/library/' && location.search === '?retry=1') {
+  try { history.replaceState(history.state, '', location.pathname + location.hash); } catch (_) {}
+}
+</script>
 <aside id="install-tip" hidden style="padding:10px 20px;background:#254b3e;color:white;font:15px/1.5 system-ui">On iPhone, use Safari’s Share menu and Add to Home Screen to open TCM Way as a web app. Safari and the Home Screen app keep separate libraries. Save where you plan to read.</aside>
+<script>if (!(navigator.standalone || matchMedia("(display-mode: standalone)").matches)) document.getElementById("install-tip").hidden=false;</script>
 <a class="tcm-skip" href="#main-content">Skip to content</a>
 <header class="shelf-head"><div class="wrap">
 <a href="/" aria-label="TCM Way home"><img width="88" height="88" alt="TCM Way" src="/images/brand/logo-tcmway-header.png"></a>
@@ -35,6 +41,11 @@
 <img width="122" height="122" src="/images/ollie-corner/ollie-gold.png" srcset="/images/mobile/ollie-210.webp" decoding="async" alt="Ollie wearing his pendant">
 </section>
 <noscript>Turn on JavaScript to save your place. You can still read both stories below.</noscript>
+<section id="resume-list" aria-label="Continue reading" hidden>
+<h2>Continue reading</h2>
+<a data-continue="78" href="/posts/78-major-snow.html#resume-reading" hidden><span>Major Snow</span><span class="resume-percent"></span></a>
+<a data-continue="80" href="/posts/80-dongzhi.html#resume-reading" hidden><span>Winter Solstice</span><span class="resume-percent"></span></a>
+</section>
 <details id="winter-shelf" class="winter-shelf" open>
 <summary>
   <span class="winter-heading"><span class="winter-title">My winter chart</span><span id="winter-year">Nine nines</span></span>
@@ -93,6 +104,5 @@
 <p>Export a JSON copy for your records, or clear these items. This copy cannot be imported here. This leaves your winter chart, other players and analytics preference alone.</p>
 <div class="book-actions"><button id="export">Export JSON</button><button id="clear">Clear library</button><button id="close" class="pill">Close</button></div>
 </dialog>
-<script>if (!(navigator.standalone || matchMedia("(display-mode: standalone)").matches)) document.getElementById("install-tip").hidden=false;</script>
 </body>
 </html>
