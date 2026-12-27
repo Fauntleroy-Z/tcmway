@@ -17,6 +17,52 @@
   const fold = value => tidy(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'');
   const compact = s => s.replaceAll(' ','');
 
+  function match(query, node) {
+    if (!query) return true;
+    const words = forms.get(node);
+    // Tone marks remain meaningful when supplied. Unmarked "qi" is ambiguous.
+    if (query === 'qi') return node.id === 'qi' || node.id === 'extraordinary';
+    if (query === 'qí') return node.id === 'extraordinary';
+    const term = compact(query);
+    if (fold(query)!==query) return words.some(w=>compact(w)===term);
+    return words.some(w=>compact(fold(w))===term);
+  }
+  function queryFor(value) {
+    const raw = tidy(value.replace(/^[“‘(\s]+|[)”’;,\s]+$/g,''));
+    return raw.replace(/^what (?:is|are) (?:the )?/,'').replace(/^what does (.+) mean$/,'$1');
+  }
+
+  // The archive has a compact list of public forms, not the definitions.
+  // Use the same tone and ambiguity rules as the guide. Only label exact hits.
+  const archive = document.querySelector('.archive-library a[data-term-lookup]');
+  const termData = byId('archive-results')?.dataset.termIndex;
+  if (archive && termData) {
+    archive.id = 'archive-term';
+    byId('archive-search').setAttribute('aria-controls', 'archive-results archive-questions archive-term');
+    const index = JSON.parse(termData).map(([id, name, han, reading, aliases, article]) => {
+      const row = {id, name, article};
+      forms.set(row, [name, han, reading, ...aliases.split('|')].map(tidy));
+      return row;
+    });
+    const original = archive.textContent;
+    archive.showTerms = (value, showLabel) => {
+      const query = value.length <= 96 && queryFor(value);
+      const hits = query ? index.filter(entry => match(query, entry)) : [];
+      const names = showLabel ? hits : [];
+      const label = names.map(entry => entry.name).join(' · ');
+      const caption = names.length === 1 ? 'Look up ' + label + ' →' :
+        names.length ? 'Compare ' + label + ' →' : original;
+      if (archive.textContent !== caption) archive.textContent = caption;
+      archive.classList.toggle('term-hit', names.length > 0);
+      // A separate tab receives at most one fixed, public entry ID.
+      const href = names.length === 1 ? '/terms/#' + names[0].id : '/terms/';
+      if (archive.getAttribute('href') !== href) archive.setAttribute('href', href);
+      return hits.map(entry => entry.article);
+    };
+    return;
+  }
+  if (!input) return;
+
   if (frame) {
     document.body.classList.add('embedded');
     for (const a of document.querySelectorAll('a[href^="/"]')) {
@@ -28,16 +74,6 @@
     const formsForNode = [node.querySelector('.entry-name').textContent, node.querySelector('[lang]').textContent,
       node.querySelector('.reading').textContent.split('·')[1], ...node.dataset.aliases.split('|')];
     forms.set(node,formsForNode.map(tidy));
-  }
-  function match(query, node) {
-    if (!query) return true;
-    const words = forms.get(node);
-    // Tone marks remain meaningful when supplied. Unmarked "qi" is ambiguous.
-    if (query === 'qi') return node.id === 'qi' || node.id === 'extraordinary';
-    if (query === 'qí') return node.id === 'extraordinary';
-    const term = compact(query);
-    if (fold(query)!==query) return words.some(w=>compact(w)===term);
-    return words.some(w=>compact(fold(w))===term);
   }
   // Free text stays here. Only editorial keys cross the feedback boundary.
   function voteChoices(query, matches, exact) {
@@ -51,8 +87,7 @@
     return matches.length ? [] : ['unlisted'];
   }
   function filter(auto = false) {
-    const raw = tidy(input.value.replace(/^[“‘(\s]+|[)”’;,\s]+$/g,''));
-    const query = raw.replace(/^what (?:is|are) (?:the )?/,'').replace(/^what does (.+) mean$/,'$1');
+    const query = queryFor(input.value);
     const eligible = entries.filter(node=>group==='All'||group===node.dataset.group);
     let matches = eligible.filter(node=>match(query,node));
     const exact = matches.length>0;
@@ -129,7 +164,7 @@
   if (frame?.termSelection) {
     input.value = frame.termSelection;
     delete frame.termSelection;
-  } else if (fromArchive?.value) input.value=fromArchive.value.slice(0,input.maxLength);
+  } else if (fromArchive?.value && fromArchive.value.length <= input.maxLength) input.value=fromArchive.value;
   filter(true);
   if (frame && !input.value) showEntry(frame.dataset.entry,false);
   else if (!frame) {

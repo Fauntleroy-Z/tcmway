@@ -76,6 +76,17 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Internal"):
             gate.validate_package(self.site)
 
+    def test_private_directories_even_for_public_file_types(self):
+        for relative in (".hermes/image.png", ".workbuddy/state.json", "podcast/scripts/ep31-clean.txt",
+                         "staging/page.html", "_preview/preview.html", "scripts/data.json", ".git/config"):
+            with self.subTest(relative=relative):
+                candidate = self.site / relative
+                candidate.parent.mkdir(parents=True, exist_ok=True)
+                candidate.write_text("fixture")
+                with self.assertRaisesRegex(ValueError, "Internal directory"):
+                    gate.validate_package(self.site)
+                candidate.unlink()
+
     def test_writeback_is_narrow(self):
         before = {"rss.xml": "old"}
         self.assertEqual(gate.changes(before, {"rss.xml": "new"}), ["rss.xml"])

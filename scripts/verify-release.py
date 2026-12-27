@@ -174,7 +174,8 @@ def rebuild(site, work, posts):
         target = work / name
         target.parent.mkdir(exist_ok=True, parents=True)
         shutil.copyfile((site if name in GENERATED else SOURCE) / name, target)
-    shutil.copyfile(SOURCE / "scripts/ask_ollie_catalog.py", work / "scripts/ask_ollie_catalog.py")
+    for module in ("ask_ollie_catalog.py", "term_entries.py"):
+        shutil.copyfile(SOURCE / "scripts" / module, work / "scripts" / module)
     guide = Path("ask-ollie/index.html")
     if (site / guide).is_file():
         (work / guide.parent).mkdir()
@@ -204,6 +205,10 @@ def validate_package(site, *, check_size=True):
         require(not path.is_symlink(), f"Unexpected staged link: {path}")
         if not path.is_file():
             continue
+        relative = path.relative_to(site)
+        require(not {".hermes", ".workbuddy", ".git", "scripts", "staging", "_preview"}.intersection(
+                    part.casefold() for part in relative.parts[:-1]),
+                f"Internal directory staged: {relative}")
         require(path.suffix.lower() not in {".py", ".md", ".zip"} and path.name != ".git",
                 f"Internal file staged: {path.name}")
         total += path.stat().st_size

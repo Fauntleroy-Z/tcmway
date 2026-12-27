@@ -288,6 +288,11 @@ def generate_archive(articles, cat_map, uncategorized=None):
     # The cron wrapper can resolve "scripts" to a different package.
     source = Path(__file__).resolve().parent / "scripts" / "ask_ollie_catalog.py"
     catalog = run_path(str(source))
+    # Ship only fixed lookup forms. Definitions and source lists stay in the guide.
+    entries = run_path(str(source.with_name("term_entries.py")))["ENTRIES"]
+    term_index = escape(json.dumps(
+        [[e.key, e.name, e.han, e.reading, e.aliases, e.post.lstrip("0")] for e in entries],
+        ensure_ascii=False, separators=(",", ":")))
     questions = ""
     if (Path(BLOG) / catalog["CATALOG"]).is_file():
         questions = catalog["render_archive_questions"]()
@@ -312,9 +317,10 @@ def generate_archive(articles, cat_map, uncategorized=None):
 <link rel="canonical" href="https://tcmway.net/archive.html">
 <link rel="alternate" type="application/rss+xml" title="TCM Way RSS Feed" href="https://tcmway.net/rss.xml">
 <link rel="stylesheet" href="/assets/journal/theme.css">
-<link rel="stylesheet" href="/assets/journal/archive.css?v=20261221-2b">
+<link rel="stylesheet" href="/assets/journal/archive.css?v=20261227">
 <script defer src="/js/reader-events.js?v=20261222-r1"></script>
-<script defer src="/js/archive-search.js?v=20261221-2b"></script>
+<script defer src="/js/terms.js?v=20261227"></script>
+<script defer src="/js/archive-search.js?v=20261227"></script>
 <link rel="stylesheet" href="/css/term-lookup.css?v=1">
 <script defer src="/js/term-lookup.js?v=1"></script>
 <script type="application/ld+json">
@@ -332,9 +338,9 @@ def generate_archive(articles, cat_map, uncategorized=None):
 
 <main id="main-content" class="archive-library" tabindex="-1">
 <h1>Article archive</h1>
-<div id="archive-filters" class="archive-filters" role="search" aria-label="Articles" hidden>
-  <label>Search articles and questions
-    <input id="archive-search" type="search" placeholder="Try 81 petals, Daxue or #76" autocomplete="off" spellcheck="false" aria-controls="archive-results archive-questions">
+<div id="archive-filters" class="archive-filters" role="search" aria-label="Archive search" hidden>
+  <label>Search articles, questions and terms
+    <input id="archive-search" type="search" placeholder="Try qi, 81 petals or #76" autocomplete="off" spellcheck="false" autocapitalize="off" aria-controls="archive-results archive-questions">
   </label>
   <label>Topic
     <select id="archive-topic" aria-controls="archive-results archive-questions">
@@ -354,7 +360,7 @@ def generate_archive(articles, cat_map, uncategorized=None):
 <p id="archive-count" class="archive-status" role="status" aria-live="polite" aria-atomic="true">{len(articles)} articles</p>
 {questions}
 <p id="archive-empty" class="archive-empty" hidden>No matches. Try a broader keyword such as “sleep” or choose All topics.</p>
-<div id="archive-results">
+<div id="archive-results" data-term-index="{term_index}">
 '''
     body = ""
     for key, name, nums in groups:

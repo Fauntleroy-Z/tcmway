@@ -44,7 +44,7 @@ jobs:
         run: python3 scripts/mobile-a11y-migrate.py --check
 
       - name: Exercise release guardrails
-        run: python3 -B -m unittest discover -s scripts -p test_verify_release.py -v
+        run: python3 -B -m unittest discover -s scripts -p 'test*.py' -v
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

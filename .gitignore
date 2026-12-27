@@ -13,7 +13,11 @@ podcast/gen_*.py
 podcast/post_process.py
 podcast/mix_bgm.py
 podcast/fix_pauses.py
-podcast/scripts/*review*
+# Keep future drafts, transcripts and internal notes out of the public tree.
+# Git ignore rules do not untrack existing files.
+/podcast/scripts/
+/.workbuddy/
+/.topic-pool.md
 
 # 未确认发布暂存区（禁止提交；推送前必须移入 posts/ 并经主人确认）
 staging/

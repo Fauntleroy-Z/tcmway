@@ -1,5 +1,9 @@
 """Check routes and the public-only search surface against the source checkout."""
 import io
+import html
+import json
+import re
+import runpy
 from contextlib import redirect_stdout
 import unittest
 import term_guide as guide
@@ -59,6 +63,34 @@ class GuideTests(unittest.TestCase):
         changed=guide.patch_article(text,[])
         self.assertEqual(guide.patch_article(changed,[]),changed)
         self.assertEqual(changed.count('data-term-lookup'),1)
+
+    def test_asset_order_and_duplicates(self):
+        html = '<head>' + guide.ASSETS + '<style></style></head><div class="reader-tools"></div>'
+        ready = guide.patch_article(html, [])
+        self.assertIn(guide.ASSETS + '<style>', ready)
+        self.assertEqual(guide.patch_article(ready, []), ready)
+        for invalid in (ready.replace(guide.CSS, ''), ready + guide.SCRIPT, ready.replace(guide.ASSETS, '') + guide.ASSETS):
+            with self.assertRaisesRegex(ValueError, 'assets'):
+                guide.patch_article(invalid, [])
+
+    def test_archive_projects_only_public_forms(self):
+        # Check the generator as well as the committed page. No definitions,
+        # questions, votes, URLs or external sources belong in the search hint.
+        expected = [[e.key, e.name, e.han, e.reading, e.aliases, e.post.lstrip("0")]
+                    for e in guide.ENTRIES]
+        generator = runpy.run_path(str(guide.ROOT / 'regenerate-archive.py'))
+        for page in ((guide.ROOT/'archive.html').read_text(), generator['generate_archive']({}, {})):
+            indexes = re.findall(r'data-term-index="([^"]*)"', page)
+            self.assertEqual(len(indexes), 1)
+            self.assertEqual(json.loads(html.unescape(indexes[0])), expected)
+            self.assertLess(page.index('/js/terms.js?'), page.index('/js/archive-search.js?'))
+
+    def test_latest_episode_pairs(self):
+        for key, episode in [('dongzhi', '29'), ('fluids', '30')]:
+            self.assertEqual(guide.BY_KEY[key].episode, episode)
+            guide_html = (guide.ROOT/'terms/index.html').read_text()
+            entry = guide_html.split('class="entry" id="'+key+'"')[1].split('</details>')[0]
+            self.assertIn('href="/podcast/#ep'+episode+'"', entry)
 
     def test_explicit_feedback_only(self):
         panel = guide.vote_panel()

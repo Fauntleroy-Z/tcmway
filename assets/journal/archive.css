@@ -123,3 +123,21 @@
 #archive-questions a::after { content: "→"; }
 #archive-questions a:hover { text-decoration: underline; text-underline-offset: 4px; }
 #archive-questions a:focus-visible { outline: 3px solid #80441f; outline-offset: 2px; }
+
+/* Keep the existing guide control in place when the archive finds a term. */
+.archive-library #archive-term.term-hit {
+  box-sizing: border-box;
+  padding: 10px 14px;
+  max-width: 100%;
+  margin: 6px 0;
+  border: 1px solid #94ada1;
+  border-radius: 5px;
+  background: #eaf2e9;
+  font-size: 16px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.archive-library #archive-term.term-hit:is(:focus-visible, :hover) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

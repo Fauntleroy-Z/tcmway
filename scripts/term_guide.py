@@ -57,9 +57,18 @@ def render(entry, post, anchor):
 def patch_article(text, entries):
     """Only toolbar links and heading IDs. Keep both existing article templates intact."""
     text = re.sub(r'<a data-term-lookup(?: class="article-episode")? href="/terms/[^"]*">Look up a term</a>', '', text)
-    text = text.replace(ASSETS, '')
+    # Templates can legitimately add styles or structured data after our assets.
+    # Never move an intact pair or silently duplicate malformed/partial markup.
+    if text.count('</head>') != 1:
+        raise ValueError('Expected one document head')
+    head = text.split('</head>', 1)[0]
+    if '/js/term-lookup.js' in text or '/css/term-lookup.css' in text:
+        if (ASSETS not in head or text.count('/js/term-lookup.js') != 1
+                or text.count('/css/term-lookup.css') != 1):
+            raise ValueError('Check duplicate or incomplete term lookup assets')
+    else:
+        text = text.replace('</head>', ASSETS + '</head>', 1)
     text = text.replace('/js/reader-events.js?v=20261220-r1', '/js/reader-events.js?v=20261222-r1')
-    text = text.replace('</head>', ASSETS + '</head>', 1)
     key = '#' + entries[0].key if entries else ''
     special = 'data-reading-controls' in text
     extra = ' class="article-episode"' if special else ''
@@ -152,9 +161,14 @@ def main(write=False):
             if not e.heading.startswith('#') and f'id="{anchor}">{e.heading}</h' not in text:
                 raise ValueError(f'Changed heading for {e.key}')
             if e.episode:
-                segment = podcast.split(f'class="episode" id="ep{e.episode}">')[-1].split('class="episode"')[0]
+                marker = f'class="episode" id="ep{e.episode}">'
+                if podcast.count(marker) != 1:
+                    raise ValueError(f'Expected a unique episode for {e.key}')
+                segment = podcast.split(marker)[1].split('class="episode"')[0]
                 if f'href="/posts/{path.name}"' not in segment or not re.search(rf'src="ep{e.episode}\.mp3(?:\?[^"]*)?"',segment):
                     raise ValueError(f'Check podcast route for {e.key}')
+                if e.key in ('dongzhi', 'fluids') and f'data-term-lookup href="/terms/#{e.key}"' not in segment:
+                    raise ValueError(f'Missing return route for {e.key}')
             if e.ask and f'data-question="{e.ask}"' not in ask:
                 raise ValueError(f'Check question for {e.key}')
             cards[e.key] = render(e,path.name,anchor)
