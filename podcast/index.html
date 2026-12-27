@@ -4,6 +4,19 @@
 <script defer src="/js/tcm-measure.js?v=20261220" data-site-tag="G-G9S528TPWH"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  // Use the same script as the episode 26 page. No MP3 is loaded at install.
+  try {
+    if (window.isSecureContext && 'serviceWorker' in navigator &&
+        ['/podcast/', '/podcast/index.html'].includes(location.pathname)) {
+      const workers = navigator.serviceWorker;
+      const url = new URL('/podcast/ep26-range.js', location.origin).href;
+      if (!workers.controller || workers.controller.scriptURL === url) {
+        workers.register(url, {scope: '/podcast/', updateViaCache: 'none'}).catch(() => {});
+      }
+    }
+  } catch { /* Native controls work without service workers. */ }
+</script>
 <title>East &amp; Inner with Ollie — Podcast</title>
 <link rel="canonical" href="https://tcmway.net/podcast/">
 <link rel="icon" type="image/png" sizes="32x32" href="/images/brand/favicon.png">
@@ -25,7 +38,7 @@
 <link rel="stylesheet" href="/assets/journal/theme.css">
 <link rel="stylesheet" href="/assets/journal/brand-restoration.css">
 <link rel="stylesheet" href="/css/catalog-resume.css?v=20261220">
-<script defer src="/js/catalog-resume.js?v=20261220-r1"></script>
+<script defer src="/js/catalog-resume.js?v=20261227-a1"></script>
 <script defer src="/js/reader-events.js?v=20261222-r1"></script>
 <script defer src="/js/app-navigation.js?v=20261220-r1"></script>
 <link rel="stylesheet" href="/css/term-lookup.css?v=1">

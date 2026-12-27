@@ -1,5 +1,5 @@
 // Catalog positions stay in the current tab unless the listener saves Major Snow.
-// Read existing episode metadata without preloading the 28 MP3s.
+// Read existing episode metadata without preloading any MP3s.
 (() => {
   const durableKey = 'tcmway.catalog.ep28.v1';
   const majorSnow = 'https://tcmway.net/podcast/ep28.mp3';
@@ -57,6 +57,7 @@
 
     let saved = 0, durable = false, played = false, storageFailed = false;
     let expected = '', pendingPlay = false;
+    let attempt = null;
     function readDevice() {
       if (!eligible) return null;
       try {
@@ -76,13 +77,18 @@
 
     function render(message) {
       group.hidden = !eligible && !saved && !message;
-      resume.hidden = !saved || !audio.paused;
-      resume.textContent = 'Resume at ' + stamp(saved);
+      resume.hidden = !saved || (!attempt && !audio.paused);
+      resume.textContent = attempt ? 'Cancel' : 'Resume at ' + stamp(saved);
       resume.setAttribute('aria-label', resume.textContent + ', episode ' + card.id.slice(2));
       clear.hidden = !saved;
       if (save) {
         save.hidden = durable;
         save.disabled = !saved && !(played && valid(audio.currentTime));
+      }
+      if (attempt) {
+        status.textContent = attempt.slow ? 'Still loading. Cancel to retry at ' + stamp(saved) + '.'
+          : 'Resuming at ' + stamp(saved) + '…';
+        return;
       }
       status.textContent = message || (durable ? 'Saved in this browser until you finish or clear it.'
         : storageFailed ? 'Storage is unavailable. You can still use the player.'
@@ -102,7 +108,20 @@
       render();
     }
 
+    function finishAttempt(cancel) {
+      if (!attempt) return;
+      clearTimeout(attempt.timer);
+      attempt = null;
+      if (cancel) {
+        pendingPlay = played = false;
+        audio.dispatchEvent(new Event('tcm:resume-cancel'));
+        if (!audio.paused) audio.pause();
+        if (!audio.ended && audio.networkState === audio.NETWORK_LOADING) audio.load();
+      }
+    }
+
     function forget(removeDevice) {
+      finishAttempt(true);
       played = pendingPlay = false;
       try {
         if (eligible && removeDevice) localStorage.removeItem(durableKey);
@@ -120,6 +139,7 @@
     function syncDevice() {
       const item = readDevice();
       if (identity(item) === expected) return true;
+      finishAttempt(true);
       // Invalidate an older playback session before any pause, exit or end
       // handler can replace the new device position.
       played = pendingPlay = false;
@@ -132,6 +152,7 @@
     }
 
     function remember(explicit = false) {
+      confirmProgress();
       if (!explicit && (!played || audio.seeking || audio.error)) return;
       if (eligible && !syncDevice()) return;
       const seconds = explicit && !played ? saved : audio.currentTime;
@@ -158,20 +179,37 @@
       }
     }
 
+    function unavailable() {
+      finishAttempt(true);
+      render(saved ? 'Playback stopped. Try again at ' + stamp(saved) + '.' : 'Try the audio player again.');
+    }
+
     resume.addEventListener('click', () => {
-      const failed = () => {
-        audio.dispatchEvent(new Event('tcm:resume-cancel'));
-        render('Could not resume. Try the player at ' + stamp(saved) + '.');
-      };
-      if (eligible) syncDevice();
+      if (attempt) {
+        finishAttempt(true);
+        render('Your place is still at ' + stamp(saved) + '.');
+        return;
+      }
+      if (eligible && !syncDevice()) return;
       if (!saved) return;
+      const current = attempt = {slow: false};
+      current.timer = setTimeout(() => {
+        if (attempt !== current) return;
+        current.slow = true;
+        render();
+      }, 6000);
+      render();
       try {
-        // Before metadata, currentTime sets the native default playback start.
+        // Start in the click handler, including on iOS. Never wait for a worker,
+        // autoplay on entry, or replace a stored position on a failed start.
+        if (audio.error || audio.ended || audio.networkState === audio.NETWORK_NO_SOURCE) audio.load();
         audio.currentTime = saved;
         audio.dispatchEvent(new Event('tcm:resume-request'));
-        audio.play().catch(failed);
-      } catch { failed(); }
+        audio.play().catch(() => { if (attempt === current) unavailable(); });
+      } catch { unavailable(); }
     });
+    // A failed <source> need not set audio.error or reject play().
+    audio.addEventListener('error', () => { if (attempt) unavailable(); }, true);
     clear.addEventListener('click', () => forget(durable));
     if (save) {
       save.addEventListener('click', () => remember(true));
@@ -190,30 +228,63 @@
       for (const other of document.querySelectorAll('.episode audio')) {
         if (other !== audio && !other.paused) other.pause();
       }
-      if (eligible) {
-        syncDevice();
-        try {
-          // Claim the current device bookmark for this newly started playback.
-          // Its time stays unchanged until actual playback has occurred.
-          if (durable) writeDevice(saved,readDevice());
-        } catch { storageFailed = true; }
-      }
+      if (eligible && !syncDevice()) return;
       pendingPlay = true;
     });
-    audio.addEventListener('playing', () => {
-      if (pendingPlay) { played = true; pendingPlay = false; }
+    function started() {
+      if (eligible && !syncDevice()) return;
+      finishAttempt(false);
+      if (pendingPlay) {
+        // Claim the device bookmark only after a successful start.
+        try {
+          if (durable) writeDevice(saved, readDevice());
+        } catch { storageFailed = true; }
+        played = true;
+        pendingPlay = false;
+      }
       render();
+    }
+    // WebKit may signal 'playing' before the requested bytes arrive. Keep
+    // Cancel available until the media clock actually advances.
+    function confirmProgress() {
+      if (attempt && Number.isFinite(attempt.from) && !audio.seeking && !audio.error &&
+          audio.currentTime > attempt.from + 0.04) started();
+    }
+    audio.addEventListener('playing', () => {
+      if (audio.paused) return;
+      if (attempt) attempt.from = audio.currentTime;
+      else started();
     });
+    audio.addEventListener('timeupdate', confirmProgress);
     audio.addEventListener('pause', () => {
-      if (!audio.ended) { remember(); played = pendingPlay = false; }
+      if (!audio.paused || audio.ended) return;
+      confirmProgress();
+      if (!attempt && !pendingPlay && !played) {
+        if (saved && resume.hidden) render(); // Updated by a different tab.
+        return;
+      }
+      finishAttempt(true);
+      if (played && !audio.seeking && !audio.error) remember();
+      else render();
+      played = pendingPlay = false;
     });
     audio.addEventListener('ended', () => {
-      if (played && (!eligible || syncDevice())) forget(durable);
+      if ((!played && !attempt) || !audio.ended || (eligible && !syncDevice())) return;
+      // A media interruption can also signal ended with a truncated duration.
+      // The catalog's verified seconds are independent of that transient value.
+      if (audio.currentTime >= duration - 2) forget(durable);
+      else {
+        played = pendingPlay = false;
+        unavailable();
+      }
     });
     card.addEventListener('click', event => {
       if (event.target.closest('a[href]')) remember();
     });
-    window.addEventListener('pagehide', () => remember());
+    window.addEventListener('pagehide', () => {
+      remember();
+      if (attempt) { finishAttempt(true); render(); }
+    });
     window.addEventListener('pageshow', () => { if (eligible) syncDevice(); else restore(); });
     document.addEventListener('visibilitychange', () => { if (document.hidden) remember(); });
     restore();
