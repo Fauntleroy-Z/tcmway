@@ -72,13 +72,16 @@
       start.textContent = 'Read from beginning';
       start.hidden = true;
       link.after(mark, start);
-      return {id, el, place, link, mark, start, description: place.textContent};
+      const shortcut = document.querySelector('[data-continue="' + id + '"]');
+      return {id, el, place, link, mark, start, shortcut, description: place.textContent};
     });
+    const shortcuts = byId('resume-list');
     const filters = [...document.querySelectorAll('[data-filter]')];
     function render() {
       try {
         let n = 0;
-        for (const {id, el, place, link, mark, start, description} of cards) {
+        let continuing = false;
+        for (const {id, el, place, link, mark, start, shortcut, description} of cards) {
           const data = read(id);
           const resume = data && data.point && data.percent > 0;
           if (data) n++;
@@ -89,9 +92,15 @@
           link.href = paths.get(id) + (resume ? '#resume-reading' : '');
           el.querySelector('h2 a').href = link.href;
           start.hidden = !resume;
+          if (shortcut) {
+            shortcut.hidden = !resume;
+            shortcut.querySelector('.resume-percent').textContent = resume ? data.percent + '% saved' : '';
+            if (resume) continuing = true;
+          }
           place.textContent = resume ? data.percent + '% through the story' :
             data ? 'Saved in this browser' : description;
         }
+        if (shortcuts) shortcuts.hidden = !continuing;
         const ep = audio();
         byId('audio28').hidden = onlySaved && !ep;
         byId('drop-audio').hidden = !ep;
@@ -104,6 +113,7 @@
         for (const f of filters) f.setAttribute('aria-pressed', String((f.dataset.filter === 'saved') === onlySaved));
       } catch (_) {
         status.textContent = unavailable;
+        if (shortcuts) shortcuts.hidden = true;
         for (const {el,mark,start} of cards) { el.hidden = false; mark.hidden = start.hidden = true; }
         byId('filters').hidden = byId('manage').hidden = true;
       }
@@ -206,10 +216,14 @@
     const initialHash = location.hash;
     let temporary = !!initialHash && !['#resume-reading','#start-reading'].includes(initialHash);
     let intentUntil = 0, moved = false, timer, current = null;
+    let pending = null;
     const offset = () => bar.offsetHeight + 24;
     const match = data => data && data.version === version &&
       points.find(row => row.section === data.section && row.point === data.point);
-    const clearHash = () => history.replaceState(history.state,'',location.pathname + location.search);
+    function clearHash() {
+      try { history.replaceState(history.state, '', location.pathname + location.search); }
+      catch (_) { /* A restricted history must not prevent reading. */ }
+    }
     function failed() {
       current = null;
       mark.hidden = resume.hidden = adopt.hidden = true;
@@ -275,24 +289,74 @@
         resume.hidden = true;
       } catch (_) { failed(); }
     }
-    function restore() {
+    // The fragment is the navigation request. An interrupted load must be able
+    // to replay it without writing a second, stale bookmark to browser storage.
+    function endJump(completed) {
+      if (!pending) return;
+      if (pending.manual) {
+        try { history.scrollRestoration = 'auto'; } catch (_) {}
+      }
+      if (completed && pending.hash === location.hash && pending.hash) clearHash();
+      pending = null;
+    }
+    function cancelJump() { endJump(true); }
+    function restore() { position(false); }
+    function position(start) {
       stopTracking();
       temporary = false;
-      clearHash();
       refresh();
-      const target = match(current);
-      if (!target) {
-        window.scrollTo(0,0);
-        note.textContent = current ? 'Story updated' : 'No saved place';
+      const target = start ? null : match(current);
+      if (!target && !start) {
+        clearHash();
+        if (!current || !current.point) window.scrollTo(0, 0);
+        if (!mark.hidden) note.textContent = current?.point ? 'Story updated' : 'No saved place';
         return;
       }
-      const el = target.el;
-      el.setAttribute('tabindex', '-1');
-      el.focus({preventScroll:true});
-      window.scrollBy(0,el.getBoundingClientRect().top - offset());
-      resume.hidden = true;
+
+      // WebKit can restore a native scroll offset after pageshow, on top of
+      // our jump. Own just this explicit fragment navigation, never Back.
+      const jump = pending = {hash: location.hash, manual: false};
+      if (jump.hash === '#resume-reading' || jump.hash === '#start-reading') {
+        try {
+          if (history.scrollRestoration === 'auto') {
+            history.scrollRestoration = 'manual';
+            jump.manual = true;
+          }
+        } catch (_) { /* Some private browsers restrict history. */ }
+      }
+      function align() {
+        if (pending !== jump || location.hash !== jump.hash) return false;
+        if (start) window.scrollTo(0, 0);
+        else {
+          // Measure the final toolbar, including wrapping on narrow screens.
+          resume.hidden = true;
+          const delta = target.el.getBoundingClientRect().top - offset();
+          if (Math.abs(delta) > 1) window.scrollTo(0, Math.round(window.scrollY + delta));
+        }
+        return true;
+      }
+      if (target) {
+        target.el.setAttribute('tabindex', '-1');
+        target.el.focus({preventScroll:true});
+      }
+      // Deferred scripts already have the document. Do not wait for unrelated
+      // images or audio. Recheck after native scroll restoration and late layout.
+      align();
+      function settle() {
+        requestAnimationFrame(() => {
+          if (!align()) return;
+          requestAnimationFrame(() => {
+            if (!align()) return;
+            if (start) remember(true);
+            cancelJump();
+          });
+        });
+      }
+      if (document.readyState === 'complete') settle();
+      else window.addEventListener('load', settle, {once:true});
     }
     function lookup() {
+      cancelJump();
       stopTracking();
       temporary = true;
       updateControls();
@@ -301,16 +365,12 @@
       if (!temporary) intentUntil = performance.now() + 2200;
     }
     refresh();
-    if (initialHash === '#resume-reading') {
-      clearHash();
-      window.addEventListener('load', () => requestAnimationFrame(restore), {once:true});
-    } else if (initialHash === '#start-reading') {
-      clearHash();
-      window.addEventListener('load', () => {
-        stopTracking();
-        window.scrollTo(0,0);
-        remember(true);
-      }, {once:true});
+    if (initialHash === '#resume-reading' || initialHash === '#start-reading') {
+      position(initialHash === '#start-reading');
+    }
+    // Once the reader takes over, late assets must never pull them back.
+    for (const name of ['pointerdown','touchmove','wheel','click']) {
+      window.addEventListener(name, cancelJump, {capture:true, passive:true});
     }
     document.addEventListener('click', event => {
       const link = event.target.closest?.('a[href]');
@@ -324,7 +384,10 @@
     for (const name of ['touchmove','wheel']) window.addEventListener(name, arm, {passive:true});
     window.addEventListener('keydown', event => {
       if (['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(event.key) &&
-          !event.target.closest('button,a,input,select,textarea,[contenteditable]')) arm();
+          !event.target.closest('button,a,input,select,textarea,[contenteditable]')) {
+        cancelJump();
+        arm();
+      }
     });
     window.addEventListener('scroll', () => {
       if (temporary) {
@@ -337,16 +400,17 @@
       timer = setTimeout(() => remember(),120);
     },{passive:true});
     shelf.addEventListener('click', () => remember());
-    window.addEventListener('pagehide', () => { remember(); stopTracking(); });
+    window.addEventListener('pagehide', () => { endJump(false); remember(); stopTracking(); });
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) { remember(); stopTracking(); }
     });
     window.addEventListener('pageshow', event => {
       if (event.persisted) stopTracking();
       refresh();
+      if (pending && match(current)) resume.hidden = true;
     });
     window.addEventListener('storage', e => {
-      if (!e.key || e.key === key(story)) { stopTracking(); refresh(); }
+      if (!e.key || e.key === key(story)) { cancelJump(); stopTracking(); refresh(); }
     });
   }
   if (onShelf) library();
