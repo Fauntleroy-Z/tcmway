@@ -202,7 +202,10 @@
       try {
         // Start in the click handler, including on iOS. Never wait for a worker,
         // autoplay on entry, or replace a stored position on a failed start.
-        if (audio.error || audio.ended || audio.networkState === audio.NETWORK_NO_SOURCE) audio.load();
+        // Some engines restart a partial metadata request when Cancel calls
+        // load(). A retry must not attach to that same stalled request.
+        const incomplete = audio.readyState === audio.HAVE_NOTHING && audio.networkState === audio.NETWORK_LOADING;
+        if (incomplete || audio.error || audio.ended || audio.networkState === audio.NETWORK_NO_SOURCE) audio.load();
         audio.currentTime = saved;
         audio.dispatchEvent(new Event('tcm:resume-request'));
         audio.play().catch(() => { if (attempt === current) unavailable(); });

@@ -1,33 +1,103 @@
-// The catalog and the episode 26 page register the same script at different
-// scopes. A visit to either page must leave the other player usable.
+// The catalog and the episode 26 page register this script at different scopes.
 const catalogScope = new URL('./', self.location).href;
 const episode = new URL('ep26.mp3', self.location).href;
 self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));
 
-// Only bound the MP3 index and the next speculative read. Otherwise a slow
-// relay can keep an abandoned full-file response ahead of the actual seek.
-// WebKit names the final byte, Chromium often leaves it open. Pass through
-// two-byte probes, short reads, target offsets and ongoing playback.
-function initialBlock(range) {
-  const match = /^bytes=(0|65536)-([0-9]*)$/.exec(range);
-  if (!match || (match[2] && Number(match[2]) < 1048575)) return;
-  return match[1] === '0' ? '0-65535' : '65536-131071';
+const KiB = 1024;
+const indexBytes = 32 * KiB;
+// One short-lived sizing hint per tab. Never retain media or persist progress.
+// Losing the worker or seeking to a different offset simply restarts small.
+const hints = new Map();
+
+// The media element can wait for seconds between requests even on fast Wi-Fi.
+// Prefer transfer time for this exact fetch; a missing timing is harmless.
+function transferTime(prev, elapsed) {
+  if (prev.fetchStart != null && typeof self.performance?.getEntriesByName === 'function') {
+    const entries = self.performance.getEntriesByName(prev.url, 'resource');
+    const last = entries[entries.length - 1];
+    if (last && last.startTime >= prev.fetchStart && last.startTime - prev.fetchStart < 10 &&
+        last.encodedBodySize === prev.length && last.duration > 0) return last.duration;
+  }
+  return elapsed;
 }
 
-function validPart(headers, block) {
-  const expected = 'bytes ' + block + '/';
-  const returned = headers.get('Content-Range') || '';
-  const size = returned.slice(expected.length);
-  const length = headers.get('Content-Length');
-  return returned.startsWith(expected) && /^\d+$/.test(size) && Number(size) > Number(block.split('-')[1]) &&
-    (length === null || length === '65536') && /^audio\/(?:mpeg|mp3)(?:;|$)/i.test(headers.get('Content-Type'));
+function planRange(range, tab, url, now) {
+  const match = /^bytes=(0|[1-9]\d{0,14})-(\d{0,15})$/.exec(range);
+  if (!match) return;
+  const start = Number(match[1]);
+  // WebKit sends the last byte explicitly. Leave probes and short gap reads alone.
+  const requested = match[2] ? Number(match[2]) - start + 1 : Infinity;
+  if (requested < 1024 * KiB && start < 128 * KiB) return;
+  let length = 128 * KiB;
+  let freshSeek = start >= 128 * KiB;
+  if (start === 0) length = indexBytes;
+  else if (start === indexBytes || start === 64 * KiB) length = 64 * KiB;
+  else {
+    const prev = hints.get(tab);
+    if (prev && prev.url === url && prev.next === start && now >= prev.at && now - prev.at < 30000) {
+      freshSeek = false;
+      const elapsed = transferTime(prev, now - prev.at);
+      // On slow connections, keep the time occupied by one read short.
+      length = prev.length;
+      if (elapsed < 1200) length = Math.min(length * 2, 768 * KiB);
+      if (elapsed > 2800) length = Math.max(length / 2, 64 * KiB);
+    }
+  }
+  if (requested <= length) return; // Never expand an explicit range.
+  return {start, length, freshSeek, next: start + length, at: now, url};
 }
 
-async function readRange(request, block, clientId, dedicated) {
+function rememberPart(tab, plan) {
+  if (!tab) return;
+  const previous = hints.get(tab);
+  if (previous && previous.at > plan.at) return;
+  hints.delete(tab);
+  if (plan.start < 64 * KiB) return;
+  if (hints.size >= 32) hints.delete(hints.keys().next().value);
+  hints.set(tab, plan);
+}
+
+function validPart(headers, plan) {
+  const match = /^bytes (\d+)-(\d+)\/(\d+)$/.exec(headers.get('Content-Range') || '');
+  if (!match) return false;
+  const [start, end, total] = match.slice(1).map(Number);
+  const size = headers.get('Content-Length');
+  return Number.isSafeInteger(total) && start === plan.start && end >= start &&
+    end === Math.min(plan.next, total) - 1 && (size === null || size === String(end - start + 1)) &&
+    /^audio\/(?:mpeg|mp3)(?:;|$)/i.test(headers.get('Content-Type'));
+}
+
+// Let the decoder start with up to 48 KiB on a new seek, not one tiny
+// packet. Return the original network response: reconstructing a 206 loses
+// its URL and can cause the media engine to reject the seek. Never delay
+// a normal sequential read. The seek response itself is capped at 128 KiB.
+async function startStream(part, plan) {
+  if (!plan.freshSeek || !part.body || typeof part.clone !== 'function') return part;
+  let reader, timer;
+  try {
+    reader = part.clone().body.getReader();
+    timer = setTimeout(() => { reader.cancel().catch(() => {}); }, 850);
+    let bytes = 0;
+    while (bytes < 48 * KiB) {
+      const chunk = await reader.read();
+      if (chunk.done) break;
+      bytes += chunk.value.byteLength;
+    }
+  } catch {
+    // Pre-reading is optional. Let the player handle the original response.
+  } finally {
+    clearTimeout(timer);
+    // Awaiting tee cancellation can block until the player finishes its branch.
+    if (reader) reader.cancel().catch(() => {});
+  }
+  return part;
+}
+
+async function readRange(request, plan, clientId, dedicated) {
   const {signal, credentials} = request;
-  // The dedicated player's existing ?seek marker never goes to the CDN.
+  // The episode 26 page uses a local ?seek marker. Never forward it to the CDN.
   const original = () => dedicated ? fetch(episode, {headers: request.headers, signal, credentials}) : fetch(request);
-  if (!block) return original();
+  if (!plan) return original();
   try {
     if (!dedicated) {
       const client = await self.clients.get(clientId);
@@ -39,12 +109,15 @@ async function readRange(request, block, clientId, dedicated) {
       const story = request.url === episode && page.pathname === '/podcast/three-days-four-stories.html';
       if (page.origin !== self.location.origin || !(listing || story)) return original();
     }
-    // A stalled first read must not hold the browser cache lock on retry.
-    const part = await fetch(dedicated ? episode : request.url, {
-      headers: {Range: 'bytes=' + block}, signal, credentials, cache: 'no-store'
+    plan.fetchStart = self.performance?.now?.();
+    const part = await fetch(plan.url, {
+      headers: {Range: 'bytes=' + plan.start + '-' + (plan.next - 1)}, signal, credentials, cache: 'no-store'
     });
-    // Pass through servers that ignore Range and do not retry HTTP errors.
-    if (part.status !== 206 || validPart(part.headers, block)) return part;
+    if (part.status !== 206) return part;
+    if (validPart(part.headers, plan)) {
+      rememberPart(clientId, plan);
+      return startStream(part, plan);
+    }
     await part.body?.cancel();
   } catch (error) {
     if (signal.aborted) throw error;
@@ -63,6 +136,7 @@ self.addEventListener('fetch', event => {
         (url.search && !/^\?v=\d+$/.test(url.search))) return;
   }
   const headers = request.headers;
-  const block = !headers.has('Authorization') && !headers.has('If-Range') && initialBlock(headers.get('Range'));
-  if (dedicated || block) event.respondWith(readRange(request, block, clientId, dedicated));
+  const plan = !headers.has('Authorization') && !headers.has('If-Range') &&
+    planRange(headers.get('Range'), clientId, dedicated ? episode : request.url, Date.now());
+  if (dedicated || plan) event.respondWith(readRange(request, plan, clientId, dedicated));
 });

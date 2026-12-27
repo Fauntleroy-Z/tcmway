@@ -7,6 +7,7 @@ const origin = 'https://example.test';
 const directory = origin + '/podcast/';
 const story = directory + 'three-days-four-stories.html';
 const hooks = {};
+let now = 1000;
 let client = directory, calls, reply;
 const self = {
   location: new URL('ep26-range.js', directory),
@@ -23,12 +24,18 @@ function fetch(input, init) {
   const range = h.get ? h.get('Range') : h.Range;
   calls.push([input.url || input, range]);
   if (calls.length === 1 && reply?.fail) throw Error('network');
+  const [, low, high] = /^bytes=(\d+)-(\d*)$/.exec(range || '') || [];
+  const total = reply?.total ?? 18000000;
+  const end = Math.min(Number(high || total - 1), total - 1);
   return Promise.resolve({status: reply?.status ?? 206, headers: headers({
-    'Content-Range': 'bytes ' + range?.slice(6) + '/18000000',
-    'Content-Length': '65536', 'Content-Type': 'audio/mp3', ...reply?.fields
+    'Content-Range': 'bytes ' + low + '-' + end + '/' + total,
+    'Content-Length': String(end - Number(low) + 1), 'Content-Type': 'audio/mp3', ...reply?.fields
   })});
 }
-vm.runInNewContext(fs.readFileSync('podcast/ep26-range.js', 'utf8'), {URL, self, fetch});
+const api = vm.runInNewContext(
+  fs.readFileSync('podcast/ep26-range.js', 'utf8') + '\n({startStream, transferTime})',
+  {URL, self, fetch, setTimeout, clearTimeout, Date: {now: () => now}}
+);
 async function request(range, options = {}) {
   calls = [];
   reply = options.reply;
@@ -42,13 +49,13 @@ async function request(range, options = {}) {
 }
 async function test() {
   const mp3 = directory + 'ep28.mp3';
-  const first = [[mp3, 'bytes=0-65535']];
+  const first = [[mp3, 'bytes=0-32767']];
   for (const end of ['', '17999999']) {
     assert.deepEqual(await request('bytes=0-' + end), first);
     assert.deepEqual(await request('bytes=65536-' + end), [[mp3, 'bytes=65536-131071']]);
   }
-  for (const value of [null, 'bytes=0-1', 'bytes=0-16383', 'bytes=65536-70000', 'bytes=131072-',
-    'bytes=983040-17999999', 'bytes=-100', 'bytes=0-1,10-11', 'invalid']) {
+  for (const value of [null, 'bytes=0-1', 'bytes=0-16383', 'bytes=65536-70000', 'bytes=131072-131073',
+    'bytes=983040-999999', 'bytes=-100', 'bytes=0-1,10-11', 'invalid']) {
     assert.deepEqual(await request(value), []);
   }
   for (const args of [{id: ''}, {headers: {'If-Range': 'value'}}, {headers: {Authorization: 'value'}},
@@ -57,7 +64,7 @@ async function test() {
     assert.deepEqual(await request('bytes=0-', args), []);
   }
   const versioned = directory + 'ep19.mp3?v=5';
-  assert.deepEqual(await request('bytes=0-', {request: {url: versioned}}), [[versioned, 'bytes=0-65535']]);
+  assert.deepEqual(await request('bytes=0-', {request: {url: versioned}}), [[versioned, 'bytes=0-32767']]);
   for (const url of [null, origin + '/library/', origin + '/posts/test.html', story, 'https://other.test/podcast/']) {
     client = url;
     assert.deepEqual(await request('bytes=0-'), [[mp3, 'bytes=0-']]);
@@ -75,16 +82,85 @@ async function test() {
   await assert.rejects(request('bytes=0-', {reply: {fail: true}, request: {signal: {aborted: true}}}));
   assert.deepEqual(calls, first);
 
+  // Start small after a seek, increase only for adjacent reads of the same
+  // resource in the same tab, then back off when the next request is late.
+  async function seek(start, length, options = {}, end = '') {
+    const url = options.request?.url ?? mp3;
+    assert.deepEqual(await request('bytes=' + start + '-' + end, options),
+      [[url, 'bytes=' + start + '-' + (start + length - 1)]]);
+  }
+  const k = 1024;
+  let at = 983040;
+  await seek(at, 128*k, {}, '17999999');
+  await seek(at + 128*k, 128*k, {id: 'other'});
+  await seek(at += 128*k, 256*k);
+  await seek(at += 256*k, 512*k);
+  await seek(at += 512*k, 768*k);
+  await seek(at += 768*k, 768*k);
+  now += 4100;
+  await seek(at += 768*k, 384*k);
+  now += 1600;
+  await seek(at += 384*k, 384*k);
+  now += 31000;
+  await seek(at += 384*k, 128*k);
+  await seek(at += 128*k, 128*k, {request: {url: versioned}});
+  await seek(at += 128*k, 128*k, {request: {url: directory + 'ep19.mp3?v=6'}});
+  await seek(983040, 128*k);
+  await seek(983040, 128*k); // retry
+  await seek(16384000, 128*k);
+  await seek(17500000, 128*k, {}, '17999999');
+  assert.deepEqual(await request('bytes=17999900-17999999'), []);
+  await seek(17999900, 128*k); // valid shorter EOF
+  for (const args of [{id: ''}, {headers: {'If-Range': 'tag'}}, {headers: {Authorization: 'value'}},
+    {request: {url: mp3 + '?private'}}, {request: {destination: 'video'}}]) {
+    assert.deepEqual(await request('bytes=983040-', args), []);
+  }
+  for (const state of [{status: 403}, {status: 416}, {status: 503}, {status: 200},
+    {fields: {'Content-Length': null}}]) await seek(983040, 128*k, {reply: state});
+  for (const state of [{fields: {'Content-Range': 'bytes 983040-1099999/18000000'}},
+    {fields: {'Content-Type': 'image/png'}}, {fields: {'Content-Length': '65536'}}, {fail: true}]) {
+    assert.deepEqual(await request('bytes=983040-', {reply: state}),
+      [[mp3, 'bytes=983040-1114111'], [mp3, 'bytes=983040-']]);
+  }
+  await assert.rejects(request('bytes=983040-', {reply: {fail: true}, request: {signal: {aborted: true}}}));
+  assert.equal(calls.length, 1);
+  console.log('PASS dynamic reads, bounded growth, EOF, version and tab isolation, delayed reads and retries');
+
+  const prev = {url: mp3, fetchStart: 240, length: 128 * k};
+  const timing = {startTime: 241, encodedBodySize: prev.length, duration: 602};
+  self.performance = {getEntriesByName: () => [timing]};
+  assert.equal(api.transferTime(prev, 8240), 602);
+  timing.startTime = 120;
+  assert.equal(api.transferTime(prev, 8240), 8240);
+  delete self.performance;
+  const fresh = {freshSeek: true};
+  for (const n of [100, 128 * k]) {
+    const data = Buffer.alloc(n, 31);
+    const response = new Response(data, {status: 206});
+    assert.equal(await api.startStream(response, fresh), response);
+    assert.deepEqual(Buffer.from(await response.arrayBuffer()), data);
+  }
+  const unsupported = {body: {}, clone() { throw Error('unavailable'); }};
+  assert.equal(await api.startStream(unsupported, fresh), unsupported);
+  let source;
+  const partial = new Response(new ReadableStream({start(c) { source = c; c.enqueue(Uint8Array.of(12)); }}));
+  const before = Date.now();
+  assert.equal(await api.startStream(partial, fresh), partial);
+  assert.ok(Date.now() - before < 2500);
+  source.close();
+  assert.equal((await partial.arrayBuffer()).byteLength, 1);
+  console.log('PASS original response, EOF, bounded pre-read and media idle time');
+
   const ep = directory + 'ep26.mp3';
   client = story;
   for (const scope of [directory, story]) {
     self.registration.scope = scope;
     const marker = {request: {url: ep + '?seek'}};
     assert.deepEqual(await request('bytes=0-1', marker), [[ep, 'bytes=0-1']]);
-    assert.deepEqual(await request('bytes=0-', marker), [[ep, 'bytes=0-65535']]);
+    assert.deepEqual(await request('bytes=0-', marker), [[ep, 'bytes=0-32767']]);
     // After the probe WebKit uses the unmarked response URL.
-    assert.deepEqual(await request('bytes=0-17393323', {request: {url: ep}}), [[ep, 'bytes=0-65535']]);
-    assert.deepEqual(await request('bytes=8323072-', marker), [[ep, 'bytes=8323072-']]);
+    assert.deepEqual(await request('bytes=0-17393323', {request: {url: ep}}), [[ep, 'bytes=0-32767']]);
+    assert.deepEqual(await request('bytes=8323072-', marker), [[ep, 'bytes=8323072-8454143']]);
   }
   console.log('PASS catalog worker ranges, isolation, failures and episode 26');
 }
