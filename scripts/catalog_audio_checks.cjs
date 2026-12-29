@@ -32,9 +32,10 @@ function fetch(input, init) {
     'Content-Length': String(end - Number(low) + 1), 'Content-Type': 'audio/mp3', ...reply?.fields
   })});
 }
+const worker = {URL, self, fetch, setTimeout, clearTimeout, Date: {now: () => now}};
 const api = vm.runInNewContext(
   fs.readFileSync('podcast/ep26-range.js', 'utf8') + '\n({startStream, transferTime})',
-  {URL, self, fetch, setTimeout, clearTimeout, Date: {now: () => now}}
+  worker
 );
 async function request(range, options = {}) {
   calls = [];
@@ -150,6 +151,36 @@ async function test() {
   source.close();
   assert.equal((await partial.arrayBuffer()).byteLength, 1);
   console.log('PASS original response, EOF, bounded pre-read and media idle time');
+
+  // Use a virtual timer to test the slow-start decision without sleeping.
+  for (const [received, grace] of [[0, false], [4095, false], [4096, true],
+    [24558, true], [32767, true], [32768, false], [40942, false]]) {
+    const timeouts = [];
+    worker.setTimeout = (run, ms) => { timeouts.push({run, ms}); return timeouts.length; };
+    worker.clearTimeout = id => { timeouts[id - 1].cleared = true; };
+    let stream;
+    const sample = new Response(new ReadableStream({start(c) {
+      stream = c;
+      if (received) c.enqueue(new Uint8Array(received));
+    }}), {status: 206});
+    const result = api.startStream(sample, fresh);
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(timeouts[0].ms, 850);
+    timeouts[0].run();
+    assert.equal(timeouts.length, grace ? 2 : 1);
+    if (grace) {
+      assert.equal(timeouts[1].ms, 800);
+      if (received === 24558) stream.enqueue(new Uint8Array(48 * k - received));
+      else timeouts[1].run();
+    }
+    await new Promise(resolve => setImmediate(resolve));
+    assert.ok(timeouts.at(-1).cleared);
+    assert.equal(await result, sample);
+    stream.close();
+    assert.equal((await sample.arrayBuffer()).byteLength, received === 24558 ? 48 * k : received);
+  }
+  Object.assign(worker, {setTimeout, clearTimeout});
+  console.log('PASS bounded grace only for a partial seek block, early release and byte preservation');
 
   const ep = directory + 'ep26.mp3';
   client = story;

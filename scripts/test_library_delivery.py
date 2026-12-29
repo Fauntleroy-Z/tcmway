@@ -46,7 +46,7 @@ class LibraryDeliveryTests(unittest.TestCase):
         self.assertFalse(pack.Inventory(self.online).sources)
         self.assertLess(self.online.index('<template'), self.online.index(pack.ATTACH))
         fallback = self.online.split('<noscript>')[1].split('</noscript>')[0]
-        for path in ['/posts/78-major-snow.html', '/posts/80-dongzhi.html', '/podcast/#ep28', '/ask-ollie/']:
+        for path in ['/posts/78-major-snow.html', '/posts/80-dongzhi.html', '/podcast/#ep28', '/podcast/#ep29', '/ask-ollie/']:
             self.assertIn('href="' + path + '"', fallback)
         self.assertEqual(self.online.count(pack.REGISTER), 1)
         self.assertIn('name="tcm-shelf-package"', self.online)
@@ -72,7 +72,7 @@ class LibraryDeliveryTests(unittest.TestCase):
     def test_shortcuts_are_opt_in_and_limited_to_both_approved_stories(self):
         for page in [self.online, self.offline]:
             self.assertIn('<meta name="robots" content="noindex,nofollow">', page)
-            self.assertIn('id="resume-list" aria-label="Continue reading" hidden', page)
+            self.assertIn('id="resume-list" aria-label="Pick up where you left off" hidden', page)
             self.assertEqual(re.findall(r'<a data-continue="(\d+)" href="([^"]+)" hidden>', page), [
                 ('78', '/posts/78-major-snow.html#resume-reading'),
                 ('80', '/posts/80-dongzhi.html#resume-reading'),

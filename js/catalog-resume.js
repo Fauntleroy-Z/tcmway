@@ -1,8 +1,10 @@
-// Catalog positions stay in the current tab unless the listener saves Major Snow.
+// Only an explicit choice on a winter episode can claim the single library slot.
 // Read existing episode metadata without preloading any MP3s.
 (() => {
   const durableKey = 'tcmway.catalog.ep28.v1';
-  const majorSnow = 'https://tcmway.net/podcast/ep28.mp3';
+  // Keep the original storage key and shape so episode 28 needs no migration.
+  const allowed = new Map([28, 29].map(n => ['https://tcmway.net/podcast/ep' + n + '.mp3', n]));
+  const dialog = document.getElementById('change-episode');
   const durations = new Map();
   for (const script of document.querySelectorAll('script[type="application/ld+json"]')) {
     try {
@@ -25,7 +27,7 @@
 
   function setup(card, audio, guid, duration) {
     const key = 'tcmway.catalog.' + card.id;
-    const eligible = guid === majorSnow;
+    const eligible = allowed.has(guid);
     const valid = t => Number.isFinite(t) && t >= 1 && t < duration - 1;
     const stamp = t => [Math.floor(t / 60), Math.floor(t % 60)]
       .map(n => String(n).padStart(2, '0')).join(':');
@@ -57,18 +59,23 @@
 
     let saved = 0, durable = false, played = false, storageFailed = false;
     let expected = '', pendingPlay = false;
-    let attempt = null;
-    function readDevice() {
+    let attempt = null, lastCheckpoint = 0;
+    function readSlot() {
       if (!eligible) return null;
       try {
         const item = JSON.parse(localStorage.getItem(durableKey));
-        if (item?.guid === guid && valid(item.seconds) && Number.isSafeInteger(item.updatedAt) && item.updatedAt > 0)
+        if (allowed.has(item?.guid) && Number.isFinite(item.seconds) && item.seconds >= 1 &&
+            item.seconds < durations.get(item.guid) - 1 && Number.isSafeInteger(item.updatedAt) && item.updatedAt > 0)
           return item;
       } catch { /* Missing or blocked browser storage. */ }
       return null;
     }
+    function readDevice() {
+      const item = readSlot();
+      return item?.guid === guid ? item : null;
+    }
 
-    const identity = item => item ? JSON.stringify([item.seconds,item.updatedAt]) : '';
+    const identity = item => item ? JSON.stringify([item.guid,item.seconds,item.updatedAt]) : '';
     function writeDevice(seconds, previous) {
       const item = {guid, seconds, updatedAt: Math.max(Date.now(), (previous?.updatedAt || 0) + 1)};
       localStorage.setItem(durableKey, JSON.stringify(item));
@@ -83,16 +90,16 @@
       clear.hidden = !saved;
       if (save) {
         save.hidden = durable;
-        save.disabled = !saved && !(played && valid(audio.currentTime));
+        save.disabled = !!attempt || (!saved && !(played && valid(audio.currentTime)));
       }
       if (attempt) {
         status.textContent = attempt.slow ? 'Still loading. Cancel to retry at ' + stamp(saved) + '.'
           : 'Resuming at ' + stamp(saved) + '…';
         return;
       }
-      status.textContent = message || (durable ? 'Saved in this browser until you finish or clear it.'
+      status.textContent = message || (durable ? 'Saved to My library in this browser.'
         : storageFailed ? 'Storage is unavailable. You can still use the player.'
-        : eligible ? 'Your place stays in this tab unless you save it. Avoid saving on a shared device.'
+        : eligible ? 'Save one episode to My library on this device. Otherwise your place stays in this tab.'
         : 'Saved in this tab only.');
     }
 
@@ -151,7 +158,36 @@
       return false;
     }
 
-    function remember(explicit = false) {
+    function chooseEpisode(previous) {
+      const old = allowed.get(previous.guid);
+      const next = allowed.get(guid);
+      const text = 'Episode ' + old + ' is saved at ' + stamp(previous.seconds) +
+        '. Saving episode ' + next + ' will replace it on this device.';
+      const replace = () => {
+        // Another tab may have updated or cleared the original during the prompt.
+        if (identity(readSlot()) !== identity(previous)) {
+          syncDevice();
+          render('Your library changed. Check it before saving again.');
+          return;
+        }
+        remember(true, previous);
+      };
+      if (!dialog?.showModal) {
+        if (window.confirm(text)) replace();
+        return;
+      }
+      dialog.querySelector('p').textContent = text;
+      dialog.querySelector('.catalog-keep').textContent = 'Keep episode ' + old;
+      dialog.querySelector('.catalog-replace').textContent = 'Save episode ' + next;
+      dialog.returnValue = '';
+      dialog.onclose = () => {
+        dialog.onclose = null;
+        if (dialog.returnValue === 'replace') replace();
+      };
+      dialog.showModal();
+    }
+
+    function remember(explicit = false, approved = null) {
       confirmProgress();
       if (!explicit && (!played || audio.seeking || audio.error)) return;
       if (eligible && !syncDevice()) return;
@@ -163,7 +199,15 @@
       }
       try {
         if (eligible && (durable || explicit)) {
-          writeDevice(seconds,readDevice());
+          const previous = readSlot();
+          if (previous && previous.guid !== guid && identity(previous) !== identity(approved)) {
+            if (explicit) chooseEpisode(previous);
+            return;
+          }
+          writeDevice(seconds, previous);
+          lastCheckpoint = performance.now();
+          if (previous && previous.guid !== guid)
+            window.dispatchEvent(new Event('tcmway:audio-change'));
           durable = true;
           saved = seconds;
           try { sessionStorage.removeItem(key); } catch { /* Device save succeeded. */ }
@@ -213,17 +257,20 @@
     });
     // A failed <source> need not set audio.error or reject play().
     audio.addEventListener('error', () => { if (attempt) unavailable(); }, true);
-    clear.addEventListener('click', () => forget(durable));
+    clear.addEventListener('click', () => {
+      if (!eligible || syncDevice()) forget(durable);
+    });
     if (save) {
       save.addEventListener('click', () => remember(true));
       audio.addEventListener('timeupdate', () => {
-        if (save.disabled && played && valid(audio.currentTime)) save.disabled = false;
+        if (!attempt && save.disabled && played && valid(audio.currentTime)) save.disabled = false;
       });
       window.addEventListener('storage', event => {
         if (event.key !== durableKey && event.key !== null) return;
         syncDevice();
       });
       window.addEventListener('tcmway:audio-clear', () => forget(false));
+      window.addEventListener('tcmway:audio-change', syncDevice);
     }
     audio.addEventListener('play', () => {
       if (audio.paused) return; // A queued event may belong to a player already paused.
@@ -242,6 +289,7 @@
         try {
           if (durable) writeDevice(saved, readDevice());
         } catch { storageFailed = true; }
+        lastCheckpoint = performance.now();
         played = true;
         pendingPlay = false;
       }
@@ -258,7 +306,17 @@
       if (attempt) attempt.from = audio.currentTime;
       else started();
     });
-    audio.addEventListener('timeupdate', confirmProgress);
+    audio.addEventListener('timeupdate', () => {
+      confirmProgress();
+      // A mobile process can be reclaimed without a pause or pagehide event.
+      // Checkpoint only an opted-in, advancing player, never a pending seek.
+      if (durable && played && !attempt && !audio.paused && !audio.seeking &&
+          !audio.error && audio.readyState >= 2 && audio.currentTime < duration - 2 &&
+          Math.abs(audio.currentTime - saved) >= 1 && performance.now() - lastCheckpoint >= 10000) {
+        lastCheckpoint = performance.now();
+        remember();
+      }
+    });
     audio.addEventListener('pause', () => {
       if (!audio.paused || audio.ended) return;
       confirmProgress();
@@ -288,7 +346,15 @@
       remember();
       if (attempt) { finishAttempt(true); render(); }
     });
-    window.addEventListener('pageshow', () => { if (eligible) syncDevice(); else restore(); });
+    window.addEventListener('pageshow', event => {
+      if (eligible && !syncDevice()) return;
+      // A frozen page may return after Clear library deleted a tab-only place.
+      if (!durable && !attempt && !storageFailed) {
+        const before = saved;
+        restore();
+        if (event.persisted && before !== saved) played = pendingPlay = false;
+      }
+    });
     document.addEventListener('visibilitychange', () => { if (document.hidden) remember(); });
     restore();
   }

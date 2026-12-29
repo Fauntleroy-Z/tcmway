@@ -5,7 +5,12 @@
   const paths = new Map([['78', '/posts/78-major-snow.html'], ['80', '/posts/80-dongzhi.html']]);
   const key = id => 'tcmway.library.v1.' + id;
   const audioKey = 'tcmway.catalog.ep28.v1';
-  const guid = 'https://tcmway.net/podcast/ep28.mp3';
+  const episodes = [
+    {id: 28, duration: 1163, title: 'Major Snow'},
+    {id: 29, duration: 1150, title: 'Dongzhi'}
+  ];
+  const guid = id => 'https://tcmway.net/podcast/ep' + id + '.mp3';
+  const clock = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
   const byId = id => document.getElementById(id);
   const onShelf = !!byId('shelf-status');
   const story = [...paths.keys()].find(id => paths.get(id) === location.pathname);
@@ -29,13 +34,16 @@
   function audio() {
     let data;
     try { data = JSON.parse(localStorage.getItem(audioKey)); } catch (_) { return null; }
-    if (!data || data.guid !== guid || !Number.isFinite(data.seconds) ||
-        data.seconds < 1 || data.seconds >= 1162 || !Number.isSafeInteger(data.updatedAt) || data.updatedAt <= 0) return null;
-    return {guid, seconds: data.seconds, updatedAt: data.updatedAt};
+    const ep = episodes.find(e => guid(e.id) === data?.guid);
+    if (!ep || !Number.isFinite(data.seconds) || data.seconds < 1 || data.seconds >= ep.duration - 1 ||
+        !Number.isSafeInteger(data.updatedAt) || data.updatedAt <= 0) return null;
+    return {guid: data.guid, seconds: data.seconds, updatedAt: data.updatedAt};
   }
-  function clearAudio() {
+  function clearAudio(id) {
     localStorage.removeItem(audioKey);
-    try { sessionStorage.removeItem('tcmway.catalog.ep28'); } catch (_) { /* optional */ }
+    try {
+      for (const e of episodes) if (!id || id === e.id) sessionStorage.removeItem('tcmway.catalog.ep' + e.id);
+    } catch (_) { /* optional */ }
     window.dispatchEvent(new Event('tcmway:audio-clear'));
   }
   function button(label, act) {
@@ -100,14 +108,28 @@
           place.textContent = resume ? data.percent + '% through the story' :
             data ? 'Saved in this browser' : description;
         }
-        if (shortcuts) shortcuts.hidden = !continuing;
         const ep = audio();
-        byId('audio28').hidden = onlySaved && !ep;
-        byId('drop-audio').hidden = !ep;
-        byId('audio-place').textContent = ep ? 'Saved at ' +
-          Math.floor(ep.seconds / 60) + ':' + String(Math.floor(ep.seconds % 60)).padStart(2, '0') +
-          ' of 19:23' : '19:23  ·  Save your listening position in the player.';
-        if (ep) n++;
+        const listen = byId('listen-next');
+        listen.hidden = !ep;
+        for (const {id, duration, title} of episodes) {
+          const active = ep?.guid === guid(id);
+          const card = byId('audio' + id);
+          const link = card.querySelector('.pill');
+          card.hidden = onlySaved && !active;
+          card.querySelector('button').hidden = !active;
+          card.querySelector('p').textContent = active
+            ? 'Saved at ' + clock(ep.seconds) + ' of ' + clock(duration)
+            : clock(duration) + ' · Save your listening position in the player.';
+          link.textContent = active ? 'Continue listening' : 'Open player';
+          link.setAttribute('aria-label', link.textContent + ', episode ' + id);
+          if (active) {
+            listen.href = link.href;
+            listen.firstElementChild.textContent = 'Listen · ' + title;
+            listen.lastElementChild.textContent = clock(ep.seconds);
+            n++;
+          }
+        }
+        shortcuts.hidden = !continuing && !ep;
         byId('count').textContent = n;
         byId('empty').hidden = !onlySaved || !!n;
         for (const f of filters) f.setAttribute('aria-pressed', String((f.dataset.filter === 'saved') === onlySaved));
@@ -127,10 +149,20 @@
       render();
     });
     byId('browse').onclick = () => { filters[0].click(); filters[0].focus(); };
-    byId('drop-audio').onclick = () => {
-      try { clearAudio(); render(); status.textContent = 'Episode 28 removed.'; }
-      catch (_) { status.textContent = unavailable; }
-    };
+    for (const {id} of episodes) {
+      const drop = byId('audio' + id).querySelector('button');
+      drop.setAttribute('aria-label', 'Remove episode ' + id);
+      drop.onclick = () => {
+        try {
+          if (audio()?.guid === guid(id)) {
+            clearAudio(id);
+            status.textContent = 'Episode ' + id + ' removed.';
+          }
+          render();
+          filters[onlySaved ? 1 : 0].focus();
+        } catch (_) { status.textContent = unavailable; }
+      };
+    }
     byId('manage').onclick = () => {
       byId('clear').textContent = 'Clear library';
       dialog.showModal();

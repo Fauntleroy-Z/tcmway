@@ -76,8 +76,15 @@ async function startStream(part, plan) {
   let reader, timer;
   try {
     reader = part.clone().body.getReader();
-    timer = setTimeout(() => { reader.cancel().catch(() => {}); }, 850);
     let bytes = 0;
+    const release = () => { reader.cancel().catch(() => {}); };
+    // A late, partial first block can start the decoder just before an
+    // underrun. Give it one short grace period, ending as soon as 48 KiB
+    // arrive. Keep the old deadline for stalled or already usable reads.
+    timer = setTimeout(() => {
+      if (bytes >= 4 * KiB && bytes < 32 * KiB) timer = setTimeout(release, 800);
+      else release();
+    }, 850);
     while (bytes < 48 * KiB) {
       const chunk = await reader.read();
       if (chunk.done) break;

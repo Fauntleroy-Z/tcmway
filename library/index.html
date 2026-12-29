@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="/assets/journal/theme.css">
 <link rel="stylesheet" href="/css/library.css?v=20261227-c1">
 <link rel="stylesheet" href="/css/ask-ollie.css?v=20261221">
-<script defer src="/js/library.js?v=20261227-c1"></script>
+<script defer src="/js/library.js?v=20261229-s1"></script>
 <script defer src="/js/ollie-winter.js?v=20261221-1b"></script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TCM Way">
@@ -37,12 +37,13 @@ if (location.pathname === '/library/' && location.search === '?retry=1') {
 <section class="shelf-intro">
 <div><span class="eyebrow">The winter collection</span>
 <h1>My library</h1>
-<p>Save a story to remember your place in this browser.</p></div>
+<p>Keep your place in two winter stories and one podcast episode.</p></div>
 <img width="122" height="122" src="/images/ollie-corner/ollie-gold.png" srcset="/images/mobile/ollie-210.webp" decoding="async" alt="Ollie wearing his pendant">
 </section>
 <noscript>Turn on JavaScript to save your place. You can still read both stories below.</noscript>
-<section id="resume-list" aria-label="Continue reading" hidden>
-<h2>Continue reading</h2>
+<section id="resume-list" aria-label="Pick up where you left off" hidden>
+<h2>Pick up where you left off</h2>
+<a id="listen-next" hidden><span></span><span class="resume-percent"></span></a>
 <a data-continue="78" href="/posts/78-major-snow.html#resume-reading" hidden><span>Major Snow</span><span class="resume-percent"></span></a>
 <a data-continue="80" href="/posts/80-dongzhi.html#resume-reading" hidden><span>Winter Solstice</span><span class="resume-percent"></span></a>
 </section>
@@ -63,14 +64,14 @@ if (location.pathname === '/library/' && location.search === '?retry=1') {
 <a class="pill" href="/ask-ollie/">Browse questions</a>
 </section>
 <div class="shelf-tools">
-<div role="group" aria-label="Show stories" hidden id="filters">
-<button aria-pressed="true" data-filter="all">All stories</button>
+<div role="group" aria-label="Filter library" hidden id="filters">
+<button aria-pressed="true" data-filter="all">All</button>
 <button aria-pressed="false" data-filter="saved">Saved <span id="count">0</span></button>
 </div>
 <button id="manage" hidden>Manage data</button>
 </div>
 <div id="shelf-status" role="status"></div>
-<div id="empty" hidden><h2>Nothing saved yet</h2><p>Choose a story and tap Save. Your reading position will follow as you scroll.</p><button id="browse" class="pill">Browse stories</button></div>
+<div id="empty" hidden><h2>Nothing saved yet</h2><p>Save a story here or save an episode in the player.</p><button id="browse" class="pill">Browse library</button></div>
 <div class="stories">
 <section class="story" data-story="78">
 <img src="/images/comic-78-bw.webp" srcset="/images/mobile/snow-224.webp 224w, /images/mobile/snow-336.webp 336w, /images/comic-78-bw.webp 800w" sizes="(max-width: 380px) 110px, (max-width: 620px) 86px, (max-width: 970px) 156px, 176px" fetchpriority="low" decoding="async" loading="lazy" width="800" height="800" alt="Four panels of Ollie puzzling over the name Major Snow.">
@@ -96,11 +97,18 @@ if (location.pathname === '/library/' && location.search === '?retry=1') {
 <p id="audio-place">19:23 &nbsp; · &nbsp; Save your listening position in the player.</p></div>
 <div class="book-actions"><a class="pill" href="/podcast/#ep28">Open player</a><button hidden id="drop-audio">Remove</button></div>
 </section>
+<section class="shelf-audio" id="audio29">
+<img width="100" height="100" src="/images/brand/logo-east-inner-podcast.webp" srcset="/images/mobile/east-inner-310.webp" loading="lazy" decoding="async" fetchpriority="low" alt="">
+<div><span class="eyebrow">East &amp; Inner &nbsp; / &nbsp; Episode 29</span>
+<h2>Why Only One Red Petal? A Dongzhi Winter Game</h2>
+<p id="audio-place29">19:10 &nbsp; · &nbsp; Save your listening position in the player.</p></div>
+<div class="book-actions"><a class="pill" href="/podcast/#ep29">Open player</a><button hidden id="drop-audio29">Remove</button></div>
+</section>
 <footer>Only in this browser. No account needed. Clearing site data removes your library. <a href="/privacy.html">Privacy policy</a></footer>
 </main>
 <dialog id="data-dialog" aria-labelledby="data-title">
 <h2 id="data-title">Your library data</h2>
-<p>This browser keeps saved stories, reading positions and the listening position you choose to save for episode 28. Anyone using this browser can see them.</p>
+<p>This browser keeps saved stories, reading positions and one listening position for episode 28 or 29. You choose which one to keep. Anyone using this browser can see them.</p>
 <p>Export a JSON copy for your records, or clear these items. This copy cannot be imported here. This leaves your winter chart, other players and analytics preference alone.</p>
 <div class="book-actions"><button id="export">Export JSON</button><button id="clear">Clear library</button><button id="close" class="pill">Close</button></div>
 </dialog>
