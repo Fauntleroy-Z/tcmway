@@ -31,3 +31,30 @@
   text-underline-offset: .2em;
 }
 .catalog-status { flex-basis: 100%; color: var(--muted); font: 15px/1.45 var(--sans); }
+
+#change-episode {
+  width: min(420px, 92vw);
+  box-sizing: border-box;
+  padding: clamp(20px, 5vw, 30px);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--paper);
+}
+#change-episode::backdrop { background: #17281fc2; }
+#change-episode h2 { margin: 0; font: 500 29px/1.12 var(--serif); letter-spacing: -.025em; }
+#change-episode p { margin: 16px 0 22px; font: 16px/1.5 var(--sans); }
+#change-episode div { display: flex; flex-wrap: wrap; gap: 10px; }
+#change-episode button {
+  flex: 1 0 auto;
+  min-height: 46px;
+  background: transparent;
+  color: #254b3e;
+  padding: 9px 14px;
+  font: 600 15px/1.35 var(--sans);
+  border: 1px solid #254b3e;
+  border-radius: 24px;
+  cursor: pointer;
+}
+#change-episode .catalog-replace { background: #254b3e; color: #fffdf5; }
+#change-episode button:focus-visible { outline: 3px solid #973b23; outline-offset: 3px; }

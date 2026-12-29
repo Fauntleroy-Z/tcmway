@@ -38,6 +38,7 @@ OPEN_TEMPLATE = """<noscript>
   <a class="pill" href="/posts/80-dongzhi.html">Winter Solstice</a>
   <a class="pill" href="/posts/80-dongzhi.html#chart">Open winter chart</a>
   <a class="pill" href="/podcast/#ep28">Listen to episode 28</a>
+  <a class="pill" href="/podcast/#ep29">Listen to episode 29</a>
   <a class="pill" href="/ask-ollie/">Ask Ollie</a><a href="/privacy.html">Privacy policy</a></p>
 </noscript>
 <template id="shelf-content">"""
