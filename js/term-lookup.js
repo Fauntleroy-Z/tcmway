@@ -3,7 +3,7 @@
   'use strict';
   if (!window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
 
-  function openGuide(trigger, selected = "") {
+  function openGuide(trigger, selected = "", returnTo = trigger) {
     const dialog = document.createElement('dialog');
     dialog.className = 'term-dialog';
     dialog.setAttribute('aria-label', 'Words in context');
@@ -45,7 +45,19 @@
       clearTimeout(slow);
       dialog.remove();
       if (!destination) {
-        if (trigger.isConnected) trigger.focus({preventScroll: true});
+        // The floating selection button disappears. Restore the reading position,
+        // including the point from which the next Tab should continue.
+        let target = returnTo;
+        if (!target?.isConnected || !target.getClientRects().length) target = lookup;
+        if (target?.isConnected) {
+          if (target.tabIndex < 0 && !target.hasAttribute('tabindex')) {
+            target.tabIndex = -1;
+            target.addEventListener('blur', () => {
+              if (target.getAttribute('tabindex') === '-1') target.removeAttribute('tabindex');
+            }, {once: true});
+          }
+          target.focus({preventScroll: true});
+        }
         return;
       }
       if (!destination.hasAttribute('tabindex')) destination.tabIndex = -1;
@@ -129,7 +141,11 @@
   button.addEventListener('mousedown', event => event.preventDefault());
   button.onclick = () => {
     if (!phrase) return;
-    openGuide(button, phrase);
+    const selection = window.getSelection();
+    const start = selection?.rangeCount ? selection.getRangeAt(0).startContainer : null;
+    const anchor = start?.nodeType === Node.ELEMENT_NODE ? start : start?.parentElement;
+    const block = anchor?.closest('a[href],button,summary,p,li,dt,dd,h1,h2,h3,h4,figcaption,blockquote,td,th');
+    openGuide(button, phrase, block && article.contains(block) ? block : lookup);
     phrase = '';
     button.hidden = true;
   };

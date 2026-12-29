@@ -105,8 +105,12 @@
       const position = link.closest('.related-posts') ? 'related_posts'
         : link.closest('.post-nav, [data-reader-next]') ? 'next' : 'inline';
       record('related_article_click', {cta_position: position, target_article_id: target});
-    } else if (article && path.startsWith('/podcast/') && !link.closest('header, footer'))
-      record('article_podcast_click', {destination: path.endsWith('.html') ? 'episode' : 'directory'});
+    } else if (article && path.startsWith('/podcast/') && !link.closest('header, footer')) {
+      // The catalog also serves individual episode anchors. Never transmit the fragment.
+      const targeted = /^\/podcast\/(?!index\.html$)[^/]+\.html$/.test(path) ||
+        ((path === '/podcast/' || path === '/podcast/index.html') && /^#ep\d{1,4}$/.test(link.hash));
+      record('article_podcast_click', {destination: targeted ? 'episode' : 'directory'});
+    }
   });
 
   // Native validation precedes submit. Never infer a successful signup from a click or redirect.

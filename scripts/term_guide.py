@@ -56,7 +56,7 @@ def render(entry, post, anchor):
 
 def patch_article(text, entries):
     """Only toolbar links and heading IDs. Keep both existing article templates intact."""
-    text = re.sub(r'<a data-term-lookup(?: class="article-episode")? href="/terms/[^"]*">Look up a term</a>', '', text)
+    text = re.sub(r'<a data-term-lookup(?: class="article-episode")? href="/terms/[^"]*">(?:Look up a term|Look up jin and ye)</a>', '', text)
     # Templates can legitimately add styles or structured data after our assets.
     # Never move an intact pair or silently duplicate malformed/partial markup.
     if text.count('</head>') != 1:
@@ -72,12 +72,19 @@ def patch_article(text, entries):
     key = '#' + entries[0].key if entries else ''
     special = 'data-reading-controls' in text
     extra = ' class="article-episode"' if special else ''
-    link = f'<a data-term-lookup{extra} href="/terms/{key}">Look up a term</a>'
+    # Name the linked concept only for the single article in the wording trial.
+    pilot = len(entries) == 1 and entries[0].post == '79' and entries[0].key == 'fluids'
+    label = 'Look up jin and ye' if pilot else 'Look up a term'
+    link = f'<a data-term-lookup{extra} href="/terms/{key}">{label}</a>'
     marker = '<div class="article-tools" data-reading-controls>' if special else '<div class="reader-tools">'
     if text.count(marker) != 1:
         raise ValueError('Expected exactly one reader toolbar')
     start = text.index(marker)+len(marker)
     pos = text.index('<span class="article-audio-status"', start) if special else text.index('</div>',start)
+    # Keep the original entry discoverable and its visual and keyboard order consistent.
+    after = re.search(r'<a\b[^>]*\bdata-after-lookup\b', text[start:pos])
+    if after:
+        pos = start + after.start()
     text = text[:pos]+link+text[pos:]
     for e in entries:
         if not e.heading.startswith('#'):
@@ -181,6 +188,15 @@ def main(write=False):
                    '<details id="directory"><summary>Search beyond TCM Way</summary>\n'
                    '<p>Choose a library or institution. Enter your own words there. Source links open in a new tab.</p>\n'
                    +directory+'\n</details>\n'+END+bottom)
+    # Match the initial filter dimensions before the search script is ready.
+    groups = dict.fromkeys(["All", *(entry.group for entry in ENTRIES)])
+    buttons = ''.join(f'<button type="button">{esc(group)}</button>' for group in groups)
+    for pattern, value in (
+            (r'(<div class="filters" role="group" aria-label="Browse by topic">).*?(</div>)',buttons),
+            (r'(<p id="status" role="status" aria-live="polite">).*?(</p>)',f'{len(ENTRIES)} entries')):
+        edits[file], count = re.subn(pattern,lambda m:m[1]+value+m[2],edits[file])
+        if count != 1:
+            raise ValueError('Expected one term search panel')
     player = site / 'podcast/index.html'
     bundle = podcast_lookup(edits[file])
     edits[site / 'js/podcast-term-lookup.js'] = bundle

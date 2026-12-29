@@ -116,6 +116,96 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "#31 returned"):
             gate.verify_indexes(self.site, self.inventory())
 
+    def reader_scripts(self):
+        (self.site / "js").mkdir()
+        for name in gate.READER_SCRIPTS:
+            (self.site / "js" / f"{name}.js").write_bytes(b"abc")
+
+    def test_reader_cache_only_changes_local_source_attributes(self):
+        self.reader_scripts()
+        prefix = ('<!-- <script src="/js/term-lookup.js?v=comment"></script> -->\r\n'
+                  '<script>const s = \'<script src="/js/read-aloud.js?v=demo">\';</script>'
+                  '<script src="https://example.org/js/listen.js?v=third"></script>\r\n'
+                  '<span>Yīn · 阴 — /js/reader-events.js?v=literal</span>\r\n')
+        links = ('<script defer src="/js/reader-events.js?v=20261222-r1"></script>\r\n'
+                 '<script\n src=\'/js/term-lookup.js\'></script>')
+        self.post.write_bytes((prefix + links).encode())
+        self.assertEqual(gate.version_readers(self.site), (1, 2))
+        tagged = links.replace("20261222-r1", "ba7816bf8f01").replace("lookup.js", "lookup.js?v=ba7816bf8f01")
+        self.assertEqual(self.post.read_bytes(), (prefix + tagged).encode())
+        self.assertEqual(gate.version_readers(self.site), (0, 0))
+        (self.site / "js/term-lookup.js").write_bytes(b"abcd")
+        self.assertEqual(gate.version_readers(self.site), (1, 1))
+        self.assertIn("term-lookup.js?v=88d4266fd4e6", self.post.read_text())
+        self.assertIn("reader-events.js?v=ba7816bf8f01", self.post.read_text())
+
+    def test_narration_fallback_uses_same_player_and_hash(self):
+        self.reader_scripts()
+        legacy = self.site / "js/listen.js"
+        legacy.write_bytes(b"legacy")
+        retry = self.site / "js/read-aloud-fallback.js"
+        tag = """<script src="/js/read-aloud.js?v=old" onerror="this.onerror=null;this.src='/js/listen.js?v=old'"></script>"""
+        expected = ("""<script src="/js/read-aloud.js?v=ba7816bf8f01" onerror="this.onerror=null;"""
+                    """const retry=document.createElement('script');retry.src='/js/read-aloud-fallback.js?v=ba7816bf8f01';"""
+                    """this.after(retry)"></script>""")
+        self.post.write_text(tag)
+        self.assertEqual(gate.version_readers(self.site), (1, 2))
+        self.assertEqual(self.post.read_text(), expected)
+        self.assertEqual(retry.read_bytes(), b"abc")
+        self.assertEqual(gate.version_readers(self.site), (0, 0))
+        (self.site / "js/read-aloud.js").write_bytes(b"abcd")
+        self.assertEqual(gate.version_readers(self.site), (1, 2))
+        self.assertEqual(self.post.read_text(), expected.replace("ba7816bf8f01", "88d4266fd4e6"))
+        self.assertEqual(retry.read_bytes(), b"abcd")
+        self.assertEqual(legacy.read_bytes(), b"legacy")
+
+    def test_narration_fallback_only_for_real_legacy_handlers(self):
+        self.reader_scripts()
+        tag = """<script src="/js/read-aloud.js?v=old" onerror="this.onerror=null;this.src='/js/listen.js?v=old'"></script>"""
+        self.notice.write_text(tag)
+        self.post.write_text("<!-- " + tag + " -->")
+        self.assertEqual(gate.version_readers(self.site), (0, 0))
+        self.assertEqual(self.notice.read_text(), tag)
+        self.assertFalse((self.site / gate.RETRY_FILE).exists())
+        for invalid in (tag.replace("this.onerror=null;", ""), tag.replace("read-aloud", "reader-events"),
+                        tag.replace("onerror=", 'onerror="extra" onerror='), tag.replace("v=old'", "v=old&extra'")):
+            with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, "fallback"):
+                self.post.write_text(invalid)
+                gate.version_readers(self.site)
+
+    def test_narration_fallback_cannot_shadow_existing_file(self):
+        self.reader_scripts()
+        retry = self.site / gate.RETRY_FILE
+        retry.write_bytes(b"reserved")
+        (self.site / "feed.xml").symlink_to("rss.xml")
+        (self.site / "rss.xml").write_text("<rss/>")
+        with self.assertRaisesRegex(ValueError, "reserved"):
+            gate.release(self.site, self.manifest)
+        self.assertEqual(retry.read_bytes(), b"reserved")
+        self.assertFalse(self.manifest.exists())
+
+    def test_reader_cache_excludes_hold_and_all_writeback_pages(self):
+        self.reader_scripts()
+        pages = [self.notice] + [self.site / name for name in gate.GENERATED if name.endswith(".html")]
+        tag = '<script defer src="/js/reader-events.js?v=before"></script>'
+        for page in pages:
+            page.parent.mkdir(exist_ok=True, parents=True)
+            page.write_text(tag)
+        self.assertEqual(gate.version_readers(self.site), (0, 0))
+        self.assertTrue(all(page.read_text() == tag for page in pages))
+        (self.site / "archive.html").write_text("<article><a data-term-lookup></a></article>" + tag)
+        with self.assertRaisesRegex(ValueError, "writeback"):
+            gate.version_readers(self.site)
+
+    def test_cache_rejects_invalid_script_or_unexpected_parameters(self):
+        self.reader_scripts()
+        self.post.write_text('<script src="/js/term-lookup.js?v=1&amp;mode=two"></script>')
+        with self.assertRaisesRegex(ValueError, "Unexpected reader script URL"):
+            gate.version_readers(self.site)
+        (self.site / "js/term-lookup.js").unlink()
+        with self.assertRaisesRegex(ValueError, "Invalid reader script"):
+            gate.version_readers(self.site)
+
     def test_workflow_order(self):
         workflow = (gate.SOURCE / ".github/workflows/deploy.yml").read_text()
         checks = ["verify-category-registry.py", "scripts/verify-release.py", "du -sm",

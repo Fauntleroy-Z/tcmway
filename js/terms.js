@@ -119,6 +119,7 @@
       node.scrollIntoView({block:'start'});
     }
   }
+  rail.replaceChildren();
   for (const name of groups) {
     const button = document.createElement('button');
     button.type='button';

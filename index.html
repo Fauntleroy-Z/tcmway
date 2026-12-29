@@ -26,9 +26,69 @@
   <link rel="stylesheet" href="/assets/journal/home.css">
 <link rel="stylesheet" href="/assets/journal/brand-restoration.css">
 <style>
-.journal-home .podcast-actions{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
-.journal-home .sound .try-awake{min-height:44px;border-color:#c3d1bc;color:#fff9ea;background:transparent;text-align:center;white-space:normal}
-.journal-home .sound .try-awake:hover{background:#334b3c}
+/* The current feature, episode and glossary share one heading. */
+.journal-home .hero{grid-template-areas:"cover art";padding-block:22px 34px;align-items:center}
+.journal-home .covercopy,.journal-home .hero figure{min-width:0}
+.journal-home .front-latest{border-bottom:1px solid #a5ae9f;margin-bottom:clamp(21px,2vw,29px)}
+.journal-home .front-latest a{display:grid;align-items:center;gap:14px;grid-template-columns:auto minmax(0,1fr) auto;min-height:50px;padding:4px 0 9px;text-decoration:none}
+.journal-home .front-latest span{font:650 11px/1.4 var(--mono);color:var(--rust);letter-spacing:.075em;text-transform:uppercase}
+.journal-home .front-latest b{font:620 16px/1.25 var(--sans);letter-spacing:-.015em;overflow-wrap:anywhere}
+.journal-home .front-latest i{font:21px/1 var(--sans)}
+.journal-home .front-latest a:hover b{text-decoration:underline}
+.journal-home .hero h1{font-size:clamp(55px,7vw,98px);letter-spacing:-.06em}
+.journal-home .hero h1 a{display:block}
+.journal-home .hero h1 span:last-child{font-size:clamp(35px,4.65vw,66px);line-height:1.04;letter-spacing:-.051em;text-wrap:balance;max-width:15ch}
+.journal-home .hero .meta{font-size:11px;letter-spacing:.065em}
+.journal-home .hero .pair,.journal-home .lex{max-width:460px;gap:10px}
+.journal-home .hero .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px}
+.journal-home .hero .action{min-height:49px;padding:9px 11px;gap:8px;flex-wrap:wrap;line-height:1.25}
+.journal-home .hero .action small{font:500 14px/1.25 var(--sans)}
+.journal-home .hero .action i{flex:none}
+.journal-home .lex{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:6px}
+.journal-home .lex a{min-height:44px;display:block;padding:12px 0;text-underline-offset:4px;text-decoration-thickness:1px}
+.journal-home .lex .look-up{font:500 20px/1.2 var(--serif)}
+.journal-home .lex .look-up span{font:15px var(--sans)}
+.journal-home .lex .path-shortcut{font:600 14px/1.4 var(--sans);color:#425849}
+.journal-home .lex a:hover{text-decoration-thickness:2px}
+.journal-home .hero .poster-link{display:block;text-decoration:none}
+.journal-home .hero .figcap{font-size:10px;letter-spacing:.06em;flex-wrap:wrap}
+.journal-home .hero .poster-link:hover .plate{box-shadow:6px 9px 0 #643d3459}
+.journal-home .hero .poster-link:hover + .figcap span:first-child{text-decoration:underline}
+.journal-home .hero .poster-link:focus-visible{outline-offset:2px}
+/* Keep the five generated links intact. The newest and both cover features
+   already have visible links above, so they need no second title below. */
+.journal-home:has(.front-latest) #latest-articles li:first-child,
+.journal-home:has(.read[href="/posts/79-jin-and-ye.html"]) #latest-articles li:has(>a[href="/posts/79-jin-and-ye.html"]),
+.journal-home:has(.lead-story[href$="/posts/78-major-snow.html"]) #latest-articles li:has(>a[href="/posts/78-major-snow.html"]){display:none}
+@media(max-width:920px){
+ .journal-home .hero .action{font-size:15px;padding-inline:5px;gap:6px}
+ .journal-home .hero .action small{font-size:12px}
+ .journal-home .hero .meta{font-size:10px}
+ .journal-home .hero .figcap{font-size:9px}
+ .journal-home .front-latest a{gap:10px}
+ .journal-home .front-latest b{font-size:15px}
+ .journal-home .lex .look-up{font-size:18px}
+ .journal-home .lex .path-shortcut{font-size:13px}
+}
+@media(max-width:640px){
+ .journal-home .hero{grid-template-areas:"cover" "art";padding-block:6px 25px;row-gap:15px}
+ .journal-home .front-latest a{min-height:49px;padding-bottom:6px;gap:10px}
+ .journal-home .front-latest b{font-size:14px}
+ .journal-home .front-latest span{font-size:10px}
+ .journal-home .front-latest{margin-bottom:19px}
+ .journal-home .hero h1 span:first-child{letter-spacing:-.055em}
+ .journal-home .hero h1 span:last-child{font-size:clamp(29px,7.2vw,43px);max-width:none}
+ .journal-home .hero .pair{margin-top:16px}
+ .journal-home .hero .action{font-size:16px;min-height:48px}
+ .journal-home .hero .action small{font-size:13px}
+ .journal-home .lex{margin-top:5px}
+}
+@media(max-width:365px),(min-width:641px) and (max-width:720px){
+ .journal-home .hero .action i{display:none}
+ .journal-home .hero .action{font-size:14px}
+ .journal-home .hero .action small{font-size:12px}
+ .journal-home .hero .meta{font-size:9px}
+}
 </style>
 <script defer src="/js/reader-events.js?v=20261220-r1"></script>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -46,20 +106,22 @@
 <nav class="tcm-navigation" aria-label="Primary"><a href="/archive.html">Archive</a><a href="/start-here.html">Start Here</a><a href="/podcast/">Podcast</a><a href="/library/">My library</a><a href="/about.html"><img width="26" height="26" loading="lazy" src="/images/ollie-mini-80.png" alt=""> About</a></nav></div></div></header>
 <main class="journal-home" id="main-content" tabindex="-1">
 <section class="hero home-wrap" aria-labelledby="feature">
-<div class="covercopy"><p class="meta">Featured article · December 10, 2026</p>
+<div class="covercopy">
+<div class="front-latest"><a href="/posts/81-listening-and-smelling.html"><span>Latest</span><b>Listening and Smelling in TCM Diagnosis</b><i aria-hidden="true">↗</i></a></div>
+<p class="meta" id="episode">Featured · East &amp; Inner · Episode 30</p>
 <h1 id="feature"><a href="/posts/79-jin-and-ye.html"><span>Jin and Ye:</span> <span>Why Two Words for Body Fluids?</span></a></h1>
 <p class="deck">Turn to “body fluids” in an English glossary of Chinese medicine and you may find both <i>jin</i> and <i>ye</i> under the same heading.</p>
-<div class="pair"><a class="action read" href="/posts/79-jin-and-ye.html" aria-describedby="feature"><i aria-hidden="true" class="book"></i>Read the story <small>· 10 min</small></a></div></div>
-<figure><div class="poster"><div class="plate"><img src="/images/comic-79-bw.webp" srcset="/images/mobile/fluids-448.webp 448w, /images/mobile/fluids-560.webp 560w, /images/comic-79-bw.webp 800w" sizes="(max-width: 640px) 42vw, (max-width: 1380px) 27vw, 372px" fetchpriority="high" alt="Ollie compares jin and ye in his glossary and the Spiritual Pivot." width="800" height="800"></div></div>
-<figcaption class="figcap"><span>Artwork from the article</span><span>TCM Way · No. 79</span></figcaption></figure>
-<aside class="sound" aria-labelledby="episode"><div><p class="sound-meta"><span class="sound-mark" aria-hidden="true">▮▥▮</span>East &amp; Inner · Episode 30</p>
-<h2 id="episode">Jin and Ye: Why Two Words for Body Fluids?</h2></div>
-<div class="podcast-actions">
-<a class="action listen" href="/podcast/#ep30" aria-describedby="episode"><i class="tri" aria-hidden="true"></i>Listen to the episode <small>· 20:29</small></a>
-<a class="action try-awake" href="/experiences/three-am.html">Try Awake at 3 AM <span aria-hidden="true">→</span></a>
+<div class="pair">
+<a class="action read" href="/posts/79-jin-and-ye.html" aria-describedby="feature"><i aria-hidden="true" class="book"></i>Read <small>· 10 min</small></a>
+<a class="action listen" href="/podcast/#ep30" aria-describedby="episode feature"><i class="tri" aria-hidden="true"></i>Listen <small>· 20:29</small></a>
 </div>
-<p class="sound-source">Companion article <a href="/posts/79-jin-and-ye.html">Jin and Ye ↗</a> <a class="path-shortcut" href="/podcast/">All episodes →</a></p>
-</aside>
+<div class="lex">
+<a class="look-up" href="/terms/#fluids">Look up <em>jin</em> and <em>ye</em> <span aria-hidden="true">↗</span></a>
+<a class="path-shortcut" href="/podcast/">All episodes <span aria-hidden="true">→</span></a>
+</div>
+</div>
+<figure><a class="poster-link" href="/posts/79-jin-and-ye.html" aria-label="Read the companion article" aria-describedby="feature"><div class="poster"><div class="plate"><img src="/images/comic-79-bw.webp" srcset="/images/mobile/fluids-448.webp 448w, /images/mobile/fluids-560.webp 560w, /images/comic-79-bw.webp 800w" sizes="(max-width: 640px) 42vw, (max-width: 1380px) 27vw, 372px" fetchpriority="high" alt="Ollie compares jin and ye in his glossary and the Spiritual Pivot." width="800" height="800"></div></div></a>
+<figcaption class="figcap"><span>Artwork from the article</span><span>No. 79 · December 10, 2026</span></figcaption></figure>
 </section>
 <aside class="author-intro home-wrap" aria-labelledby="author-intro"><img src="/images/ollie-hero-240.webp" alt="Ollie, the golden screech owl wearing the yin-yang pendant" width="240" height="240"><div><h2 id="author-intro">Who is Ollie?</h2><p>Ollie is my pen name. I am Chinese, I work in international trade during the day, and I have studied Chinese medicine independently for years.</p><div class="author-links"><a href="/about.html">Meet the author →</a><a href="/about-owl.html">Meet the owl →</a><a href="/peilan/">Try Peilan · 6 min of fiction →</a></div></div></aside>
 <section class="home-wrap latest" aria-labelledby="new"><div class="section-head"><h2 id="new">Culture &amp; everyday life</h2><a class="textlink" href="https://tcmway.net/archive.html">Full archive ↗</a></div>
@@ -69,6 +131,7 @@
 <section class="paths" aria-labelledby="themes"><div class="home-wrap path-grid"><div><h2 id="themes">Reading paths</h2><a class="textlink" href="https://tcmway.net/start-here.html">New here? Start here ↗</a></div>
 <ul class="list">
 <li><a href="https://tcmway.net/sleep-energy.html">Sleep &amp; Energy <span aria-hidden="true">↗</span></a></li>
+<li><a class="try-awake" href="/experiences/three-am.html">Try Awake at 3 AM <span aria-hidden="true">→</span></a></li>
 <li><a href="https://tcmway.net/cold-circulation.html">Cold &amp; Circulation <span aria-hidden="true">↗</span></a></li>
 <li><a href="/digestion-appetite.html">Digestion &amp; Appetite <span aria-hidden="true">↗</span></a></li>
 <li><a href="https://tcmway.net/mind-emotion.html">Mind &amp; Emotion <span aria-hidden="true">↗</span></a></li>

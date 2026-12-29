@@ -85,7 +85,7 @@ ENTRIES = (
           "The journal uses Spiritual Pivot as an English gloss. The UC Press catalogue uses Ling Shu. Checking the title and translator will help you identify the edition.",
           "50","The Lingshu Gives You the Map and the Craft","13",
           (("University of California Press","Ling Shu · ISBN 9780520292253",UC+"ling-shu/hardcover"),),("suwen","fluids")),
-    Entry("fluids","Jin and ye","津液","jīn yè","Foundations","jinye|jin ye|jin|ye|body fluids|thin fluids|thick fluids|津|液",
+    Entry("fluids","Jin and ye","津液","jīn yè","Foundations","jinye|jin ye|jin & ye|jin|ye|body fluids|thin fluids|thick fluids|津|液",
           "Why do two words sometimes become one?",
           "In our reading of the Lingshu, watch for the switch between jin and ye as a pair and jinye as a collective term. Compare the collective term in WHO entry 226 with the separate entries 248 and 249.",
           "79","#how-modern-terminology-handles-the-pair","30",

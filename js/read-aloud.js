@@ -79,10 +79,26 @@
       '.post-nav', '.sources', '.ollie-speaks',
       '.reader-context', '.reader-tools', '.reader-credit', '.reader-further', '.related-posts', '[data-tcmway-newsletter-cta]',
       '.comic-break', 'img', 'audio', 'figure',
-      '.sign', '[data-reader-extra]'
+      '.sign', '[data-reader-extra]', '.cta-subscribe', 'script', 'style', 'template', 'noscript'
     ];
     removals.forEach(sel => {
       clone.querySelectorAll(sel).forEach(el => el.remove());
+    });
+
+    // A few legacy templates put navigation and feedback inside the article.
+    // Match whole controls only. Leave mixed paragraphs and notices intact.
+    const controls = new Set([
+      '← Back to Home',
+      'Subscribe via RSS',
+      'Share on Twitter · Reddit · Email',
+      'Enjoyed this? Share it. Twitter Reddit Email',
+      'Enjoyed this? Subscribe via RSS — new articles delivered to your feed reader. Have a question? Reply by email — good questions become future articles.',
+      'Have a question? Want to share your own experience with music and healing? Write to Ollie — I read every letter.'
+    ]);
+    clone.querySelectorAll('p, div').forEach(el => {
+      if (el.querySelector('a[href]') && controls.has(el.textContent.replace(/\s+/g, ' ').trim())) {
+        el.remove();
+      }
     });
 
     let text = clone.textContent || '';

@@ -1,6 +1,14 @@
 /* Words in context. Native details stay readable with JavaScript disabled. */
 body{--green:#21493b;--rust:#924022;--line:#c9caba;--sub:#4f6056;color:#1b342b;background:#f9f7ef}
 [hidden]{display:none!important}
+.search-pending .tools[hidden]{display:block!important;visibility:hidden}
+.search-offline { position: relative; }
+.search-offline > :not(.search-help) { visibility: hidden; }
+.search-offline .search-help {
+  position: absolute; inset: 0; display: grid; align-content: center;
+  margin: 0; padding: 0 12px; border-left: 3px solid currentColor;
+  font-size: 1rem; line-height: 1.4;
+}
 main{width:min(820px,100% - 44px);margin:0 auto 56px}
 .tcm-topline{min-height:72px;border-bottom:1px solid var(--line)}
 .tcm-wordmark img{width:70px;height:70px;border-radius:50%}

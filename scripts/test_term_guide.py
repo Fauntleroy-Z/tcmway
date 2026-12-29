@@ -9,6 +9,18 @@ import unittest
 import term_guide as guide
 
 class GuideTests(unittest.TestCase):
+    def test_single_concept_toolbar(self):
+        markup = '<head></head><div class="reader-tools"></div>'
+        for entry in guide.ENTRIES:
+            label = 'Look up jin and ye' if entry.key == 'fluids' else 'Look up a term'
+            result = guide.patch_article(markup, [entry])
+            self.assertIn(f'href="/terms/#{entry.key}">{label}</a>', result)
+            self.assertEqual(guide.patch_article(result, [entry]), result)
+            restored = guide.patch_article(result, [])
+            self.assertEqual(restored.count("data-term-lookup"), 1)
+            self.assertIn('>Look up a term</a>', restored)
+        self.assertIn('>Look up a term</a>', guide.patch_article(markup, list(guide.ENTRIES)))
+
     def test_rebuild(self):
         with redirect_stdout(io.StringIO()):
             guide.main()

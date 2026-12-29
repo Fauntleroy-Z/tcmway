@@ -254,6 +254,7 @@ def assign_categories(articles):
 # ─── Generate Archive ───
 # Search spellings not always present in English headlines or summaries.
 ARCHIVE_TERMS = {
+    "05": "waking at 3am",
     "09": "Shanghan Lun six stages",
     "16": "yinyang",
     "17": "wu xing five phases",
@@ -275,7 +276,8 @@ ARCHIVE_TERMS = {
     "76": "tai yang wei qi",
     "77": "yang ming constipation",
     "78": "da xue solar term 大雪 255 degrees",
-    "79": "jin ye Ling Shu",
+    "79": "jin ye Ling Shu 津液",
+    "81": "wen zhen wén zhěn wèn zhěn 闻诊 聞診 问诊 問診",
     "80": "dong zhi winter solstice solar term 冬至 winter chart nine nines 数九 81 petals 八十一瓣 jiujiu xiaohantu 九九消寒图",
 }
 
@@ -323,7 +325,7 @@ def generate_archive(articles, cat_map, uncategorized=None):
 </script>
 <link rel="stylesheet" href="/css/mobile-accessibility.css?v=20261128-skip-link">
 <link rel="stylesheet" href="/assets/journal/brand-restoration.css?v=20261213">
-<script defer src="/js/terms.js?v=20261227" fetchpriority="high"></script>
+<script defer src="/js/terms.js?v=c02b25b57420" fetchpriority="high"></script>
 <script defer src="/js/archive-search.js?v=20261227-m1" fetchpriority="high"></script>
 <script defer src="/js/tcm-measure.js?v=20261220" data-site-tag="G-G9S528TPWH"></script>
 <script defer src="/js/reader-events.js?v=20261222-r1"></script>
@@ -433,6 +435,17 @@ def update_homepage(cat_map, articles):
         links = [f'<li><a href="/posts/{item["file"]}">{escape(unescape(item["title"]))}</a></li>' for item in latest]
         html = re.sub(r'(<ul id="latest-articles">).*?(</ul>)',
                       lambda match: match[1] + "\n" + "\n".join(links) + "\n" + match[2], html, count=1, flags=re.S)
+
+        # The cover keeps its article/episode pair. Refresh the independent
+        # Latest link with the same ordering and escaped text as the list.
+        if '<div class="front-latest">' in html:
+            new = latest[0]
+            banner = (f'<div class="front-latest"><a href="/posts/{new["file"]}">'
+                      f'<span>Latest</span><b>{escape(unescape(new["title"]))}</b>'
+                      '<i aria-hidden="true">↗</i></a></div>')
+            html, count = re.subn(r'<div class="front-latest">.*?</div>', lambda _: banner, html, flags=re.S)
+            if count != 1:
+                raise ValueError("Expected one current article in the cover")
 
     # --- Recent posts: rebuild the next 5 after the hero ---
     # The hero owns the latest article. Recent must start at #2 so the same

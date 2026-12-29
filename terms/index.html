@@ -10,9 +10,26 @@
 <link rel="icon" href="/images/brand/favicon.png">
 <link rel="stylesheet" href="/css/mobile-accessibility.css?v=20261118-a11y">
 <link rel="stylesheet" href="/assets/journal/theme.css">
-<link rel="stylesheet" href="/css/terms.css?v=2">
+<link rel="stylesheet" href="/css/terms.css?v=759518a0b0d0">
 <script defer src="/js/guide-votes.js?v=1"></script>
-<script defer src="/js/terms.js?v=20261227"></script>
+<script>
+document.documentElement.classList.add('search-pending');
+document.addEventListener('DOMContentLoaded', () => {
+  const panel = document.querySelector('[role="search"][hidden]');
+  if (panel) {
+    panel.classList.add('search-offline');
+    panel.removeAttribute('role');
+    panel.removeAttribute('aria-label');
+    panel.hidden = false;
+    const note = document.createElement('p');
+    note.textContent = 'Search is unavailable. Browse the list below or use Find in Page.';
+    note.className = 'search-help';
+    panel.append(note);
+  }
+  document.documentElement.classList.remove('search-pending');
+}, {once: true});
+</script>
+<script defer src="/js/terms.js?v=c02b25b57420"></script>
 <script defer src="/js/app-navigation.js?v=20261220-r1"></script>
 </head>
 <body>
@@ -28,8 +45,8 @@
 <div class="tools" role="search" aria-label="Term guide" hidden>
 <div class="query"><label for="lookup">Find a term</label><input type="search" id="lookup" placeholder="Try qi or Suwen" autocomplete="off" spellcheck="false" autocapitalize="off" maxlength="96" aria-controls="entries"><button type="button" id="clear" aria-label="Clear search and show all entries">Clear</button></div>
 <p class="hint">English, pinyin or Chinese. The guide matches your search in this tab.</p>
-<div class="filters" role="group" aria-label="Browse by topic"></div>
-<p id="status" role="status" aria-live="polite"></p>
+<div class="filters" role="group" aria-label="Browse by topic"><button type="button">All</button><button type="button">Foundations</button><button type="button">Texts</button><button type="button">Calendar</button><button type="button">Practices</button></div>
+<p id="status" role="status" aria-live="polite">17 entries</p>
 </div>
 <section id="entries" aria-label="Reading notes">
 <!-- REFERENCE CARDS -->
@@ -154,7 +171,7 @@
 <a href="#fluids">Jin and ye</a>
 </div>
 <a class="permalink" href="/terms/#lingshu">Link to this entry</a></div></details>
-<details class="entry" id="fluids" data-group="Foundations" data-aliases="jinye|jin ye|jin|ye|body fluids|thin fluids|thick fluids|津|液">
+<details class="entry" id="fluids" data-group="Foundations" data-aliases="jinye|jin ye|jin &amp; ye|jin|ye|body fluids|thin fluids|thick fluids|津|液">
 <summary><span class="entry-name">Jin and ye</span><span class="reading"><span lang="zh-Hans">津液</span> · jīn yè</span></summary>
 <div class="entry-body">
 <h3>Why do two words sometimes become one?</h3><p>In our reading of the Lingshu, watch for the switch between jin and ye as a pair and jinye as a collective term. Compare the collective term in WHO entry 226 with the separate entries 248 and 249.</p>

@@ -1,0 +1,26 @@
+/* Preserve the original lookup position and keep the audible versions distinct. */
+main :is(.reader-tools,.article-tools) a[data-after-lookup] {
+  text-align:center; max-width:100%; flex-wrap:wrap; justify-content:center;
+}
+main a[data-after-lookup] .episode-time {font-variant-numeric: tabular-nums}
+@media (max-width: 560px) {
+  main :is(.reader-tools,.article-tools):has([data-after-lookup]) {column-gap:6px}
+  main :is(.reader-tools,.article-tools):has([data-after-lookup]) :is(a,button) {
+    padding-inline:7px; min-height:44px;
+  }
+  main :is(.reader-tools,.article-tools) a[data-after-lookup] {
+    flex-direction:column; gap:1px; line-height:1.15; padding-block:4px;
+  }
+  main a[data-after-lookup] .episode-time {font-size:12px; font-weight:550}
+  main .article-tools:has([data-after-lookup]) .article-audio-status:empty {position:absolute}
+}
+@media (min-width: 350px) and (max-width: 389px) {
+  main .article-tools:has([data-after-lookup]) :is(a,button) {padding-inline:5px}
+  main .article-tools:has([data-after-lookup]) .article-read-aloud {gap:3px}
+}
+@media (max-width: 349px) {
+  main :is(.reader-tools,.article-tools):has([data-after-lookup]) :is(a,button) {flex-grow:1}
+  main :is(.reader-tools,.article-tools) a[data-after-lookup] {
+    flex-basis:100%; flex-direction:row; gap:8px;
+  }
+}

@@ -7,6 +7,7 @@ import ast
 from datetime import date, datetime
 from email.utils import parsedate_to_datetime
 import hashlib
+from html.parser import HTMLParser
 import os
 from pathlib import Path
 import re
@@ -216,6 +217,100 @@ def validate_package(site, *, check_size=True):
     print(f"Staged file bytes: {total} / {MAX_BYTES}")
 
 
+# These bundled scripts still use fixed migration tags in source HTML. Stamp the
+# isolated reader copies only. The index generator and the withdrawn notice own
+# their original references, and the release workflow can write indexes back.
+READER_SCRIPTS = ("read-aloud", "listen", "reader-events", "term-lookup")
+RETRY_FILE = "js/read-aloud-fallback.js"
+RETRY_HANDLER = ("this.onerror=null;const retry=document.createElement('script');"
+                 f"retry.src='/{RETRY_FILE}?v=VERSION';this.after(retry)")
+STAGED_RETRY = re.compile(re.escape(RETRY_HANDLER).replace("VERSION", "[0-9a-f]{12}"))
+
+
+class ReaderScripts(HTMLParser):
+    """Locate real script attributes without reserializing any other markup."""
+
+    def __init__(self, page, versions):
+        super().__init__(convert_charrefs=False)
+        self.versions = versions
+        self.starts = [0] + [m.end() for m in re.finditer("\n", page)]
+        self.edits = []
+        self.retry = False
+        self.feed(page)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        if tag != "script":
+            return
+        values = dict(attrs)
+        src = values.get("src") or ""
+        if not src.startswith("/js/"):
+            return
+        path = urlsplit(src).path
+        if path not in self.versions:
+            return
+        raw = self.get_starttag_text()
+        line, col = self.getpos()
+        offset = self.starts[line - 1] + col
+        require(re.fullmatch(re.escape(path) + r"(?:\?v=[\w.-]+)?", src),
+                f"Unexpected reader script URL: {src}")
+        attr = re.search(r"""\ssrc\s*=\s*(['"])(.*?)\1""", raw, re.I)
+        require(attr and attr[2] == src, f"Unexpected reader script attribute: {src}")
+        self.edits.append((offset + attr.start(2), offset + attr.end(2), self.versions[path]))
+        # Changing src on a failed script does not start another load. Insert a
+        # fresh script once, and use the same event-safe player on both paths.
+        handler = values.get("onerror") or ""
+        if "/js/listen.js" in handler or RETRY_FILE in handler:
+            legacy = re.fullmatch(r"this\.onerror=null;this\.src='/js/listen\.js(?:\?v=[\w.-]+)?'", handler)
+            require(path == "/js/read-aloud.js" and (legacy or STAGED_RETRY.fullmatch(handler))
+                    and raw.count(handler) == 1 and sum(k == "onerror" for k, _ in attrs) == 1,
+                    "Unexpected narration fallback")
+            start = offset + raw.index(handler)
+            version = self.versions[path].split("?v=")[1]
+            self.edits.append((start, start + len(handler), RETRY_HANDLER.replace("VERSION", version)))
+            self.retry = True
+
+
+def version_readers(site):
+    versions = {}
+    for name in READER_SCRIPTS:
+        path = site / "js" / f"{name}.js"
+        require(path.is_file() and not path.is_symlink(), f"Invalid reader script: {name}")
+        url = "/" + path.relative_to(site).as_posix()
+        versions[url] = url + "?v=" + hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+    documents = references = retries = 0
+    for path in sorted(site.rglob("*.html")):
+        relative = path.relative_to(site).as_posix()
+        if relative == "posts/" + HOLD:
+            continue
+        require(not path.is_symlink(), f"Unexpected reader link: {relative}")
+        page = path.read_bytes().decode("utf-8")
+        if relative in GENERATED:
+            # A generated listing never reads an article, narrates it, or emits
+            # article-to-episode events. Fail if that boundary ever changes.
+            require(not re.search(r'<article\b(?:(?!</article>).)*?\bdata-term-lookup\b|/js/(?:read-aloud(?:-fallback)?|listen)\.js',
+                                  page, re.I | re.S),
+                    f"Reader markup in writeback index: {relative}")
+            continue
+        updated = page
+        scripts = ReaderScripts(page, versions)
+        retries += scripts.retry
+        for start, end, url in sorted(scripts.edits, reverse=True):
+            if page[start:end] != url:
+                updated = updated[:start] + url + updated[end:]
+                references += 1
+        if page != updated:
+            path.write_bytes(updated.encode("utf-8"))
+            documents += 1
+    if retries:
+        # Never check in a duplicate player or re-enable the legacy listen.js.
+        retry = site / RETRY_FILE
+        require(not retry.is_symlink(), "Invalid narration fallback link")
+        shutil.copyfile(site / "js/read-aloud.js", retry)
+    print(f"Reader cache: {references} references in {documents} staged pages, {retries} with retry")
+    return documents, references
+
+
 def release(site, manifest):
     require(not (site / ".git").exists() and site != SOURCE and SOURCE not in site.parents,
             "Use an isolated filtered staging directory outside the source checkout")
@@ -226,6 +321,7 @@ def release(site, manifest):
     else:
         require(alias.read_bytes() in (b"rss.xml", (site / "rss.xml").read_bytes()), "Invalid feed.xml copy")
     validate_package(site, check_size=False)
+    require(not (site / RETRY_FILE).exists(), "Narration fallback is reserved for build output")
     posts = inventory(site, registry(), datetime.now(ZoneInfo("Asia/Shanghai")).date())
     with TemporaryDirectory(dir=site.parent) as tmp:
         work = Path(tmp)
@@ -245,6 +341,7 @@ def release(site, manifest):
     if alias.is_symlink():
         alias.unlink()
     shutil.copyfile(site / "rss.xml", alias)  # Also handles checkouts with core.symlinks=false.
+    version_readers(site)
     # Only the isolated Pages output is packed. Source HTML, indexes and writeback stay separate.
     subprocess.run([sys.executable, "-B", str(SOURCE / "scripts/library_pack.py"), str(site)], check=True)
     validate_package(site)
