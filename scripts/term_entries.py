@@ -121,7 +121,7 @@ ENTRIES = (
     Entry("moxa","Moxibustion","艾灸","ài jiǔ","Practices","ai jiu|aijiu|moxa|mugwort",
           "What should I look up in a medical library?",
           "Mugwort is the plant. The story calls the prepared material moxa. To look up the practice in a medical library, try the subject heading Moxibustion.",
-          "46","The Smoldering Secret of the Golden Mugwort","10",(mesh("009071","Moxibustion"),),("mencius",)),
+          "46","Mugwort, Moxa, and the Two Halves of Zhenjiu","10",(mesh("009071","Moxibustion"),),("mencius",)),
     Entry("mencius","Mencius","孟子","Mèngzǐ","Texts","meng zi|mengzi|li lou|li lou shang|4a.9|mugwort",
           "Why does Mencius mention mugwort?",
           "Our essay quotes a line about aged mugwort. Read the comparison in context in Robert Eno’s translation of Mencius, section 4A.9. What is Mencius asking rulers to consider?",
