@@ -6,7 +6,7 @@
     <link>https://tcmway.net/</link>
     <atom:link href="https://tcmway.net/rss.xml" rel="self" type="application/rss+xml"/>
     <language>en</language>
-    <lastBuildDate>Sat, 26 Dec 2026 00:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 00:00:00 +0800</lastBuildDate>
     <image>
   <url>https://tcmway.net/images/brand/logo-tcmway-header.png</url>
   <title>TCM Way</title>
@@ -14,7 +14,14 @@
 </image>
 <generator>TCM Way</generator>
   
-                                                          <item>
+                                                            <item>
+    <title>Minor Cold: Three Birds on the Chinese Calendar</title>
+    <link>https://tcmway.net/posts/82-xiaohan.html</link>
+    <description>What is Minor Cold? Read the three bird signs in the Chinese almanac and see how they fit alongside the exact solar date and the view from your own window.</description>
+    <pubDate>Tue, 29 Dec 2026 00:00:00 +0800</pubDate>
+    <guid>https://tcmway.net/posts/82-xiaohan.html</guid>
+  </item>
+<item>
     <title>Listening and Smelling in TCM Diagnosis</title>
     <link>https://tcmway.net/posts/81-listening-and-smelling.html</link>
     <description>What can a voicemail tell you about a change in voice? Follow Maya as she separates what she hears and smells from what a TCM practitioner needs to ask.</description>
