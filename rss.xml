@@ -6,7 +6,7 @@
     <link>https://tcmway.net/</link>
     <atom:link href="https://tcmway.net/rss.xml" rel="self" type="application/rss+xml"/>
     <language>en</language>
-    <lastBuildDate>Tue, 29 Dec 2026 00:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 00:00:00 +0800</lastBuildDate>
     <image>
   <url>https://tcmway.net/images/brand/logo-tcmway-header.png</url>
   <title>TCM Way</title>
@@ -14,7 +14,14 @@
 </image>
 <generator>TCM Way</generator>
   
-                                                            <item>
+                                                              <item>
+    <title>The Four Examinations, Together</title>
+    <link>https://tcmway.net/posts/83-four-examinations.html</link>
+    <description>How do the four examinations in Chinese medicine fit together? A whispered reply, a cold carton of milk and a question about pickles show why context matters.</description>
+    <pubDate>Wed, 30 Dec 2026 00:00:00 +0800</pubDate>
+    <guid>https://tcmway.net/posts/83-four-examinations.html</guid>
+  </item>
+<item>
     <title>Minor Cold: Three Birds on the Chinese Calendar</title>
     <link>https://tcmway.net/posts/82-xiaohan.html</link>
     <description>What is Minor Cold? Read the three bird signs in the Chinese almanac and see how they fit alongside the exact solar date and the view from your own window.</description>
