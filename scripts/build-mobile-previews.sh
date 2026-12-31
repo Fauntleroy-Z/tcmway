@@ -22,6 +22,6 @@ encode comic-79-bw.webp fluids-560 560 89
 encode brand/logo-east-inner-podcast.webp east-inner-310 310 91
 encode ollie-corner/ollie-gold.png ollie-210 210 93
 encode ollie-corner/wallpapers/dongzhi-2026-desktop.png winter-1024 1024 90
-for name in dunhuang wudang chengdu lhasa anguo qingchengshan bozhou nanyang changan; do
+for name in dunhuang wudang chengdu lhasa anguo qingchengshan bozhou nanyang changan samarkand; do
     encode "brand/journeys/$name.jpg" "$name-800" 800 82
 done
