@@ -12,7 +12,7 @@
   <description><![CDATA[Classical Chinese medicine, translated for the modern ear. No jargon. No mysticism. Just the real stuff — from the Huangdi Neijing to your morning coffee. Hosted by Ollie, a lifelong student of Chinese medicine who reads the classics so you don't have to. New episodes weekly.]]></description>
   <language>en-us</language>
   <copyright>© 2026 TCM Way</copyright>
-  <lastBuildDate>Sat, 26 Dec 2026 22:17:04 +0800</lastBuildDate>
+  <lastBuildDate>Sat, 02 Jan 2027 20:00:00 +0800</lastBuildDate>
   <generator>East &amp; Inner Studio</generator>
 
   <itunes:author>Ollie</itunes:author>
@@ -30,6 +30,20 @@
     <itunes:name>Ollie</itunes:name>
     <itunes:email>ollie@tcmway.net</itunes:email>
   </itunes:owner>
+
+  <!-- ===== EP31 ===== -->
+  <item>
+    <title><![CDATA[Ep31: The Kidney Essence Bank]]></title>
+    <link>https://tcmway.net/posts/72-the-kidney-essence-bank.html</link>
+    <guid isPermaLink="true">https://tcmway.net/podcast/ep31.mp3</guid>
+    <pubDate>Sat, 02 Jan 2027 20:00:00 +0800</pubDate>
+    <description><![CDATA[After a rough week, a bottle promises a refill. A notebook holds one honest line. Ollie opens a classical Chinese medical text to see what its account of growth and aging can tell us, and compares it with what a modern lab report records. Read the article: <a href="https://tcmway.net/posts/72-the-kidney-essence-bank.html">https://tcmway.net/posts/72-the-kidney-essence-bank.html</a> On the Apple Podcasts website, select “Episode Webpage”.]]></description>
+    <enclosure url="https://tcmway.net/podcast/ep31.mp3" length="20716461" type="audio/mpeg"/>
+    <itunes:duration>1295</itunes:duration>
+    <itunes:episode>31</itunes:episode>
+    <itunes:episodeType>full</itunes:episodeType>
+    <itunes:author>Ollie</itunes:author>
+  </item>
 
   <!-- ===== EP30 ===== -->
   <item>
